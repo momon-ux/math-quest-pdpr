@@ -1,7 +1,13 @@
-const CACHE_NAME = 'mathbina-v35-full-game-restore';
+const CACHE_NAME = 'mathbina-v36-class-assignments';
 const APP_SHELL = [
   './',
   './index.html',
+  './firebase-config.js',
+  './math-topics.js',
+  './tugasan.html',
+  './tugasan.css',
+  './tugasan.mjs',
+  './assignment-records.mjs',
   './manifest.webmanifest',
   './gallery.json',
   './mathbina-icon-192.png',
@@ -39,14 +45,18 @@ self.addEventListener('fetch', event => {
   }
 
   if (event.request.mode === 'navigate') {
+    const assignmentPage = new URL(event.request.url).pathname.endsWith('/tugasan.html');
+    const cachePath = assignmentPage ? './tugasan.html' : './index.html';
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(cachePath, copy));
+          }
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(cachePath))
     );
     return;
   }

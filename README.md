@@ -287,3 +287,17 @@ Versi terbaharu memperkenalkan mod binaan **Pelan Rumah Starter Minecraft (Berda
 - **Pautan Langsung:** [https://momon-ux.github.io/math-quest-pdpr/](https://momon-ux.github.io/math-quest-pdpr/)
 - **Repositori GitHub:** [https://github.com/momon-ux/math-quest-pdpr](https://github.com/momon-ux/math-quest-pdpr)
 - **Pembangun Sistem:** Mohammad Fikrey bin Abdul Gapar (SK Ranggu Tawau)
+
+## Tugasan Binaan & Rekod Matematik
+
+- Murid Tahun 1–6 memilih topik selepas membuka Math Shooter, Roda Matematik atau Arked XP. Soalan campuran hanya datang daripada kemahiran dalam topik itu. Senarai Tahap I merujuk Penjajaran KSSR (Semakan 2017) Edisi 3. Senarai Tahap II merujuk DSKP Matematik KSSR (Semakan 2017).
+- **Rekod Latihan Saya** disimpan mengikut profil MathBina pada peranti. Ia membandingkan lima jawapan pertama dengan lima jawapan terkini selepas sekurang-kurangnya sepuluh soalan dijawab. Percubaan pertama setiap soalan dikira. Perbandingan ini ialah rekod latihan permainan.
+- **Tugasan Binaan** menggunakan akaun Google sekolah. Guru memilih kelas, tahun dan fokus Matematik jika diperlukan, kemudian menampal pautan MathBina ke tugasan Google Classroom DELIMa. Murid boleh buka ruang binaan tugasan, tangkap gambar, muat naik dan menyemak semula penghantaran dalam MathBina. Pautan kembali ke Classroom boleh ditambah jika guru mahu murid turut menyerahkan gambar di sana.
+- Ruang binaan dan draf blok disimpan berasingan pada peranti bagi setiap tugasan. Gambar yang dihantar disimpan dalam pangkalan data tugasan dan hanya boleh dibaca oleh murid tersebut dan guru pemilik tugasan. Rekod dan gambar ini tidak dimasukkan ke Galeri Rakan.
+
+### Persediaan sebelum kelas menggunakan ciri ini
+
+1. Dalam Firebase Authentication projek MathBina, aktifkan pembekal Google dan tambah domain GitHub Pages MathBina dalam senarai **Authorized domains**. Semak bahawa akaun sekolah dibenarkan menggunakan log masuk ini.
+2. Jalankan pengujian peraturan di Firebase Emulator, termasuk akaun murid lain yang cuba membaca gambar dan akaun guru lain yang cuba membaca penghantaran. Terbitkan perubahan peraturan dalam **firebase-database-rules.json** selepas lulus.
+3. Beri akses guru kepada akaun yang dibenarkan dengan menetapkan **classroomTeachers/<Firebase UID>** kepada **true** melalui Firebase Console dengan akses pentadbir. Guru perlu log masuk sekurang-kurangnya sekali untuk menghasilkan UID. Murid tidak memerlukan entri tersebut.
+4. Uji dengan satu akaun guru dan dua akaun murid sekolah. Semak penciptaan, pautan Classroom, penghantaran gambar, sejarah murid, pemisahan ruang binaan dan akses guru. Penghantaran dalam MathBina tidak menukar status **Serah** dalam Classroom.
