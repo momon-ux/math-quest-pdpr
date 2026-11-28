@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pratonton Tugasan Binaan MathBina</title>
+  <link rel="icon" href="../mathbina-icon-192.png">
+</head>
+<body>
+<div id="mathbina-classroom-preview" class="viz-dotted-background">
+  <style>
+    html { background: light-dark(#e8f5ff, #111826); color-scheme: light dark; }
+    body { margin: 0; padding: 16px 6px; font-family: system-ui,sans-serif; }
+    #mathbina-classroom-preview .mb-preview-note { margin: 0 0 12px; }
+    #mathbina-classroom-preview .mb-image { width: 100%; max-width: 320px; height:auto; border-radius:8px; }
+    #mathbina-classroom-preview .mb-upload { display: grid; gap: 6px; }
+    #mathbina-classroom-preview { color-scheme: light dark; padding: 14px; }
+    #mathbina-classroom-preview .mb-app {
+      --mb-paper: light-dark(#fffdf6, #191e29);
+      --mb-ink: light-dark(#20233f, #fff4dd);
+      --mb-subtle: light-dark(#515773, #c9cbe0);
+      --mb-line: light-dark(#ddcfad, #4e4e64);
+      --mb-light: light-dark(#f1eefc, #29243d);
+      --mb-accent: light-dark(#633bb2, #d6bbff);
+      --mb-accent-ink: light-dark(#fff, #20123b);
+      background: var(--mb-paper); color: var(--mb-ink); border: 2px solid var(--mb-line);
+      border-radius: 18px; overflow: hidden; max-width: 620px; margin: auto;
+      font: 1rem/1.45 system-ui, sans-serif;
+    }
+    #mathbina-classroom-preview * { box-sizing: border-box; }
+    #mathbina-classroom-preview [hidden] { display: none !important; }
+    #mathbina-classroom-preview .mb-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--mb-line); }
+    #mathbina-classroom-preview .mb-brand { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    #mathbina-classroom-preview .mb-brand strong { color: var(--mb-accent); font-size: 1.34rem; font-weight: 850; }
+    #mathbina-classroom-preview .mb-muted { color: var(--mb-subtle); font-size: .86rem; }
+    #mathbina-classroom-preview .mb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    #mathbina-classroom-preview .mb-body { padding: 16px 18px 18px; display: grid; gap: 12px; }
+    #mathbina-classroom-preview .mb-stack { display: grid; gap: 9px; min-width: 0; }
+    #mathbina-classroom-preview h2 { font-size: 1.15rem; font-weight: 800; }
+    #mathbina-classroom-preview p, #mathbina-classroom-preview h2 { margin: 0; }
+    #mathbina-classroom-preview button, #mathbina-classroom-preview select {
+      min-height: 42px; border: 1px solid var(--mb-line); border-radius: 9px; background: var(--mb-paper);
+      color: var(--mb-ink); font: inherit; padding: 6px 10px; cursor: pointer;
+    }
+    #mathbina-classroom-preview button:is([aria-pressed="true"], .mb-primary) {
+      background: var(--mb-accent); color: var(--mb-accent-ink); border-color: var(--mb-accent);
+    }
+    #mathbina-classroom-preview button:disabled { cursor: default; }
+    #mathbina-classroom-preview .mb-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    #mathbina-classroom-preview .mb-topics button { text-align: left; }
+    #mathbina-classroom-preview .mb-panel { background: var(--mb-light); border-radius: 12px; padding: 12px; }
+    #mathbina-classroom-preview .mb-question { font-size: 1.1rem; font-weight: 750; }
+    #mathbina-classroom-preview .mb-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #mathbina-classroom-preview .mb-metrics strong { display: block; font-size: 1.25rem; }
+    #mathbina-classroom-preview .mb-field { display: grid; gap: 4px; }
+    #mathbina-classroom-preview canvas { width: 100%; max-width: 320px; height: auto; border-radius: 8px; display: block; }
+    #mathbina-classroom-preview .mb-roster { display: grid; gap: 6px; }
+    #mathbina-classroom-preview .mb-roster button { text-align: left; }
+    @media (max-width: 450px) {
+      #mathbina-classroom-preview { padding: 4px; }
+      #mathbina-classroom-preview .mb-head, #mathbina-classroom-preview .mb-body { padding: 12px; }
+      #mathbina-classroom-preview .mb-topics { grid-template-columns: 1fr; }
+    }
+  </style>
+  <div class="mb-app">
+    <div class="mb-head">
+      <div class="mb-brand"><strong>MathBina</strong><span class="mb-muted">Pratonton Tahun 1</span></div>
+      <p class="mb-muted mb-preview-note">Data contoh. Gunakan gambar contoh atau gambar ujian. Demo ini tidak menghantar gambar kepada MathBina atau Google Classroom.</p>
+      <nav class="mb-row" aria-label="Paparan MathBina">
+        <button type="button" data-view="play" aria-pressed="true">Main</button>
+        <button type="button" data-view="record" aria-pressed="false">Rekod Saya</button>
+        <button type="button" data-view="build" aria-pressed="false">Tugasan Saya</button>
+        <button type="button" data-view="teacher" aria-pressed="false">Paparan Guru</button>
+      </nav>
+    </div>
+    <section class="mb-body" data-screen="play">
+      <div class="mb-row" aria-label="Pilih permainan">
+        <button type="button" data-game="Math Shooter" aria-pressed="true">Math Shooter</button>
+        <button type="button" data-game="Roda Matematik" aria-pressed="false">Roda Matematik</button>
+        <button type="button" data-game="Arked XP" aria-pressed="false">Arked XP</button>
+      </div>
+      <div data-picker class="mb-stack">
+        <h2 data-game-title>Math Shooter · Tahun 1</h2>
+        <p>Pilih topik untuk mula bermain.</p>
+        <div class="mb-topics" data-topics></div>
+      </div>
+      <div class="mb-panel mb-stack" data-round hidden>
+        <h2 data-round-heading></h2>
+        <p class="mb-question" data-question></p>
+        <div class="mb-row" data-answers></div>
+        <p data-feedback aria-live="polite"></p>
+        <div class="mb-row"><button type="button" data-next class="mb-primary" hidden>Soalan seterusnya</button><button type="button" data-change>Tukar topik</button></div>
+      </div>
+    </section>
+    <section class="mb-body" data-screen="record" hidden>
+      <h2>Rekod latihan · Tahun 1</h2>
+      <label class="mb-field">Topik<select data-record-topic></select></label>
+      <div class="mb-panel mb-stack" data-record-summary aria-live="polite">
+        <div class="mb-metrics">
+          <div>5 jawapan pertama<strong data-baseline></strong></div>
+          <div>5 jawapan terkini<strong data-recent></strong></div>
+        </div>
+        <p class="mb-muted" data-record-note></p>
+      </div>
+    </section>
+    <section class="mb-body" data-screen="build" hidden>
+      <p class="mb-muted">Tugasan kelas · Tahun 1</p>
+      <h2 data-assignment-title></h2>
+      <p data-brief></p>
+      <label class="mb-upload">Muat naik gambar binaan
+        <input data-file type="file" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <div class="mb-row">
+        <button type="button" data-show-image>Guna gambar contoh</button>
+        <button type="button" data-save-build class="mb-primary" disabled>Hantar gambar</button>
+      </div>
+      <p data-build-status aria-live="polite" class="mb-muted"></p>
+      <div class="mb-panel mb-stack" data-pupil-image hidden>
+        <img class="mb-image" data-student-upload alt="Gambar binaan murid" hidden>
+        <canvas data-pupil-canvas width="320" height="176" role="img" aria-label="Gambar contoh binaan murid"></canvas>
+      </div>
+      <h2>Rekod Tugasan Saya</h2>
+      <ul data-build-history class="mb-muted"></ul>
+    </section>
+    <section class="mb-body" data-screen="teacher" hidden>
+      <h2>Tugasan binaan · Tahun 1</h2>
+      <label class="mb-field">Tugasan pilihan
+        <select data-assignment>
+          <option>Kandang lembu</option><option>Perhentian bas</option><option>Robot</option>
+        </select>
+      </label>
+      <p class="mb-muted">Guru kongsi pautan tugasan kepada kelas melalui Google Classroom DELIMa.</p>
+      <div class="mb-roster" data-roster></div>
+      <div class="mb-panel mb-stack" data-teacher-image hidden>
+        <h2 data-teacher-image-title></h2>
+        <canvas data-teacher-canvas width="320" height="176" role="img" aria-label="Gambar contoh binaan untuk semakan guru"></canvas>
+        <img class="mb-image" data-teacher-upload alt="Gambar binaan yang dihantar murid" hidden>
+      </div>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('mathbina-classroom-preview');
+      const get = (name) => root.querySelector('[data-' + name + ']');
+      const topics = {
+        'Nombor Bulat hingga 100': [['Nombor selepas 36?', ['35', '37', '46'], 1], ['Nombor paling besar?', ['28', '18', '82'], 2]],
+        'Operasi Asas': [['8 + 5 = ?', ['12', '13', '14'], 1], ['12 − 4 = ?', ['8', '6', '9'], 0], ['7 + 6 = ?', ['11', '12', '13'], 2]],
+        'Wang': [['Syiling 20 sen + 10 sen = ?', ['10 sen', '20 sen', '30 sen'], 2], ['Nilai lebih besar?', ['10 sen', '50 sen', '20 sen'], 1]],
+        'Masa dan Waktu': [['Hari selepas Isnin?', ['Rabu', 'Selasa', 'Ahad'], 1], ['Bulan pertama dalam setahun?', ['Januari', 'Jun', 'Mac'], 0]],
+        'Ukuran dan Sukatan': [['Pensel A panjangnya 4 klip. Pensel B 6 klip. Yang lebih panjang?', ['Pensel A', 'Pensel B', 'Sama panjang'], 1]],
+        'Ruang': [['Bentuk dengan tiga sisi?', ['Bulatan', 'Segi empat sama', 'Segi tiga'], 2], ['Bentuk dengan empat sisi sama panjang?', ['Segi empat sama', 'Segi tiga', 'Bulatan'], 0]],
+        'Pengurusan Data': [['Epal ●●● · Oren ●●. Berapakah bilangan epal?', ['2', '3', '5'], 1]]
+      };
+      const briefs = {
+        'Kandang lembu': 'Bina satu kandang dengan pagar dan satu pintu masuk.',
+        'Perhentian bas': 'Bina satu perhentian bas dengan bumbung dan ruang menunggu.',
+        'Robot': 'Bina robot yang mempunyai kepala, badan dan dua tangan.'
+      };
+      const patterns = {
+        'Kandang lembu': ['0000000000', '0wwwwwwww0', '0w000000w0', '0w0w00w0w0', '0w000000w0', '0wwww0www0'],
+        'Perhentian bas': ['0000000000', '0bbbbbbbb0', '00w0000w00', '00w0bb0w00', '00w0bb0w00', '0wwwwwwww0'],
+        'Robot': ['000bbbb000', '000b00b000', '000bbbb000', '0bbbbbbbb0', '000bbbb000', '000b00b000']
+      };
+      const answers = { 'Operasi Asas': [true, false, true, false, false, true, true, false, true, true] };
+      const builds = { 'Kandang lembu': new Set(['Murid B']) };
+      const submissions = new Map();
+      let selectedImage = null;
+      let imageSelection = 0;
+      let game = 'Math Shooter';
+      let topic = 'Operasi Asas';
+      let assignment = 'Kandang lembu';
+      let questionIndex = 0;
+
+      function openView(view) {
+        root.querySelectorAll('[data-view]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+        root.querySelectorAll('[data-screen]').forEach((section) => { section.hidden = section.dataset.screen !== view; });
+        if (view === 'record') showRecord();
+        if (view === 'build') showAssignment();
+        if (view === 'teacher') showRoster();
+      }
+
+      function showTopics() {
+        get('game-title').textContent = game + ' · Tahun 1';
+        get('picker').hidden = false;
+        get('round').hidden = true;
+      }
+
+      function showQuestion() {
+        const [question, choices, correct] = topics[topic][questionIndex % topics[topic].length];
+        get('picker').hidden = true;
+        get('round').hidden = false;
+        get('round-heading').textContent = game + ' · ' + topic;
+        get('question').textContent = question;
+        get('feedback').textContent = '';
+        get('next').hidden = true;
+        get('answers').replaceChildren(...choices.map((choice, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = choice;
+          button.addEventListener('click', () => {
+            const isCorrect = index === correct;
+            (answers[topic] ??= []).push(isCorrect);
+            get('feedback').textContent = isCorrect ? 'Betul!' : 'Jawapan betul ialah ' + choices[correct] + '.';
+            get('answers').querySelectorAll('button').forEach((choiceButton) => { choiceButton.disabled = true; });
+            get('next').hidden = false;
+            get('next').focus();
+          });
+          return button;
+        }));
+      }
+
+      function showRecord() {
+        const history = answers[get('record-topic').value] || [];
+        const format = (items) => items.filter(Boolean).length + '/' + items.length + ' betul';
+        get('baseline').textContent = history.length >= 5 ? format(history.slice(0, 5)) : 'Belum cukup';
+        get('recent').textContent = history.length >= 10 ? format(history.slice(-5)) : 'Belum cukup';
+        get('record-note').textContent = 'Jumlah dijawab: ' + history.length + (history.length < 10 ? ' · Perbandingan tersedia selepas 10 jawapan.' : '');
+      }
+
+      function drawBuild(canvas, pupil) {
+        const ctx = canvas.getContext('2d');
+        const rows = patterns[assignment];
+        ctx.fillStyle = '#233653';
+        ctx.fillRect(0, 0, 320, 176);
+        ctx.font = 'bold 13px system-ui';
+        ctx.fillStyle = '#fff3df';
+        ctx.fillText(assignment + ' · ' + pupil, 16, 22);
+        rows.forEach((row, y) => [...row].forEach((cell, x) => {
+          const column = pupil === 'Murid A' ? x : 9 - x;
+          const left = 50 + column * 22;
+          const top = 34 + y * 21;
+          ctx.fillStyle = cell === 'w' ? '#c28549' : cell === 'b' ? '#80b5ee' : '#3b654f';
+          ctx.fillRect(left, top, 20, 19);
+          if (cell !== '0') {
+            ctx.fillStyle = '#ffffff42';
+            ctx.fillRect(left, top, 20, 4);
+          }
+        }));
+      }
+
+      function showAssignment() {
+        if (selectedImage?.image && selectedImage.image !== submissions.get(assignment)?.image) {
+          URL.revokeObjectURL(selectedImage.image);
+        }
+        get('assignment-title').textContent = assignment;
+        get('brief').textContent = briefs[assignment];
+        imageSelection++;
+        selectedImage = null;
+        get('file').value = '';
+        get('save-build').disabled = true;
+        get('pupil-image').hidden = true;
+        get('build-status').textContent = submissions.has(assignment) ? 'Gambar tugasan ini sudah dihantar dalam demo.' : '';
+        const history = [...submissions.entries()].map(([name, entry]) => {
+          const row = document.createElement('li');
+          row.textContent = name + ' · Dihantar ' + entry.date;
+          return row;
+        });
+        get('build-history').replaceChildren(...history);
+        if (!history.length) {
+          const row = document.createElement('li');
+          row.textContent = 'Belum ada gambar yang dihantar.';
+          get('build-history').append(row);
+        }
+      }
+
+      function showRoster() {
+        get('teacher-image').hidden = true;
+        get('roster').replaceChildren(...['Murid A', 'Murid B'].map((pupil) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          const hasBuild = Boolean(builds[assignment]?.has(pupil));
+          button.textContent = pupil + (hasBuild ? ' · Lihat binaan' : ' · Belum ada binaan');
+          button.disabled = !hasBuild;
+          button.addEventListener('click', () => {
+            get('teacher-image-title').textContent = pupil + ' · ' + assignment;
+            const upload = pupil === 'Murid A' ? submissions.get(assignment)?.image : null;
+            get('teacher-upload').hidden = !upload;
+            get('teacher-canvas').hidden = Boolean(upload);
+            if (upload) get('teacher-upload').src = upload;
+            else drawBuild(get('teacher-canvas'), pupil);
+            get('teacher-image').hidden = false;
+          });
+          return button;
+        }));
+      }
+
+      Object.keys(topics).forEach((name) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = name;
+        button.addEventListener('click', () => {
+          topic = name;
+          get('record-topic').value = name;
+          questionIndex = 0;
+          showQuestion();
+          get('answers').firstElementChild.focus();
+        });
+        get('topics').append(button);
+        get('record-topic').append(new Option(name));
+      });
+      get('record-topic').value = topic;
+      root.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => openView(button.dataset.view)));
+      root.querySelectorAll('[data-game]').forEach((button) => button.addEventListener('click', () => {
+        game = button.dataset.game;
+        root.querySelectorAll('[data-game]').forEach((entry) => entry.setAttribute('aria-pressed', String(entry === button)));
+        showTopics();
+      }));
+      get('next').addEventListener('click', () => {
+        questionIndex++;
+        showQuestion();
+        get('answers').firstElementChild.focus();
+      });
+      get('change').addEventListener('click', () => {
+        showTopics();
+        get('topics').firstElementChild.focus();
+      });
+      get('record-topic').addEventListener('change', showRecord);
+      get('assignment').addEventListener('change', (event) => {
+        assignment = event.target.value;
+        showRoster();
+      });
+      function pickImage(image) {
+        if (selectedImage?.image) URL.revokeObjectURL(selectedImage.image);
+        selectedImage = {image};
+        get('pupil-canvas').hidden = Boolean(image);
+        get('student-upload').hidden = !image;
+        if (image) get('student-upload').src = image;
+        else drawBuild(get('pupil-canvas'), 'Murid A');
+        get('pupil-image').hidden = false;
+        get('save-build').disabled = false;
+        get('build-status').textContent = 'Semak gambar, kemudian ketik Hantar gambar.';
+      }
+      get('file').addEventListener('change', async (event) => {
+        const attempt = ++imageSelection;
+        const file = event.target.files[0];
+        if (!file) return;
+        if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 12 * 1024 * 1024) {
+          get('build-status').textContent = 'Pilih gambar JPEG, PNG atau WebP sehingga 12 MB.';
+          return;
+        }
+        const objectUrl = URL.createObjectURL(file);
+        const decoded = new Image();
+        decoded.src = objectUrl;
+        try {
+          await decoded.decode();
+          if (attempt === imageSelection) pickImage(objectUrl);
+          else URL.revokeObjectURL(objectUrl);
+        } catch {
+          URL.revokeObjectURL(objectUrl);
+          if (attempt === imageSelection) get('build-status').textContent = 'Gambar tidak dapat dibuka.';
+        }
+      });
+      get('save-build').addEventListener('click', () => {
+        if (!selectedImage) return;
+        const previous = submissions.get(assignment);
+        if (previous?.image) URL.revokeObjectURL(previous.image);
+        submissions.set(assignment, {
+          image:selectedImage.image,
+          date:new Date().toLocaleDateString('ms-MY')
+        });
+        (builds[assignment] ??= new Set()).add('Murid A');
+        showAssignment();
+      });
+      get('show-image').addEventListener('click', () => {
+        imageSelection++;
+        get('file').value = '';
+        pickImage(null);
+      });
+    })();
+  </script>
+</div>
+</body>
+</html>
