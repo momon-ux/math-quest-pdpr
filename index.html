@@ -13,6 +13,20 @@
     (() => {
       const root = document.documentElement;
       const started = performance.now();
+      const portrait = matchMedia('(orientation: portrait)');
+      const touch = matchMedia('(any-pointer: coarse)');
+      const compact = matchMedia('(max-width: 700px), (max-width: 1100px) and (max-height: 540px)');
+      const syncScreen = () => {
+        const mobile = touch.matches || compact.matches;
+        const sideways = mobile && portrait.matches;
+        const changed = sideways !== root.classList.contains('mathbina-sideways');
+        root.classList.toggle('mathbina-mobile', mobile);
+        root.classList.toggle('mathbina-sideways', sideways);
+        if (changed) window.dispatchEvent(new Event('mathbinascreenchange'));
+      };
+      [portrait, touch, compact].forEach(query => query.addEventListener('change', syncScreen));
+      window.addEventListener('resize', syncScreen);
+      syncScreen();
       root.classList.add('mathbina-starting');
       const showVillage = setTimeout(() => root.classList.add('mathbina-startup-scene'), 280);
       const revealGame = () => {
@@ -2515,10 +2529,10 @@
 
   </style>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-  <link rel="stylesheet" href="mathbina-layout.css?v=telefon39b">
+  <link rel="stylesheet" href="mathbina-layout.css?v=landskap40">
 </head>
 <body>
-
+<div id="mathbina-shell">
   <div id="mathbina-startup" role="status">
     <img class="startup-scene" src="mathbina-kampung-mula.jpg" alt="" width="1440" height="810">
     <div class="startup-content">
@@ -2560,9 +2574,9 @@
               <summary data-i18n="settings">Tetapan</summary>
               <div class="mobile-settings-menu" onclick="if(event.target.closest('button')) document.getElementById('mobile-home-settings').open=false">
                 <button type="button" onclick="openLanguageModal()" data-i18n="language">Bahasa</button>
-                <button type="button" class="fullscreen-label" onclick="toggleMathBinaFullscreen()">Skrin penuh</button>
                 <button type="button" data-i18n="leaderboard" onclick="openLeaderboardModal()">Papan skor</button>
                 <button type="button" data-i18n="recordTemplate" onclick="downloadRecordTemplateCSV()">Templat rekod</button>
+                <button type="button" onclick="openCommunityGallery()" data-i18n="communityGallery">Galeri Rumah</button>
                 <button type="button" data-i18n="teacherTools" onclick="openAdminModal()">Alat guru</button>
                 <small class="mobile-settings-credit"><span data-i18n="developerLabel">Pembangun Sistem</span> Mohammad Fikrey bin Abdul Gapar</small>
               </div>
@@ -2680,10 +2694,12 @@
           Bina rumah
         </button>
               <button type="button" class="lobby-records-btn" onclick="openPracticeRecords()">📊 Rekod Saya</button>
+              <button type="button" class="mobile-activity" aria-controls="lobby-math-games" aria-expanded="false" onclick="toggleLobbyActivity('lobby-math-games',this)" data-i18n="lobbyMath">Matematik</button>
+              <button type="button" class="mobile-activity" aria-controls="lobby-build-challenges" aria-expanded="false" onclick="toggleLobbyActivity('lobby-build-challenges',this)" data-i18n="lobbyChallenges">Cabaran</button>
             </div>
             <p class="challenge-notice" id="lobby-challenge-notice" hidden></p>
         <!-- ZON PERMAINAN MATEMATIK & CARI XP (MESRA FON & DESKTOP) -->
-        <div class="lobby-games-hub" aria-label="Pilihan Permainan Matematik Cari XP">
+        <div class="lobby-games-hub" id="lobby-math-games" aria-label="Pilihan Permainan Matematik Cari XP">
           <div class="lobby-games-hub-header">
             <span class="lobby-games-hub-title">Permainan Matematik</span>
             <span class="lobby-games-hub-tag">Topik ikut tahun</span>
@@ -2723,7 +2739,7 @@
             </button>
           </div>
         </div>
-            <section class="challenge-hub" aria-labelledby="challenge-hub-title">
+            <section class="challenge-hub" id="lobby-build-challenges" aria-labelledby="challenge-hub-title">
               <h3 id="challenge-hub-title">Cabaran binaan</h3>
               <div class="challenge-grid" id="lobby-challenges"></div>
             </section>
@@ -2833,9 +2849,6 @@
         </button>
         <button type="button" class="ribbon-btn mobile-secondary" onclick="closeMobileTools(); openPracticeRecords()">
           <span class="ribbon-icon">📊</span> <span class="ribbon-label">REKOD LATIHAN</span>
-        </button>
-        <button type="button" class="ribbon-btn mobile-secondary" onclick="closeMobileTools(); toggleMathBinaFullscreen()" aria-label="Skrin penuh">
-          <span class="ribbon-icon" aria-hidden="true">⛶</span> <span class="ribbon-label fullscreen-label">Skrin penuh</span>
         </button>
         <button class="ribbon-btn mobile-secondary mobile-only-tool" onclick="closeMobileTools(); openAllGamesModal()" title="Pusat Permainan Matematik" aria-label="Semua Game">
           <span class="ribbon-icon">🎮</span> <span class="ribbon-label">SEMUA GAME</span>
@@ -3531,7 +3544,7 @@
     const LANGUAGE_STORAGE_KEY = 'mathbina_language_v2';
     const I18N = Object.freeze({
       ms: {
-        language:'Bahasa', settings:'Tetapan', profileDone:'Selesai', camFront:'Depan', camIso:'Serong', camTop:'Atas', camRotate:'360°', chooseLanguage:'🌐 Pilih Bahasa', languageHint:'Pilihan bahasa akan disimpan pada peranti ini.', languageSaved:'Bahasa Malaysia dipilih.',
+        language:'Bahasa', lobbyMath:'Matematik', lobbyChallenges:'Cabaran', settings:'Tetapan', profileDone:'Selesai', camFront:'Depan', camIso:'Serong', camTop:'Atas', camRotate:'360°', chooseLanguage:'🌐 Pilih Bahasa', languageHint:'Pilihan bahasa akan disimpan pada peranti ini.', languageSaved:'Bahasa Malaysia dipilih.',
         ageLabel:'1. PILIH UMUR / TAHUN (WAJIB):', chooseAge:'🎓 Tekan untuk pilih umur / tahun', ageRequired:'⚠️ Sila pilih umur supaya soalan mengikut aras anda.', schoolClassLabel:'2. SEKOLAH & KELAS:', schoolPlaceholder:'Nama sekolah', classPlaceholder:'Nama kelas', nameLabel:'3. ISI NAMA PENUH ANDA:', namePlaceholder:'Taip nama penuh anda', playerProfile:'Profil Pemain MathBina', avatarLabel:'4. PILIH AVATAR ANDA:', enterWorld:'Bina rumah',
         brandSubtitle:'Misi Bina Rumah Impian — Matematik Tahun 1 hingga Tahun 6', developerLabel:'👨‍💻 Pembangun Sistem:', communityGallery:'🏘️ Galeri Rumah Kawan-Kawan', communityAdd:'Tambah rumah kawan menggunakan ID MathBina', viewGallery:'Lihat Galeri →', copyId:'📋 Salin ID', deviceAccounts:'👥 Akaun Peranti', newAccount:'＋ Akaun Baharu', avatarBuilder:'Arkitek Cilik', avatarDesigner:'Pereka Rumah', avatarAgent:'Ejen Kripto', avatarRobot:'Mecha Builder', leaderboard:'📅 Papan Skor Kalendar', recordTemplate:'📄 Templat Semakan Rekod', teacherTools:'⚙️ Alat Guru', profile:'✏️ Profil', undo:'↶ UNDO', redo:'↷ REDO', rotate:'↻ PUTAR BLOK', buildHelp:'Ketuk petak untuk bina • Seret untuk putar kamera • Cubit/skrol untuk zum', coinsUnit:'Syiling', blocksUnit:'Blok', levelUnit:'Aras', stageUnit:'Tahap', houseProgress:'Kemajuan rumah', yourHouse:'Rumah', visitHint:'Ketuk pulau terapung untuk melawat rumah kawan',        nameRequired:'⚠️ Sila isi nama penuh anda terlebih dahulu!', fillName:'Isi nama untuk muat simpanan & ID pengguna.', progressFound:'💾 Kemajuan lama ditemui: {blocks} blok sedia.', idStable:'🪪 ID {id} kekal pada peranti ini.', idWillGenerate:'🪪 ID baharu dijana selepas masuk.', welcomeBack:'✅ Selamat kembali {name}! Menyemak simpanan awan…', checkingHouse:'☁️ Menyemak rumah {name} dalam simpanan awan…',
         mathShooter:'CARI XP: MATH SHOOTER', mathWheel:'CARI XP: RODA SIFIR', arcade:'ARKED XP', shop:'KEDAI BLOK & LEGO', eraser:'ALAT PADAM', photo:'TANGKAP GAMBAR RUMAH', tools:'Alatan:', buyMore:'+ BELI LAGI BLOK', more:'LAGI', close:'TUTUP',
@@ -3542,7 +3555,7 @@
         hello:'Hai semua! 👋', nice_house:'Rumah kamu cantik! 🏡✨', great_build:'Binaan yang hebat! 🧱👏', lets_math:'Jom main Matematik! 🎯', good_luck:'Semoga berjaya! ⭐', thank_you:'Terima kasih! 😊', wow:'Wah, kreatifnya! 🌈', keep_going:'Teruskan membina! 💪'
       },
       en: {
-        language:'English', settings:'Settings', profileDone:'Done', camFront:'Front', camIso:'Angled', camTop:'Top', camRotate:'360°', chooseLanguage:'🌐 Choose Language', languageHint:'Your language choice will be saved on this device.', languageSaved:'English selected.',
+        language:'English', lobbyMath:'Math Games', lobbyChallenges:'Challenges', settings:'Settings', profileDone:'Done', camFront:'Front', camIso:'Angled', camTop:'Top', camRotate:'360°', chooseLanguage:'🌐 Choose Language', languageHint:'Your language choice will be saved on this device.', languageSaved:'English selected.',
         ageLabel:'1. CHOOSE AGE / YEAR (REQUIRED):', chooseAge:'🎓 Tap to choose your age / year', ageRequired:'⚠️ Choose your age so questions match your level.', schoolClassLabel:'2. SCHOOL & CLASS:', schoolPlaceholder:'School name', classPlaceholder:'Class name', nameLabel:'3. ENTER YOUR FULL NAME:', namePlaceholder:'Type your full name', playerProfile:'MathBina Player Profile', avatarLabel:'4. CHOOSE YOUR AVATAR:', enterWorld:'Build a house',
         brandSubtitle:'Dream House Building Mission — Primary & Secondary Mathematics', developerLabel:'👨‍💻 System Developer:', communityGallery:"🏘️ Friends' House Gallery", communityAdd:"Add a friend's house using a MathBina ID", viewGallery:'View Gallery →', copyId:'📋 Copy ID', deviceAccounts:'👥 Device Accounts', newAccount:'＋ New Account', avatarBuilder:'Junior Architect', avatarDesigner:'Home Designer', avatarAgent:'Crypto Agent', avatarRobot:'Mecha Builder', leaderboard:'📅 Calendar Leaderboard', recordTemplate:'📄 Record Review Template', teacherTools:'⚙️ Teacher Tools', profile:'✏️ Profile', undo:'↶ UNDO', redo:'↷ REDO', rotate:'↻ ROTATE BLOCK', buildHelp:'Tap a tile to build • Drag to rotate • Pinch/scroll to zoom', coinsUnit:'Coins', blocksUnit:'Blocks', levelUnit:'Level', stageUnit:'Level', houseProgress:'House progress', yourHouse:'House of', visitHint:"Tap a floating island to visit a friend's house", nameRequired:'⚠️ Please enter your full name first!', fillName:'Enter your name to load saved build & ID.', progressFound:'💾 Previous progress found: {blocks} blocks ready.', idStable:'🪪 ID {id} linked to this device.', idWillGenerate:'🪪 New ID generated upon entry.', welcomeBack:'✅ Welcome back, {name}! Checking cloud save…', checkingHouse:'☁️ Checking {name}’s house in cloud save…',
         mathShooter:'EARN XP: MATH SHOOTER', mathWheel:'EARN XP: TIMES-TABLE WHEEL', arcade:'XP ARCADE', shop:'BLOCK & LEGO SHOP', eraser:'ERASER', photo:'TAKE A HOUSE PHOTO', tools:'Tools:', buyMore:'+ BUY MORE BLOCKS', more:'MORE', close:'CLOSE',
@@ -3553,7 +3566,7 @@
         hello:'Hello everyone! 👋', nice_house:'Your house is beautiful! 🏡✨', great_build:'Great build! 🧱👏', lets_math:'Let’s play Maths! 🎯', good_luck:'Good luck! ⭐', thank_you:'Thank you! 😊', wow:'Wow, so creative! 🌈', keep_going:'Keep building! 💪'
       },
       zh: {
-        language:'中文', settings:'设置', profileDone:'完成', camFront:'前视', camIso:'斜视', camTop:'俯视', camRotate:'360°', chooseLanguage:'🌐 选择语言', languageHint:'语言选择将保存在此设备上。', languageSaved:'已选择中文。',
+        language:'中文', lobbyMath:'数学游戏', lobbyChallenges:'挑战', settings:'设置', profileDone:'完成', camFront:'前视', camIso:'斜视', camTop:'俯视', camRotate:'360°', chooseLanguage:'🌐 选择语言', languageHint:'语言选择将保存在此设备上。', languageSaved:'已选择中文。',
         ageLabel:'1. 选择年龄 / 年级（必填）：', chooseAge:'🎓 点击选择年龄 / 年级', ageRequired:'⚠️ 请选择年龄，以获得适合程度的题目。', schoolClassLabel:'2. 学校和班级：', schoolPlaceholder:'学校名称', classPlaceholder:'班级名称', nameLabel:'3. 输入你的全名：', namePlaceholder:'输入你的全名', playerProfile:'MathBina 玩家资料', avatarLabel:'4. 选择你的头像：', enterWorld:'🚀 进入梦想家园！',
         brandSubtitle:'梦想房屋建造任务 — 小学一年级至六年级数学', developerLabel:'👨‍💻 系统开发者：', communityGallery:'🏘️ 好友房屋画廊', communityAdd:'使用 MathBina ID 添加好友房屋', viewGallery:'查看画廊 →', copyId:'📋 复制 ID', deviceAccounts:'👥 设备账户', newAccount:'＋ 新账户', avatarBuilder:'小小建筑师', avatarDesigner:'房屋设计师', avatarAgent:'密码特工', avatarRobot:'机甲建造者', leaderboard:'📅 日历排行榜', recordTemplate:'📄 记录检查模板', teacherTools:'⚙️ 教师工具', profile:'✏️ 资料', undo:'↶ 撤销', redo:'↷ 重做', rotate:'↻ 旋转积木', buildHelp:'点击格子建造 • 拖动旋转 • 捏合/滚动缩放', coinsUnit:'金币', blocksUnit:'积木', levelUnit:'层', stageUnit:'等级', houseProgress:'房屋进度', yourHouse:'房屋', visitHint:'点击浮岛参观好友房屋', nameRequired:'⚠️ 请先输入你的全名！', fillName:'输入姓名以读取已保存进度与 ID。', progressFound:'💾 找到之前的进度：{blocks} 积木就绪。', idStable:'🪪 ID {id} 已绑定此设备。', idWillGenerate:'🪪 进入后自动生成 ID。', welcomeBack:'✅ 欢迎回来，{name}！正在检查云端存档…', checkingHouse:'☁️ 正在检查 {name} 的云端房屋…',
         mathShooter:'赚取 XP：数学射击', mathWheel:'赚取 XP：乘法转盘', arcade:'XP 街机', shop:'积木与乐高商店', eraser:'橡皮工具', photo:'拍摄房屋照片', tools:'工具：', buyMore:'+ 购买更多积木', more:'更多', close:'关闭',
@@ -3564,7 +3577,7 @@
         hello:'大家好！👋', nice_house:'你的房子真漂亮！🏡✨', great_build:'建得真棒！🧱👏', lets_math:'一起玩数学吧！🎯', good_luck:'祝你好运！⭐', thank_you:'谢谢！😊', wow:'哇，真有创意！🌈', keep_going:'继续建造！💪'
       },
       ta: {
-        language:'தமிழ்', settings:'அமைப்புகள்', profileDone:'முடிந்தது', camFront:'முன்', camIso:'சாய்வு', camTop:'மேல்', camRotate:'360°', chooseLanguage:'🌐 மொழியைத் தேர்ந்தெடுக்கவும்', languageHint:'மொழித் தேர்வு இந்தச் சாதனத்தில் சேமிக்கப்படும்.', languageSaved:'தமிழ் தேர்ந்தெடுக்கப்பட்டது.',
+        language:'தமிழ்', lobbyMath:'கணிதம்', lobbyChallenges:'சவால்கள்', settings:'அமைப்புகள்', profileDone:'முடிந்தது', camFront:'முன்', camIso:'சாய்வு', camTop:'மேல்', camRotate:'360°', chooseLanguage:'🌐 மொழியைத் தேர்ந்தெடுக்கவும்', languageHint:'மொழித் தேர்வு இந்தச் சாதனத்தில் சேமிக்கப்படும்.', languageSaved:'தமிழ் தேர்ந்தெடுக்கப்பட்டது.',
         ageLabel:'1. வயது / ஆண்டைத் தேர்வுசெய்க (கட்டாயம்):', chooseAge:'🎓 வயது / ஆண்டைத் தேர்வு செய்ய தட்டவும்', ageRequired:'⚠️ உங்கள் நிலைக்கு ஏற்ற கேள்விகளுக்காக வயதைத் தேர்வுசெய்க.', schoolClassLabel:'2. பள்ளி மற்றும் வகுப்பு:', schoolPlaceholder:'பள்ளியின் பெயர்', classPlaceholder:'வகுப்பின் பெயர்', nameLabel:'3. உங்கள் முழுப் பெயரை உள்ளிடவும்:', namePlaceholder:'உங்கள் முழுப் பெயரைத் தட்டச்சு செய்யவும்', playerProfile:'MathBina விளையாட்டு வீரர் சுயவிவரம்', avatarLabel:'4. உங்கள் அவதாரைத் தேர்வுசெய்யவும்:', enterWorld:'🚀 உங்கள் கனவு வீட்டுக்குள் செல்லுங்கள்!',
         brandSubtitle:'கனவு வீடு கட்டும் பணி — ஆண்டு 1 முதல் ஆண்டு 6 வரை கணிதம்', developerLabel:'👨‍💻 அமைப்பு உருவாக்குநர்:', communityGallery:'🏘️ நண்பர்களின் வீட்டு காட்சியகம்', communityAdd:'MathBina ID மூலம் நண்பரின் வீட்டைச் சேர்க்கவும்', viewGallery:'காட்சியகத்தைப் பார்க்க →', copyId:'📋 ID நகலெடு', deviceAccounts:'👥 சாதனக் கணக்குகள்', newAccount:'＋ புதிய கணக்கு', avatarBuilder:'இளம் கட்டிடக் கலைஞர்', avatarDesigner:'வீட்டு வடிவமைப்பாளர்', avatarAgent:'கிரிப்டோ முகவர்', avatarRobot:'மெக்கா கட்டுநர்', leaderboard:'📅 நாள்காட்டி தரவரிசை', recordTemplate:'📄 பதிவு ஆய்வு வார்ப்புரு', teacherTools:'⚙️ ஆசிரியர் கருவிகள்', profile:'✏️ சுயவிவரம்', undo:'↶ செயல்தவிர்', redo:'↷ மீண்டும் செய்', rotate:'↻ கட்டையைச் சுழற்று', buildHelp:'கட்ட தட்டைத் தட்டவும் • சுழற்ற இழுக்கவும் • பெரிதாக்க கிள்ளவும்', coinsUnit:'நாணயங்கள்', blocksUnit:'கட்டைகள்', levelUnit:'நிலை', stageUnit:'நிலை', houseProgress:'வீட்டு முன்னேற்றம்', yourHouse:'வீடு', visitHint:'நண்பரின் வீட்டைக் காண மிதக்கும் தீவைத் தட்டவும்', nameRequired:'⚠️ முதலில் உங்கள் முழுப் பெயரை உள்ளிடவும்!', fillName:'சேமிப்பை ஏற்ற பெயரை உள்ளிடவும்.', progressFound:'💾 முந்தைய முன்னேற்றம்: {blocks} கட்டைகள் தயார்.', idStable:'🪪 ID {id} சாதனத்தில் உள்ளது.', idWillGenerate:'🪪 நுழைந்ததும் ID உருவாகும்.', welcomeBack:'✅ மீண்டும் வரவேற்கிறோம், {name}! மேகச் சேமிப்பைச் சரிபார்க்கிறது…', checkingHouse:'☁️ {name} வீட்டின் மேகச் சேமிப்பைச் சரிபார்க்கிறது…',
         mathShooter:'XP பெற: கணித சுடுதல்', mathWheel:'XP பெற: பெருக்கல் சக்கரம்', arcade:'XP ஆர்கேட்', shop:'கட்டைகள் மற்றும் LEGO கடை', eraser:'அழிக்கும் கருவி', photo:'வீட்டைப் படம் எடுக்கவும்', tools:'கருவிகள்:', buyMore:'+ மேலும் கட்டைகள் வாங்கவும்', more:'மேலும்', close:'மூடு',
@@ -3917,9 +3930,8 @@
         }
         if (!document.fullscreenEnabled) throw new Error('Fullscreen unavailable');
         await document.documentElement.requestFullscreen();
-        if (screen.orientation?.lock) await screen.orientation.lock('landscape').catch(() => {});
       } catch {
-        showToast('Untuk paparan lebih luas, putar telefon ke landskap.');
+        showToast('Skrin penuh tidak tersedia dalam pelayar ini.');
       }
     }
 
@@ -3928,7 +3940,6 @@
       document.querySelectorAll('.fullscreen-label').forEach((element) => {
         element.textContent = full ? 'Keluar skrin penuh' : 'Skrin penuh';
       });
-      if (!full) screen.orientation?.unlock?.();
     });
     const LEADERBOARD_KEY = "MATH_CRAFT_LEADERBOARD_SK_RANGGU_V2";
     const DEVICE_PROFILE_KEY = "MATHBINA_DEVICE_PROFILE_V1";
@@ -4327,6 +4338,16 @@
         trigger.classList.toggle('missing', !STATE.age);
       }
       if (STATE.age) requestAnimationFrame(() => scrollSelectedAgeIntoView(false));
+    }
+
+    function toggleLobbyActivity(id, trigger) {
+      const open = trigger.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('.mobile-activity').forEach(button => {
+        const active = button === trigger && open;
+        button.setAttribute('aria-expanded', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).classList.toggle('mobile-activity-open', active);
+      });
+      if (open) document.getElementById(id).scrollIntoView({block:'nearest'});
     }
 
     function setMobileProfileOpen(forceOpen) {
@@ -4757,11 +4778,11 @@
 
       // Canvas Click & Touch
       sCanvas.addEventListener('pointerdown', (e) => {
-        const rect = sCanvas.getBoundingClientRect();
+        const rect = gameBox(sCanvas);
         const scaleX = sCanvas.width / rect.width;
         const scaleY = sCanvas.height / rect.height;
-        const clickX = (e.clientX - rect.left) * scaleX;
-        const clickY = (e.clientY - rect.top) * scaleY;
+        const clickX = (gamePoint(e).x - rect.left) * scaleX;
+        const clickY = (gamePoint(e).y - rect.top) * scaleY;
 
         const cellW = sCanvas.width / GRID_COLS;
         const cellH = sCanvas.height / GRID_ROWS;
@@ -5210,6 +5231,25 @@
     function launchArcadeGame() { openMathTopicPicker('arcade'); }
     function launchGameFromLobby(game) { openMathTopicPicker(game, true); }
 
+    function sidewaysGame() {
+      return document.documentElement.classList.contains('mathbina-sideways');
+    }
+
+    function gamePoint(event) {
+      return sidewaysGame() ? {x:event.clientY, y:-event.clientX} : {x:event.clientX, y:event.clientY};
+    }
+
+    function gameBox(element) {
+      const rect = element.getBoundingClientRect();
+      if (!sidewaysGame()) return rect;
+      return {left:rect.top, top:-rect.right, right:rect.bottom, bottom:-rect.left, width:rect.height, height:rect.width};
+    }
+
+    function gameSize() {
+      const stage = document.getElementById('mathbina-shell');
+      return {width:stage.clientWidth, height:stage.clientHeight};
+    }
+
     function startMathShooter() {
       closeSafeChat();
       hideToast();
@@ -5303,7 +5343,7 @@
       if (!arcadeSpaceCanvas) return;
       const field = document.getElementById('arcade-field');
       if (!field) return;
-      const rect = field.getBoundingClientRect();
+      const rect = gameBox(field);
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       arcadeCanvasWidth = rect.width;
       arcadeCanvasHeight = rect.height;
@@ -5368,8 +5408,8 @@
       if (shipEl && STATE.arcade.running) {
         const field = document.getElementById('arcade-field');
         if (field) {
-          const fieldRect = field.getBoundingClientRect();
-          const shipRect = shipEl.getBoundingClientRect();
+          const fieldRect = gameBox(field);
+          const shipRect = gameBox(shipEl);
           const cx = shipRect.left + shipRect.width / 2 - fieldRect.left;
           const ty = shipRect.top - fieldRect.top + 76;
           arcadeThrusterParticles.push({
@@ -5415,14 +5455,15 @@
       // 5. Plasma Laser Bolts & Target Collisions
       const targets = [...document.querySelectorAll('.arcade-answer-target')];
       const field = document.getElementById('arcade-field');
-      const fieldRect = field ? field.getBoundingClientRect() : null;
+      const fieldRect = field ? gameBox(field) : null;
 
       let closestTarget = null;
       let minDistance = Infinity;
       if (fieldRect && shipEl) {
-        const shipCenter = shipEl.getBoundingClientRect().left + shipEl.getBoundingClientRect().width / 2;
+        const shipRect = gameBox(shipEl);
+        const shipCenter = shipRect.left + shipRect.width / 2;
         targets.forEach(t => {
-          const rect = t.getBoundingClientRect();
+          const rect = gameBox(t);
           const dist = Math.abs(rect.left + rect.width / 2 - shipCenter);
           if (dist < minDistance) {
             minDistance = dist;
@@ -5443,7 +5484,7 @@
         let hitTarget = null;
         if (fieldRect) {
           for (const target of targets) {
-            const tr = target.getBoundingClientRect();
+            const tr = gameBox(target);
             const tx = tr.left - fieldRect.left;
             const ty = tr.top - fieldRect.top;
             if (bolt.x >= tx && bolt.x <= tx + tr.width && bolt.y >= ty && bolt.y <= ty + tr.height) {
@@ -5530,8 +5571,8 @@
       if (!targetEl) return;
       const field = document.getElementById('arcade-field');
       if (!field) return;
-      const fr = field.getBoundingClientRect();
-      const tr = targetEl.getBoundingClientRect();
+      const fr = gameBox(field);
+      const tr = gameBox(targetEl);
       const cx = tr.left + tr.width / 2 - fr.left;
       const cy = tr.top + tr.height / 2 - fr.top;
 
@@ -5575,8 +5616,8 @@
         const field = document.getElementById('arcade-field');
         const ship = document.getElementById('arcade-player');
         if (!field || !ship) return;
-        const fieldRect = field.getBoundingClientRect();
-        const shipRect = ship.getBoundingClientRect();
+        const fieldRect = gameBox(field);
+        const shipRect = gameBox(ship);
         const shipCenterX = shipRect.left + shipRect.width / 2 - fieldRect.left;
         const cannonY = shipRect.top - fieldRect.top + 8;
         arcadeLasers.push({
@@ -5721,14 +5762,14 @@
 
       const trackPointer = (clientX) => {
         if (!STATE.arcade.running) return;
-        const rect = field.getBoundingClientRect();
+        const rect = gameBox(field);
         const percent = ((clientX - rect.left) / rect.width) * 100;
         STATE.arcade.targetShipX = Math.max(8, Math.min(92, percent));
       };
 
       field.addEventListener('pointerdown', event => {
         if (!STATE.arcade.running) return;
-        trackPointer(event.clientX);
+        trackPointer(gamePoint(event).x);
         if (!event.target.closest('button')) {
           fireArcadeLaser();
         }
@@ -5736,12 +5777,12 @@
 
       field.addEventListener('pointermove', event => {
         if (!STATE.arcade.running) return;
-        trackPointer(event.clientX);
+        trackPointer(gamePoint(event).x);
       });
 
       field.addEventListener('touchmove', event => {
         if (!STATE.arcade.running || !event.touches.length) return;
-        trackPointer(event.touches[0].clientX);
+        trackPointer(gamePoint(event.touches[0]).x);
       }, { passive: true });
 
       window.addEventListener('keydown', event => {
@@ -5784,8 +5825,8 @@
       if (!STATE.arcade.running || STATE.arcade.locked || STATE.arcade.shotInFlight) return;
       STATE.arcade.shotInFlight = true;
       const field = document.getElementById('arcade-field');
-      const fieldRect = field ? field.getBoundingClientRect() : { left: 0, width: window.innerWidth };
-      const targetRect = target.getBoundingClientRect();
+      const fieldRect = field ? gameBox(field) : { left: 0, width: gameSize().width };
+      const targetRect = gameBox(target);
       const targetPercent = ((targetRect.left + targetRect.width / 2 - fieldRect.left) / fieldRect.width) * 100;
       STATE.arcade.targetShipX = Math.max(8, Math.min(92, targetPercent));
       setTimeout(() => fireArcadeLaser(answerIndex,target), 40);
@@ -5801,14 +5842,14 @@
         STATE.arcade.shotInFlight = false;
         return;
       }
-      const fieldRect = field.getBoundingClientRect();
-      const shipRect = ship.getBoundingClientRect();
+      const fieldRect = gameBox(field);
+      const shipRect = gameBox(ship);
       const shipCenter = shipRect.left + shipRect.width / 2;
       let target = forcedTarget;
       let answerIndex = forcedIndex;
       if (!target) {
         target = enemies.reduce((nearest,enemy) => {
-          const rect = enemy.getBoundingClientRect();
+          const rect = gameBox(enemy);
           const distance = Math.abs(rect.left + rect.width / 2 - shipCenter);
           return !nearest || distance < nearest.distance ? { enemy, distance } : nearest;
         },null);
@@ -5821,11 +5862,11 @@
         }
         target = target.enemy;
         answerIndex = Number(target.dataset.answerIndex);
-        const targetRect = target.getBoundingClientRect();
+        const targetRect = gameBox(target);
         setArcadeShipPosition(((targetRect.left + targetRect.width / 2 - fieldRect.left) / fieldRect.width) * 100);
       }
       STATE.arcade.shotInFlight = true;
-      const targetRect = target.getBoundingClientRect();
+      const targetRect = gameBox(target);
       const laser = document.createElement('div');
       laser.className = 'arcade-laser';
       laser.style.left = `${shipCenter - fieldRect.left - 3}px`;
@@ -5955,12 +5996,12 @@
 
       // Pointer tracking for aiming crosshair & interactive hover
       s.canvas.addEventListener('pointermove', (e) => {
-        const rect = s.canvas.getBoundingClientRect();
+        const rect = gameBox(s.canvas);
         const scaleX = s.canvas.width / rect.width;
         const scaleY = s.canvas.height / rect.height;
         s.crosshair = {
-          x: (e.clientX - rect.left) * scaleX,
-          y: (e.clientY - rect.top) * scaleY,
+          x: (gamePoint(e).x - rect.left) * scaleX,
+          y: (gamePoint(e).y - rect.top) * scaleY,
           active: true
         };
       });
@@ -5970,11 +6011,11 @@
       });
 
       s.canvas.addEventListener('pointerdown', (e) => {
-        const rect = s.canvas.getBoundingClientRect();
+        const rect = gameBox(s.canvas);
         const scaleX = s.canvas.width / rect.width;
         const scaleY = s.canvas.height / rect.height;
-        const clickX = (e.clientX - rect.left) * scaleX;
-        const clickY = (e.clientY - rect.top) * scaleY;
+        const clickX = (gamePoint(e).x - rect.left) * scaleX;
+        const clickY = (gamePoint(e).y - rect.top) * scaleY;
         s.crosshair = { x: clickX, y: clickY, active: true };
         handleShooterCanvasClick(clickX, clickY);
       });
@@ -5987,7 +6028,7 @@
       const s = STATE.shooter;
       s.clouds = [];
       const numClouds = 6;
-      const w = s.canvas ? s.canvas.width : window.innerWidth;
+      const w = s.canvas ? s.canvas.width : gameSize().width;
       for (let i = 0; i < numClouds; i++) {
         s.clouds.push({
           x: (w / numClouds) * i + Math.random() * 80,
@@ -6002,8 +6043,9 @@
     function resizeShooterCanvas() {
       const s = STATE.shooter;
       if (!s.canvas) return;
-      s.canvas.width = window.innerWidth;
-      s.canvas.height = window.innerHeight;
+      const size = gameSize();
+      s.canvas.width = size.width;
+      s.canvas.height = size.height;
       s.cannon.x = Math.max(100, s.canvas.width * 0.12);
       s.cannon.y = s.canvas.height - 75;
     }
@@ -8781,7 +8823,7 @@
     }
 
     function createGroundGrid() {
-      const groundMat = new THREE.MeshStandardMaterial({ map: makePatternTexture('stone','#5bd66f','#2f9e44'), roughness:.88, metalness:0 });
+      const groundMat = new THREE.MeshStandardMaterial({ map: makePatternTexture('stone','#68c969','#53ad54'), roughness:.88, metalness:0 });
       groundMat.map.wrapS = groundMat.map.wrapT = THREE.RepeatWrapping; groundMat.map.repeat.set(14,8);
       const ground = new THREE.Mesh(new THREE.BoxGeometry(GRID_COLS,.18,GRID_ROWS), groundMat);
       ground.position.y = -.1; ground.receiveShadow = true; V3.scene.add(ground);
@@ -8810,7 +8852,7 @@
       for (let x=0;x<=GRID_COLS;x++) pts.push(x-GRID_COLS/2,.01,-GRID_ROWS/2, x-GRID_COLS/2,.01,GRID_ROWS/2);
       for (let z=0;z<=GRID_ROWS;z++) pts.push(-GRID_COLS/2,.01,z-GRID_ROWS/2, GRID_COLS/2,.01,z-GRID_ROWS/2);
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
-      V3.scene.add(new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0x167c35,transparent:true,opacity:.48})));
+      V3.scene.add(new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0x167c35,transparent:true,opacity:.22})));
     }
 
     function createSkyEnvironment() {
@@ -8909,8 +8951,8 @@
 
     function openFriendIslandFromPointer(e) {
       if(!V3.raycaster||!V3.friendIslandTargets.length)return false;
-      const rect=V3.renderer.domElement.getBoundingClientRect();
-      const pointer=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+      const rect=gameBox(V3.renderer.domElement);
+      const pointer=new THREE.Vector2((gamePoint(e).x-rect.left)/rect.width*2-1,-((gamePoint(e).y-rect.top)/rect.height)*2+1);
       V3.raycaster.setFromCamera(pointer,V3.camera);
       const hit=V3.raycaster.intersectObjects(V3.friendIslandTargets,true)[0];
       if(!hit)return false;
@@ -8960,7 +9002,10 @@
       showToast('🏡 Kembali ke rumah anda. Alat binaan dibuka semula.');
     }
 
-    const widePhoneCamera = matchMedia('(orientation: landscape) and (max-width: 1100px) and (max-height: 540px)');
+    function widePhoneCamera() {
+      const {width, height} = gameSize();
+      return width > height && width <= 1100 && height <= 540;
+    }
 
     function initSandboxCanvas() {
       if (!window.THREE) {
@@ -8974,13 +9019,13 @@
       V3.scene.background = new THREE.Color(0x65c9ff);
       V3.scene.fog = new THREE.FogExp2(0xbbe9ff,.018);
       V3.camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
-      if (widePhoneCamera.matches) {
+      if (widePhoneCamera()) {
         V3.yaw = 0;
         V3.pitch = 1.22;
         V3.distance = 12;
       }
       V3.renderer = new THREE.WebGLRenderer({ canvas, antialias:true, preserveDrawingBuffer:true, alpha:false });
-      V3.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2));
+      V3.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, gameSize().width < 700 ? 1.5 : 2));
       V3.renderer.outputColorSpace = THREE.SRGBColorSpace;
       V3.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       V3.renderer.toneMappingExposure = 1.16;
@@ -9026,12 +9071,12 @@
       if (!V3.camera) return;
       const cp=Math.cos(V3.pitch), sp=Math.sin(V3.pitch);
       V3.camera.position.set(Math.sin(V3.yaw)*cp*V3.distance, sp*V3.distance, Math.cos(V3.yaw)*cp*V3.distance);
-      const centerHeight = widePhoneCamera.matches ? Math.min(2, .35 + STATE.buildLevel * .45) : 2;
+      const centerHeight = widePhoneCamera() ? Math.min(2, .35 + STATE.buildLevel * .45) : 2;
       V3.camera.lookAt(0, centerHeight, 0);
     }
 
     function zoomBuildCamera(amount) {
-      V3.distance = Math.max(widePhoneCamera.matches ? 7 : 9, Math.min(32, V3.distance + amount));
+      V3.distance = Math.max(widePhoneCamera() ? 7 : 9, Math.min(32, V3.distance + amount));
       updateCamera();
     }
 
@@ -9047,7 +9092,7 @@
       canvas.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
         canvas.setPointerCapture(e.pointerId);
-        V3.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+        V3.pointers.set(e.pointerId, gamePoint(e));
         if (V3.pointers.size > 1) {
           V3.moved = true;
           if (V3.pointers.size === 2) V3.pinchDistance = pinchSpan();
@@ -9055,15 +9100,15 @@
         }
         V3.moved = false;
         V3.pointerId = e.pointerId;
-        V3.lastX = e.clientX;
-        V3.lastY = e.clientY;
+        V3.lastX = gamePoint(e).x;
+        V3.lastY = gamePoint(e).y;
       });
       canvas.addEventListener('pointermove', e => {
         if (!V3.pointers.has(e.pointerId)) {
           if (e.pointerType === 'mouse' && !V3.pointers.size) updateTargetFromPointer(e);
           return;
         }
-        V3.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+        V3.pointers.set(e.pointerId, gamePoint(e));
         if (V3.pointers.size === 2) {
           const span = pinchSpan();
           if (V3.pinchDistance) zoomBuildCamera(-(span - V3.pinchDistance) * .035);
@@ -9071,14 +9116,15 @@
           return;
         }
         if (V3.pointers.size !== 1 || V3.pointerId !== e.pointerId) return;
-        const dx = e.clientX - V3.lastX, dy = e.clientY - V3.lastY;
+        const position = gamePoint(e);
+        const dx = position.x - V3.lastX, dy = position.y - V3.lastY;
         const threshold = e.pointerType === 'touch' ? 9 : 5;
         if (!V3.moved && Math.hypot(dx, dy) < threshold) return;
         V3.moved = true;
         V3.yaw -= dx * .009;
         V3.pitch = Math.max(.3, Math.min(1.25, V3.pitch + dy * .006));
-        V3.lastX = e.clientX;
-        V3.lastY = e.clientY;
+        V3.lastX = gamePoint(e).x;
+        V3.lastY = gamePoint(e).y;
         updateCamera();
       });
       const endPointer = e => {
@@ -9112,8 +9158,8 @@
 
     function updateTargetFromPointer(e) {
       if (!V3.raycaster || !V3.buildPlane) return;
-      const rect=V3.renderer.domElement.getBoundingClientRect();
-      const pointer=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+      const rect=gameBox(V3.renderer.domElement);
+      const pointer=new THREE.Vector2((gamePoint(e).x-rect.left)/rect.width*2-1,-((gamePoint(e).y-rect.top)/rect.height)*2+1);
       V3.raycaster.setFromCamera(pointer,V3.camera);
       const hit=V3.raycaster.intersectObject(V3.buildPlane,false)[0];
       if(!hit){V3.targetCell=null;updatePreviewMesh();return;}
@@ -9124,7 +9170,7 @@
 
     function updateBuildPlane() {
       if (V3.buildPlane) V3.buildPlane.position.y=STATE.buildLevel+.02;
-      if (widePhoneCamera.matches) updateCamera();
+      if (widePhoneCamera()) updateCamera();
       V3.targetCell=null; updatePreviewMesh();
     }
 
@@ -10276,7 +10322,7 @@
       } else if (mode === 'top') {
         V3.yaw = 0; V3.pitch = 1.25;
       }
-      V3.distance = widePhoneCamera.matches ? 12 : 18;
+      V3.distance = widePhoneCamera() ? 12 : 18;
       updateCamera();
     }
 
@@ -10294,8 +10340,15 @@
         resizeSandboxCanvas();
         resizeVoxelRenderer();
         resizeShooterCanvas();
+        resizeArcadeSpaceCanvas();
       }, 120);
     }
+    window.addEventListener('mathbinascreenchange', () => {
+      V3.pointers.clear();
+      V3.pointerId = null;
+      V3.pinchDistance = 0;
+      refreshResponsiveGameLayout();
+    });
     window.addEventListener('orientationchange', refreshResponsiveGameLayout);
     if (window.visualViewport) window.visualViewport.addEventListener('resize', refreshResponsiveGameLayout);
 
@@ -10495,6 +10548,7 @@
       </section>
     </div>
   </dialog>
-  <script type="module" src="kampung.mjs?v=telefon39b"></script>
+</div>
+  <script type="module" src="kampung.mjs?v=landskap40"></script>
 </body>
 </html>

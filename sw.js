@@ -1,10 +1,10 @@
-const CACHE_NAME = 'mathbina-v39-telefon-3';
+const CACHE_NAME = 'mathbina-v40-landskap';
 const APP_SHELL = [
   './',
   './index.html',
-  './mathbina-layout.css?v=telefon39b',
+  './mathbina-layout.css?v=landskap40',
   './mathbina-kampung-mula.jpg',
-  './kampung.mjs?v=telefon39b',
+  './kampung.mjs?v=landskap40',
   './kampung-model.mjs',
   './firebase-config.js',
   './math-topics.js',

@@ -153,7 +153,7 @@ assert.match(html, /environment\.userData\.clouds/, 'awan latar mesti boleh berg
 assert.match(html, /new THREE\.CircleGeometry\(48,48\)/, 'air di bawah pulau mesti dipaparkan');
 assert.match(html, /new THREE\.ConeGeometry\(7\.55,2\.9,8\)/, 'tapak binaan mesti kelihatan seperti pulau terapung');
 assert.match(html, /THREE\.ACESFilmicToneMapping/, 'pemetaan tona sinematik mesti digunakan');
-assert.match(html, /window\.innerWidth < 700 \? 1\.5 : 2/, 'kualiti piksel mesti dihadkan secara automatik pada telefon');
+assert.match(html, /gameSize\(\)\.width < 700 \? 1\.5 : 2/, 'kualiti piksel mesti dihadkan secara automatik pada telefon');
 assert.match(html, /id="modal-safe-chat"/, 'Chat Ceria mesti mempunyai modal mesra telefon');
 assert.match(html, /const SAFE_CHAT_MESSAGES/, 'chat murid mesti menggunakan mesej selamat yang dipilih lebih awal');
 assert.match(html, /function sendSafeChatMessage/, 'mesej Chat Ceria mesti boleh dihantar');

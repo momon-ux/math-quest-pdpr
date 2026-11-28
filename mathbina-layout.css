@@ -518,3 +518,182 @@
   .rotation-indicator { right: max(7px, env(safe-area-inset-right)); }
   .build-challenge-banner { left: max(7px, env(safe-area-inset-left)); max-width: min(88%, 640px); }
 }
+
+#mathbina-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  container: mathbina / size;
+}
+#mathbina-shell #app-container { width: 100%; height: 100%; }
+.mathbina-sideways #mathbina-shell {
+  position: fixed;
+  top: 0;
+  left: 100%;
+  width: 100dvh;
+  height: 100dvw;
+  transform-origin: top left;
+  transform: rotate(90deg);
+}
+.mathbina-sideways dialog[open] {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  margin: 0;
+  width: min(860px, calc(100dvh - 24px));
+  max-width: none;
+  max-height: calc(100dvw - 22px);
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.mathbina-sideways #view-wheel { overflow: auto; justify-content: start; }
+.mathbina-sideways .wheel-card-container { width: 98cqw; max-width: 98cqw; min-height: 0; max-height: none; }
+.mathbina-sideways .wheel-spinner-row { flex-flow: row nowrap; }
+.mathbina-sideways .wheel-right-panel { flex: 1; width: auto; min-width: 0; }
+.mathbina-sideways #wheel-canvas { width: min(40cqw, 66cqh); height: auto; }
+.mathbina-sideways .game-modal-box { max-height: 94cqh; }
+.mathbina-sideways .shooter-bottom-answers { width: calc(100% - 20px); }
+
+.mobile-activity { display: none; }
+.mathbina-mobile #view-lobby {
+  background: linear-gradient(90deg, #071c37f2 0%, #0a294abb 40%, #0a294a04 82%),
+    url('mathbina-kampung-mula.jpg') 60% center / cover;
+  overflow: auto;
+}
+.mathbina-mobile #view-lobby :is(.community-backdrop,.community-spotlight,.lobby-footer,.credit-badge,.lobby-header-actions),
+.mathbina-mobile #view-lobby::after { display: none; }
+.mathbina-mobile #view-lobby .lobby-box {
+  display: flex;
+  height: auto;
+  min-height: 100%;
+  padding: clamp(12px, 3cqw, 28px);
+  background: transparent;
+}
+.mathbina-mobile .lobby-header { flex-flow: row; align-items: center; }
+.mathbina-mobile :is(.sub-badge,.lobby-play > h2) { display: none; }
+.mathbina-mobile .mobile-home-actions { display: flex; }
+.mathbina-mobile .lobby-workspace { grid-template-columns: minmax(0, 1fr); }
+.mathbina-mobile .lobby-profile:not(.mobile-profile-open) { display: none; }
+.mathbina-mobile .mobile-profile-open { background: #eef8ff; max-width: 560px; }
+.mathbina-mobile .mobile-profile-done { display: block; }
+.mathbina-mobile .lobby-play {
+  grid-template-columns: minmax(0,1fr);
+  width: min(100%, 520px);
+  gap: 10px;
+  padding: clamp(12px, 7cqh, 38px) 0 0;
+}
+.mathbina-mobile .lobby-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+.mathbina-mobile .lobby-primary-actions #enter-world-btn {
+  order: -1;
+  flex: 0 0 100%;
+  min-height: 54px;
+  margin-bottom: 5px;
+  border: 1px solid #fff2c2;
+  border-radius: 10px;
+  background: #ffda81;
+  color: #273450;
+  font-size: 1.26rem;
+  font-weight: 850;
+  box-shadow: 0 3px 0 #9a6525;
+  filter: none;
+}
+.mathbina-mobile .lobby-primary-actions :is(.village-entry,.lobby-records-btn,.mobile-activity) {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  padding: 6px 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f3f9ff;
+  font: inherit;
+  font-size: .93rem;
+  font-weight: 800;
+  text-align: left;
+  text-shadow: 0 1px 4px #0b2041;
+  box-shadow: none;
+  cursor: pointer;
+}
+.mathbina-mobile .lobby-primary-actions :is(.village-entry,.lobby-records-btn,.mobile-activity):hover,
+.mathbina-mobile .mobile-activity[aria-expanded="true"] { color: #ffe19a; }
+.mathbina-mobile .lobby-play :is(.lobby-games-hub,.challenge-hub):not(.mobile-activity-open) { display: none; }
+.mathbina-mobile .lobby-play :is(.lobby-games-hub,.challenge-hub).mobile-activity-open {
+  padding: 8px 12px;
+  border: 1px solid #a4c4dc;
+  border-radius: 12px;
+  background: #0a2447ed;
+  box-shadow: none;
+}
+.mathbina-mobile .lobby-games-hub-header, .mathbina-mobile .challenge-hub h3 { display: none; }
+.mathbina-mobile :is(.lobby-games-hub-grid,.challenge-grid) { display: grid; grid-template-columns: 1fr; gap: 0; }
+.mathbina-mobile :is(.lobby-game-btn,.challenge-grid button) {
+  justify-content: start;
+  min-height: 44px;
+  padding: 7px 4px;
+  border: 0;
+  border-bottom: 1px solid #a4c4dc52;
+  border-radius: 0;
+  background: transparent;
+  color: #f3f9ff;
+  text-align: left;
+  box-shadow: none;
+}
+.mathbina-mobile :is(.lobby-game-btn:last-child,.challenge-grid button:last-child) { border-bottom: 0; }
+.mathbina-mobile :is(.lobby-game-btn .game-btn-text b,.challenge-grid strong) { color: #f3f9ff; font-size: .97rem; }
+.mathbina-mobile #view-sandbox :is(.build-help,.build-challenge-banner) { display: none; }
+
+@container mathbina (min-width: 600px) and (max-width: 1100px) and (max-height: 540px) {
+  .mathbina-mobile .lobby-play { width: min(100%, 420px); }
+  .mathbina-sideways #view-sandbox .sandbox-top-hud {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 54;
+    pointer-events: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .mathbina-sideways .sandbox-top-hud .player-hud-badge {
+    padding: 4px 7px;
+    border-radius: 8px;
+    background: #f2f9fff2;
+  }
+  .mathbina-sideways .sandbox-top-hud .hud-actions-group { pointer-events: auto; }
+  .mathbina-sideways #view-sandbox .sandbox-action-ribbon {
+    position: absolute;
+    top: 54px;
+    left: 7px;
+    z-index: 53;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 129px;
+    padding: 4px;
+    border: 1px solid #bfdafa;
+    border-radius: 11px;
+    background: #203958e6;
+  }
+  .mathbina-sideways .sandbox-action-ribbon .level-control { grid-column: 1 / -1; }
+  .mathbina-sideways .sandbox-action-ribbon .level-control button { width: 40px; }
+  .mathbina-sideways .sandbox-action-ribbon .mobile-more-toggle { margin-left: 0; }
+  .mathbina-sideways .sandbox-action-ribbon .mobile-more-toggle .ribbon-icon { display: none; }
+  .mathbina-sideways .sandbox-action-ribbon .mobile-more-toggle .ribbon-label { display: inline !important; }
+  .mathbina-sideways .expanded .sandbox-extra-tools {
+    inset: 0 auto auto calc(100% + 5px);
+    width: min(405px, 53cqw);
+    max-height: max(124px, calc(100cqh - 115px));
+  }
+  .mathbina-sideways #view-sandbox .sandbox-canvas-wrapper { padding: 0; }
+  .mathbina-sideways #view-sandbox .voxel-stage { border: 0; border-radius: 0; }
+  .mathbina-sideways #view-sandbox .camera-quick-controls { top: 54px; }
+  .mathbina-sideways #view-sandbox .build-status-card { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mathbina-mobile .lobby-primary-actions #enter-world-btn { animation: none; }
+}
