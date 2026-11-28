@@ -1,8 +1,10 @@
-const CACHE_NAME = 'mathbina-v37-landscape';
+const CACHE_NAME = 'mathbina-v38-kampung-4';
 const APP_SHELL = [
   './',
   './index.html',
-  './mathbina-layout.css',
+  './mathbina-layout.css?v=kampung38b',
+  './kampung.mjs?v=kampung38b',
+  './kampung-model.mjs',
   './firebase-config.js',
   './math-topics.js',
   './manifest.webmanifest',

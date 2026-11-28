@@ -142,3 +142,103 @@
   .challenge-grid { grid-template-columns: minmax(0, 1fr); }
   .lobby-header-actions { justify-content: flex-start; }
 }
+
+.village-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 8px 0;
+  border: 1px solid #81c6a9;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #dcf7e9;
+  color: #12533c;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  text-align: left;
+}
+
+.village-entry:hover { background: #c5eedb; }
+.village-entry span { font-size: .8rem; font-weight: 700; }
+
+.village-dialog {
+  inset: 0;
+  width: min(1080px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  border: 1px solid #9ac5ba;
+  border-radius: 18px;
+  padding: clamp(12px, 2vw, 24px);
+  background: #edf9f4;
+  color: #15382e;
+  overflow: auto;
+}
+
+.village-dialog::backdrop { background: #0a251fcc; }
+.village-dialog [hidden] { display: none !important; }
+.village-dialog :is(h2, h3, h4, p) { margin: 0; }
+.village-header, .village-title-row, .village-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.village-status { padding-block: 6px; }
+.village-status:empty { display: none; }
+.village-columns {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+  margin-top: 8px;
+}
+.village-sidebar, .village-card, .village-card form, #village-task-view, #village-teacher {
+  display: grid;
+  gap: 8px;
+}
+.village-card {
+  min-width: 0;
+  border: 1px solid #b8dacd;
+  border-radius: 12px;
+  padding: 12px;
+  background: white;
+}
+.village-dialog label {
+  display: grid;
+  gap: 3px;
+  font-weight: 750;
+  font-size: .92rem;
+}
+.village-dialog :is(input, textarea, select, button) {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  border: 1px solid #78a797;
+  border-radius: 8px;
+  padding: 6px 9px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+.village-dialog button { cursor: pointer; background: #def3e8; font-weight: 800; }
+.village-dialog button:hover { background: #c7ead8; }
+.village-dialog button:disabled { opacity: .65; cursor: wait; }
+.village-dialog summary { cursor: pointer; font-weight: 800; }
+.village-dialog details form { margin-block: 8px; }
+.village-date-fields { display: flex; flex-wrap: wrap; gap: 8px; }
+.village-date-fields label { flex: 1 1 145px; }
+.village-brief { white-space: pre-wrap; overflow-wrap: anywhere; }
+.village-lot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 8px;
+}
+.village-lot-grid button { display: grid; gap: 4px; align-content: start; overflow-wrap: anywhere; }
+.village-lot-grid canvas { display: block; width: 100%; border-radius: 5px; }
+#publish-village-lot { background: #16664d; color: #fff; }
+@media (min-width: 600px) {
+  .village-columns { grid-template-columns: minmax(175px, 245px) minmax(0, 1fr); }
+}

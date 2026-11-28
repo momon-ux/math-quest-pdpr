@@ -2455,7 +2455,7 @@
 
   </style>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-  <link rel="stylesheet" href="mathbina-layout.css">
+  <link rel="stylesheet" href="mathbina-layout.css?v=kampung38b">
 </head>
 <body>
 
@@ -2640,6 +2640,7 @@
         </div>
             <section class="challenge-hub" aria-labelledby="challenge-hub-title">
               <h3 id="challenge-hub-title">Cabaran binaan</h3>
+              <button type="button" id="open-village" class="village-entry">Kampung MathBina <span>Tugasan binaan kelas</span></button>
               <div class="challenge-grid" id="lobby-challenges"></div>
             </section>
         <div class="community-spotlight" role="button" tabindex="0" onclick="openCommunityGallery()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCommunityGallery();}" aria-label="Buka Galeri Rumah Kawan-Kawan">
@@ -2692,6 +2693,7 @@
 
         <div class="hud-actions-group" style="display: flex; gap: 6px;">
           <button type="button" class="challenge-home-btn" id="challenge-home-btn" onclick="returnToLobby()" hidden>Lobi</button>
+          <button type="button" id="publish-village-lot" class="challenge-home-btn" hidden>Hantar binaan</button>
           <button class="hud-action-extra" onclick="openAllGamesModal()" style="width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #0284c7; background: #e0f2fe; color: #0284c7; font-size: 1.05rem; cursor: pointer;" id="btn-all-games-hub" title="Pusat Permainan Matematik Cari XP">🎮</button>
           <button class="hud-action-extra" onclick="toggleGraphicsQuality()" style="width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer;" id="btn-gfx-quality" title="Kualiti Grafik: Lancar / Cantik">⚡</button>
           <button class="language-trigger hud-action-extra" id="btn-language-sandbox" type="button" onclick="openLanguageModal()" title="Language">🌐</button>
@@ -3767,10 +3769,17 @@
       perhentian: { title: 'Perhentian Bas', brief: 'Bina bumbung, bangku dan ruang menunggu.' },
       robot: { title: 'Robot', brief: 'Bina robot dengan kepala, badan dan dua tangan.' }
     });
-    const challengeName = new URLSearchParams(location.search).get('cabaran');
-    const buildChallenge = Object.hasOwn(buildChallenges, challengeName) ? buildChallenges[challengeName] : null;
+    const buildParams = new URLSearchParams(location.search);
+    const challengeName = buildParams.get('cabaran');
+    const villageCode = String(buildParams.get('kampung') || '').trim().toUpperCase().replace(/[\s-]/g, '');
+    const villageTaskRoute = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{12}$/.test(villageCode) &&
+      /^[-A-Za-z0-9_]{20}$/.test(buildParams.get('tugasan'));
+    let buildChallenge = villageTaskRoute ? null : (Object.hasOwn(buildChallenges, challengeName) ? buildChallenges[challengeName] : null);
     const challengeSaveKey = (name) => 'MATHBINA_BUILD_CHALLENGE:' + name;
-    const SAVE_STORAGE_KEY = buildChallenge ? challengeSaveKey(challengeName) : 'MATH_CRAFT_SAVE_SK_RANGGU_V2';
+    const SAVE_STORAGE_KEY = villageTaskRoute
+      ? 'MATHBINA_VILLAGE_LOT:' + villageCode + ':' + buildParams.get('tugasan')
+      : (buildChallenge ? challengeSaveKey(challengeName) : 'MATH_CRAFT_SAVE_SK_RANGGU_V2');
+    let viewingVillageLot = false;
     let loadedSaveUserId = '';
 
     function openBuildChallenge(name) {
@@ -4524,6 +4533,7 @@
     }
 
     function enterBuildingPlot() {
+      if (villageTaskRoute && !buildChallenge) return showToast('Buka tugasan yang aktif dari Kampung MathBina.');
       audio.init();
       updateSchoolClassInput();
       if (!STATE.age || !window.MathBinaTopics.forYear(STATE.grade).length) {
@@ -4558,7 +4568,9 @@
         const banner = document.getElementById('build-challenge-banner');
         banner.textContent = buildChallenge.title + ' · ' + buildChallenge.brief;
         banner.hidden = false;
-        document.getElementById('challenge-home-btn').hidden = false;
+        const home = document.getElementById('challenge-home-btn');
+        home.hidden = false;
+        if (villageTaskRoute) home.textContent = 'Kampung';
       }
       document.getElementById('hud-user-id').textContent = STATE.userId;
 
@@ -4582,11 +4594,13 @@
     function returnToLobby() {
       closeSafeChat();
       hideToast();
+      if (viewingVillageLot) return exitFriendHouseVisit();
       if(V3.visitingEntry)exitFriendHouseVisit();
       saveCurrentStudentState();
       if (buildChallenge) {
         const url = new URL(location.href);
         url.searchParams.delete('cabaran');
+        url.searchParams.delete('tugasan');
         location.assign(url.href);
         return;
       }
@@ -8789,7 +8803,7 @@
       V3.visitingEntry=entry;
       if(V3.preview){V3.scene.remove(V3.preview);V3.preview=null;}
       if(V3.neighborhood)V3.neighborhood.visible=false;
-      renderVoxelSet(sampleIslandVoxels(entry));
+      renderVoxelSet(viewingVillageLot ? entry.voxels : sampleIslandVoxels(entry));
       const banner=document.getElementById('friend-visit-banner');
       const name=document.getElementById('friend-visit-name');
       const owner=document.getElementById('world-owner-label');
@@ -8804,6 +8818,15 @@
     function exitFriendHouseVisit() {
       if(!V3.visitingEntry)return;
       V3.visitingEntry=null;
+      if (viewingVillageLot) {
+        viewingVillageLot = false;
+        document.getElementById('view-sandbox').style.display = 'none';
+        document.getElementById('view-lobby').style.display = 'flex';
+        document.getElementById('village-dialog').showModal();
+        document.getElementById('challenge-home-btn').hidden = !buildChallenge;
+        if (!buildChallenge) document.getElementById('build-challenge-banner').hidden = true;
+        return;
+      }
       rebuildVoxelWorld();
       if(V3.neighborhood)V3.neighborhood.visible=true;
       const banner=document.getElementById('friend-visit-banner');
@@ -9526,6 +9549,7 @@
       applyLanguage(getStoredLanguage());
       initLobbyUI();
       renderLobbyChallenges();
+      if (villageTaskRoute) return;
       if (buildChallenge) {
         const notice = document.getElementById('lobby-challenge-notice');
         notice.textContent = buildChallenge.title + ' · ' + buildChallenge.brief;
@@ -10171,6 +10195,124 @@
       } catch(e){}
     }
 
+    window.MathBinaVillageGame = {
+      profile(activate = false) {
+        if (!STATE.age || !window.MathBinaTopics.forYear(STATE.grade).length) {
+          if (activate) document.getElementById('age-picker-trigger').focus();
+          return null;
+        }
+        const name = document.getElementById('input-student-name').value.trim();
+        if (name.length < 3) {
+          if (activate) document.getElementById('input-student-name').focus();
+          return null;
+        }
+        if (activate) {
+          updateSchoolClassInput();
+          updateStudentNameInput(name);
+          ensurePlayerIdentity();
+        }
+        return STATE.userId ? {id:STATE.userId, alias:galleryDisplayName(name).slice(0, 32)} : null;
+      },
+      prepareTask(task) {
+        buildChallenge = task;
+        const notice = document.getElementById('lobby-challenge-notice');
+        notice.textContent = task.title + ' · ' + task.brief;
+        notice.hidden = false;
+        enterBuildingPlot();
+      },
+      getBlocks() {
+        return V3.visitingEntry || !villageTaskRoute ? [] : STATE.voxels;
+      },
+      cleanBlocks(blocks) {
+        if (!Array.isArray(blocks) || blocks.length > GRID_COLS * GRID_ROWS * (MAX_BUILD_LEVEL + 1)) return [];
+        const types = new Set(BLOCK_CATALOG.map(block => block.id));
+        return blocks.filter(block => block && types.has(block.type) &&
+          Number.isInteger(block.x) && block.x >= 0 && block.x < GRID_COLS &&
+          Number.isInteger(block.y) && block.y >= 0 && block.y <= MAX_BUILD_LEVEL &&
+          Number.isInteger(block.z) && block.z >= 0 && block.z < GRID_ROWS)
+          .map(({x, y, z, type, rotation}) => ({x, y, z, type, rotation: Number.isFinite(rotation) ? rotation : 0}));
+      },
+      drawLot(canvas, entry) { drawGalleryHouse(canvas, entry); },
+      visitLot(entry) {
+        if (!window.THREE) throw new Error('Enjin 3D belum tersedia. Cuba muat semula.');
+        document.getElementById('view-lobby').style.display = 'none';
+        document.getElementById('view-sandbox').style.display = 'flex';
+        const home = document.getElementById('challenge-home-btn');
+        home.hidden = false;
+        home.textContent = 'Kampung';
+        initSandboxCanvas();
+        viewingVillageLot = true;
+        enterFriendHouseVisit(entry);
+        resizeVoxelRenderer();
+      }
+    };
   </script>
+  <dialog class="village-dialog" id="village-dialog" aria-labelledby="village-heading">
+    <header class="village-header">
+      <h2 id="village-heading">Kampung MathBina</h2>
+      <form method="dialog"><button type="submit">Tutup</button></form>
+    </header>
+    <p class="village-status" id="village-status" role="status"></p>
+    <div class="village-columns">
+      <aside class="village-sidebar">
+        <form id="village-join" class="village-card">
+          <h3>Masuk kampung</h3>
+          <label>Kod kampung<input id="village-code" name="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+          <label>Nama pada lot<input id="village-alias" name="alias" maxlength="32" minlength="2" autocomplete="off"></label>
+          <button type="submit">Masuk</button>
+          <p id="village-recent" hidden><button type="button" id="village-resume">Buka kampung terakhir</button></p>
+        </form>
+        <section class="village-card">
+          <h3>Ruang guru</h3>
+          <button type="button" id="village-teacher-signin">Log masuk guru</button>
+          <button type="button" id="village-teacher-signout" hidden>Log keluar guru</button>
+          <div id="village-teacher" hidden>
+            <label>Kampung cikgu<select id="village-owned"></select></label>
+            <form id="village-create">
+              <label>Nama kampung baharu<input name="title" minlength="3" maxlength="80" required></label>
+              <button type="submit">Cipta kampung</button>
+            </form>
+          </div>
+        </section>
+      </aside>
+      <section class="village-card village-main" id="village-content" hidden aria-labelledby="village-title">
+        <div class="village-title-row">
+          <h3 id="village-title"></h3>
+          <button type="button" id="village-copy" hidden></button>
+        </div>
+        <details id="village-task-editor" hidden>
+          <summary id="village-task-summary">Tetapkan tugasan</summary>
+          <form id="village-task-form">
+            <label>Tajuk binaan wajib<input name="title" minlength="3" maxlength="80" required></label>
+            <label>Arahan cikgu<textarea name="brief" rows="3" minlength="3" maxlength="1200" required></textarea></label>
+            <div class="village-date-fields">
+              <label>Tarikh mula<input name="start" type="date" required></label>
+              <label>Tarikh tamat<input name="end" type="date" required></label>
+            </div>
+            <p>Tarikh tamat termasuk sehingga 11.59 malam waktu Sabah.</p>
+            <button type="submit">Simpan tugasan</button>
+            <button type="button" id="village-reset-editor" hidden>Tugasan baharu</button>
+          </form>
+        </details>
+        <p id="village-empty">Cikgu belum menetapkan tugasan untuk kampung ini.</p>
+        <div id="village-task-view" hidden>
+          <label>Tugasan<select id="village-task-select"></select></label>
+          <p id="village-task-date"></p>
+          <p id="village-task-brief" class="village-brief"></p>
+          <div class="village-actions">
+            <button type="button" id="village-build" hidden>Bina di lot saya</button>
+            <button type="button" id="village-edit" hidden>Edit tugasan</button>
+          </div>
+          <div class="village-title-row">
+            <h4>Binaan dalam kampung</h4>
+            <button id="village-refresh" type="button">Muat semula</button>
+          </div>
+          <p id="village-lots-message"></p>
+          <div class="village-lot-grid" id="village-lots"></div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <script type="module" src="kampung.mjs?v=kampung38b"></script>
 </body>
 </html>

@@ -300,3 +300,11 @@ Versi terbaharu memperkenalkan mod binaan **Pelan Rumah Starter Minecraft (Berda
 - **Pautan Langsung:** [https://momon-ux.github.io/math-quest-pdpr/](https://momon-ux.github.io/math-quest-pdpr/)
 - **Repositori GitHub:** [https://github.com/momon-ux/math-quest-pdpr](https://github.com/momon-ux/math-quest-pdpr)
 - **Pembangun Sistem:** Mohammad Fikrey bin Abdul Gapar (SK Ranggu Tawau)
+
+## Kampung MathBina
+
+Guru yang mempunyai peranan Guru MathBina boleh mencipta kampung dan berkongsi satu kod dengan kelas. Tugasan mempunyai tajuk, arahan dan tarikh mula serta tamat dalam waktu Sabah. Murid masuk dengan profil Tahun 1–6 dan nama paparan pada lot. Akaun peranti murid menggunakan Firebase Authentication tanpa log masuk Google. Draf binaan disimpan pada peranti. Hasil yang dihantar tersedia dalam galeri 3D kampung untuk ahli dan guru pemilik.
+
+Gabungkan dua laluan dalam `kampung-database-rules.json` ke dalam peraturan Realtime Database semasa sebelum menerbitkan antara muka Kampung. Projek menggunakan senarai guru sedia ada di `classroomTeachers` serta kaedah log masuk Google untuk guru dan Anonymous untuk murid. Kod kampung berfungsi sebagai jemputan kelas.
+
+Jalankan `node tests/kampung.mjs` untuk menyemak kod dan tarikh. Tetapkan `FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:9000` untuk turut menguji peraturan akses dengan emulator Realtime Database.
