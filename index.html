@@ -29,48 +29,43 @@
       root.classList.add('mathbina-starting');
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let appReady = false;
-      let introDone = false;
-      let motionLoaded = false;
-      let motionVisible = false;
-      let closed = false;
-      let motionTimer;
+      let introDone = reduceMotion;
+      let leaving = false;
+      let artworkTimer;
+      let introTimer;
 
       const revealGame = () => {
-        if (closed) return;
-        closed = true;
-        clearTimeout(sceneTimer);
-        clearTimeout(posterTimer);
-        clearTimeout(motionTimer);
+        if (leaving) return;
+        leaving = true;
+        clearTimeout(artworkTimer);
+        clearTimeout(introTimer);
         clearTimeout(failsafe);
-        root.classList.remove('mathbina-starting', 'mathbina-startup-scene', 'mathbina-startup-motion');
+        if (reduceMotion) {
+          root.classList.remove('mathbina-starting');
+          return;
+        }
+        root.classList.replace('mathbina-starting', 'mathbina-entering');
+        setTimeout(() => root.classList.remove('mathbina-entering', 'mathbina-intro-playing'), 360);
       };
       const finishIntro = () => {
         introDone = true;
         if (appReady) revealGame();
       };
-      const showMotion = () => {
-        if (closed || introDone || motionVisible || !motionLoaded || !root.classList.contains('mathbina-startup-scene')) return;
-        motionVisible = true;
-        clearTimeout(posterTimer);
-        root.classList.add('mathbina-startup-motion');
-        requestAnimationFrame(() => {
-          if (!closed) motionTimer = setTimeout(finishIntro, 4100);
-        });
-      };
-      const sceneTimer = setTimeout(() => {
-        root.classList.add('mathbina-startup-scene');
-        showMotion();
-      }, 260);
-      const posterTimer = setTimeout(finishIntro, reduceMotion ? 720 : 4200);
       const failsafe = setTimeout(revealGame, 9000);
 
       window.loadMathBinaIntro = (image) => {
-        if (reduceMotion || navigator.connection?.saveData) return;
-        image.addEventListener('load', () => {
-          motionLoaded = true;
-          showMotion();
-        }, {once:true});
-        image.src = 'mathbina-intro.webp';
+        if (reduceMotion) return;
+
+        // Let the lobby open if the artwork is slow or unavailable.
+        artworkTimer = setTimeout(finishIntro, 1200);
+        const playIntro = () => {
+          if (leaving || introDone) return;
+          clearTimeout(artworkTimer);
+          root.classList.add('mathbina-intro-playing');
+          introTimer = setTimeout(finishIntro, 1350);
+        };
+        if (image.complete && image.naturalWidth) playIntro();
+        else image.addEventListener('load', playIntro, {once: true});
       };
       window.finishMathBinaStartup = () => {
         appReady = true;
@@ -78,7 +73,7 @@
       };
     })();
   </script>
-  <link rel="preload" as="image" href="mathbina-kampung-mula.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="mathbina-pembukaan.webp" fetchpriority="high">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="mathbina-icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="mathbina-apple-touch-icon.png">
@@ -133,19 +128,25 @@
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-bot) 85%, #86efac 100%);
     }
 
-    #mathbina-startup { display: none; }
-    .mathbina-starting #app-container { visibility: hidden; }
-    .mathbina-starting #mathbina-startup {
-      position: fixed;
+    #mathbina-startup {
+      position: absolute;
       z-index: 10000;
       inset: 0;
       display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: 12px;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
       color: #fff;
-      background: radial-gradient(ellipse at 50% 35%, #116dad 0%, #12355e 75%);
-      text-align: center;
+      background: #0e2638;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .mathbina-starting #app-container { visibility: hidden; }
+    .mathbina-starting #mathbina-startup {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
     #mathbina-startup .startup-scene {
       position: absolute;
@@ -153,26 +154,31 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 65% center;
-      opacity: 0;
-      transition: opacity .24s ease;
+      object-position: 62% 51%;
     }
-    .mathbina-startup-scene #mathbina-startup .startup-scene { opacity: 1; }
-    #mathbina-startup .startup-content {
+    #mathbina-startup::after {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(90deg, #0b233bc9, #0e2c4680 27%, transparent 58%),
+        linear-gradient(0deg, #061a2b69, transparent 28%);
+    }
+    .startup-brand {
       position: relative;
-      display: grid;
-      justify-items: center;
-      gap: 8px;
-      padding: 14px 22px;
-      border-radius: 18px;
-      background: #102c48d9;
+      z-index: 2;
+      justify-self: start;
+      margin-left: max(6.5%, env(safe-area-inset-left));
+      color: #f4fbff;
+      font: 1000 clamp(2rem, min(7.6cqw, 18cqh), 7.8rem)/.94 ui-rounded, system-ui, sans-serif;
+      letter-spacing: -.067em;
+      white-space: nowrap;
+      text-shadow: 0 2px #254d65, 0 5px #173a4f, 0 10px 24px #081d2aab;
     }
-    #mathbina-startup .startup-logo { width: 72px; height: 72px; border-radius: 18px; }
-    #mathbina-startup strong { font-size: 2rem; }
-    #mathbina-startup span { color: #e0f4ff; font-size: 1rem; }
-    #mathbina-startup progress { width: 140px; accent-color: #95f2b6; }
-    @media (prefers-reduced-motion: reduce) {
-      #mathbina-startup .startup-scene { transition: none; }
+    .startup-brand span {
+      color: #ffd276;
+      font: inherit;
+      text-shadow: 0 2px #bd6b2b, 0 5px #61391f, 0 10px 24px #081d2aab;
     }
 
     /* Top Sky Clouds */
@@ -2566,8 +2572,7 @@
     }
 
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-  <link rel="stylesheet" href="mathbina-layout.css?v=intro42">
+  <link rel="stylesheet" href="mathbina-layout.css?v=pembukaan43">
 </head>
 <body>
 <div id="mathbina-shell">
@@ -2582,17 +2587,13 @@
     <symbol id="game-icon-battle" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zm0 1H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 3v5m-4 1h8"/></symbol>
   </svg>
   <div id="mathbina-startup" role="status">
-    <img class="startup-scene" src="mathbina-kampung-mula.jpg" alt="" width="1440" height="810">
-    <img id="startup-motion" class="startup-scene" alt="" width="544" height="306" fetchpriority="high">
-    <div class="startup-content">
-      <img class="startup-logo" src="mathbina-icon-192.png" alt="" width="72" height="72">
-      <strong>MathBina</strong>
-      <span class="game-sr-only">Memuatkan permainan…</span>
-      <progress aria-label="Memuatkan MathBina"></progress>
-    </div>
+    <img id="startup-artwork" class="startup-scene" src="mathbina-pembukaan.webp" alt="" fetchpriority="high">
+    <div class="startup-brand" aria-hidden="true">Math<span>Bina</span></div>
+    <div class="startup-line" aria-hidden="true"></div>
+    <span class="game-sr-only">Memuatkan MathBina…</span>
   </div>
   <script>
-    window.loadMathBinaIntro(document.getElementById('startup-motion'));
+    window.loadMathBinaIntro(document.getElementById('startup-artwork'));
   </script>
   <div id="app-container">
     <div class="bg-clouds">
@@ -3585,6 +3586,7 @@
 
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
   <script src="firebase-config.js"></script>
   <script src="math-topics.js"></script>
   <script src="mathbina-avatars.js?v=intro42"></script>

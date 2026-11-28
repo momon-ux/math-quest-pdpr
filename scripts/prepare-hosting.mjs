@@ -10,6 +10,7 @@ const publicAssets = [
   'mathbina-intro.mp4',
   'mathbina-intro.webp',
   'mathbina-kampung-mula.jpg',
+  'mathbina-pembukaan.webp',
   'kampung.mjs',
   'kampung-model.mjs',
   'math-topics.js',
