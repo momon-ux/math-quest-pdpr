@@ -31,7 +31,7 @@ function services() {
   return servicesPromise;
 }
 
-async function session(name, student = false) {
+export async function session(name, student = false) {
   const sdk = await services();
   const app = sdk.app.getApps().find(item => item.name === name) ||
     sdk.app.initializeApp(window.MathBinaFirebase, name);
@@ -50,6 +50,7 @@ async function session(name, student = false) {
   return {
     sdk, auth, user: auth.currentUser, now: () => Date.now() + databaseClocks.get(db).offset,
     read: async path => (await sdk.database.get(ref(path))).val(),
+    watch: (path, handler, onError) => sdk.database.onValue(ref(path), snapshot => handler(snapshot.val()), onError),
     write: (path, value) => sdk.database.set(ref(path), value),
     update: patch => sdk.database.update(ref('/'), patch),
     nextTask: path => sdk.database.push(ref(path)).key

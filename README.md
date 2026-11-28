@@ -308,3 +308,9 @@ Guru yang mempunyai peranan Guru MathBina boleh mencipta kampung dan berkongsi s
 Gabungkan dua laluan dalam `kampung-database-rules.json` ke dalam peraturan Realtime Database semasa sebelum menerbitkan antara muka Kampung. Projek menggunakan senarai guru sedia ada di `classroomTeachers` serta kaedah log masuk Google untuk guru dan Anonymous untuk murid. Kod kampung berfungsi sebagai jemputan kelas.
 
 Jalankan `node tests/kampung.mjs` untuk menyemak kod dan tarikh. Tetapkan `FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:9000` untuk turut menguji peraturan akses dengan emulator Realtime Database.
+
+## Battle Matematik
+
+Murid tahun yang sama boleh menyertai satu bilik 1 lawan 1 melalui kod bilik. Lima soalan daripada topik pilihan dijawab serentak dan jawapan dibuka selepas kedua-dua pemain menjawab. Bilik boleh digunakan selama dua jam.
+
+Gabungkan laluan dalam `mathbina-battle-rules.json` ke dalam peraturan Realtime Database semasa sebelum menerbitkan antara muka Battle. Uji peraturan dengan `FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:9000 node tests/battle.mjs`.

@@ -1,0 +1,77 @@
+{
+  "mathbinaBattles": {
+    "$code": {
+      "setup": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('mathbinaBattles').child($code).child('setup').child('expiresAt').val() > now && (auth.uid == root.child('mathbinaBattles').child($code).child('setup').child('host').child('uid').val() || auth.uid == root.child('mathbinaBattles').child($code).child('guest').child('uid').val())",
+        ".write": "auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && $code.matches(/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{12}$/) && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['host','year','topic','questions','expiresAt'])",
+        "host": {
+          ".validate": "newData.hasChildren(['uid','alias','avatar'])",
+          "uid": {
+            ".validate": "newData.val() == auth.uid"
+          },
+          "alias": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 32"
+          },
+          "avatar": {
+            ".validate": "newData.isString() && newData.val().matches(/^(builder|designer|agent|robot)$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "year": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6 && newData.val() % 1 == 0"
+        },
+        "topic": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9]{3,20}$/)"
+        },
+        "questions": {
+          ".validate": "newData.isString() && newData.val().length >= 60 && newData.val().length <= 10000 && newData.val().beginsWith('[') && newData.val().endsWith(']')"
+        },
+        "expiresAt": {
+          ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 7500000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "guest": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('mathbinaBattles').child($code).child('setup').child('expiresAt').val() > now && (auth.uid == root.child('mathbinaBattles').child($code).child('setup').child('host').child('uid').val() || auth.uid == root.child('mathbinaBattles').child($code).child('guest').child('uid').val())",
+        ".write": "auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('mathbinaBattles').child($code).child('setup').child('expiresAt').val() > now && auth.uid != root.child('mathbinaBattles').child($code).child('setup').child('host').child('uid').val() && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['uid','alias','avatar','year'])",
+        "uid": {
+          ".validate": "newData.val() == auth.uid"
+        },
+        "alias": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 32"
+        },
+        "avatar": {
+          ".validate": "newData.isString() && newData.val().matches(/^(builder|designer|agent|robot)$/)"
+        },
+        "year": {
+          ".validate": "newData.val() == root.child('mathbinaBattles').child($code).child('setup').child('year').val()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      },
+      "progress": {
+        ".read": "auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('mathbinaBattles').child($code).child('setup').child('expiresAt').val() > now && (auth.uid == root.child('mathbinaBattles').child($code).child('setup').child('host').child('uid').val() || auth.uid == root.child('mathbinaBattles').child($code).child('guest').child('uid').val())",
+        "$side": {
+          ".write": "auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('mathbinaBattles').child($code).child('setup').child('expiresAt').val() > now && root.child('mathbinaBattles').child($code).child('guest').exists() && (($side == 'host' && auth.uid == root.child('mathbinaBattles').child($code).child('setup').child('host').child('uid').val()) || ($side == 'guest' && auth.uid == root.child('mathbinaBattles').child($code).child('guest').child('uid').val())) && newData.exists()",
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && ((!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)) && newData.parent().parent().child('answers').child($side).child('' + (newData.val() - 1)).exists()"
+        }
+      },
+      "answers": {
+        "$side": {
+          "$round": {
+            ".read": "auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('mathbinaBattles').child($code).child('setup').child('expiresAt').val() > now && (auth.uid == root.child('mathbinaBattles').child($code).child('setup').child('host').child('uid').val() || auth.uid == root.child('mathbinaBattles').child($code).child('guest').child('uid').val()) && ($side == 'host' || $side == 'guest') && $round.matches(/^[0-4]$/) && ((($side == 'host' && auth.uid == root.child('mathbinaBattles').child($code).child('setup').child('host').child('uid').val()) || ($side == 'guest' && auth.uid == root.child('mathbinaBattles').child($code).child('guest').child('uid').val())) || (root.child('mathbinaBattles').child($code).child('answers').child('host').child($round).exists() && root.child('mathbinaBattles').child($code).child('answers').child('guest').child($round).exists()))",
+            ".write": "auth != null && auth.token.firebase.sign_in_provider == 'anonymous' && root.child('mathbinaBattles').child($code).child('setup').child('expiresAt').val() > now && root.child('mathbinaBattles').child($code).child('guest').exists() && (($side == 'host' && auth.uid == root.child('mathbinaBattles').child($code).child('setup').child('host').child('uid').val()) || ($side == 'guest' && auth.uid == root.child('mathbinaBattles').child($code).child('guest').child('uid').val())) && $round.matches(/^[0-4]$/) && !data.exists() && newData.exists() && ((!root.child('mathbinaBattles').child($code).child('progress').child($side).exists() && $round == '0') || (root.child('mathbinaBattles').child($code).child('progress').child($side).exists() && $round == '' + root.child('mathbinaBattles').child($code).child('progress').child($side).val()))",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2 && newData.val() % 1 == 0 && newData.parent().parent().parent().child('progress').child($side).val() == (root.child('mathbinaBattles').child($code).child('progress').child($side).exists() ? root.child('mathbinaBattles').child($code).child('progress').child($side).val() + 1 : 1)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -697,3 +697,218 @@
 @media (prefers-reduced-motion: reduce) {
   .mathbina-mobile .lobby-primary-actions #enter-world-btn { animation: none; }
 }
+
+.game-icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.game-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+.game-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#enter-world-btn { justify-content: center; gap: 8px; }
+#enter-world-btn .game-icon { margin-inline-end: 4px; }
+.game-nav-action { align-items: center; gap: 6px; }
+.mathbina-mobile .mobile-home-actions .home-icon-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid #d6effb9e;
+  border-radius: 13px;
+  background: #102846de;
+  color: #eff9ff;
+}
+.mathbina-mobile .mobile-home-actions .home-icon-button:is(:hover,[aria-expanded="true"]),
+.mathbina-mobile .mobile-home-settings[open] .home-icon-button {
+  border-color: #ffe493;
+  color: #ffe493;
+}
+.mathbina-mobile .mobile-home-actions summary::marker { content: ''; }
+.mathbina-mobile .lobby-primary-actions .game-nav-action {
+  display: inline-grid;
+  place-items: center;
+  width: 53px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid #cee7fb73;
+  border-radius: 12px;
+  background: #102846d6;
+}
+.mathbina-mobile .game-nav-action:is(:hover,[aria-expanded="true"]) { border-color: #ffe493; }
+.mathbina-mobile .game-nav-action .game-icon { width: 24px; height: 24px; }
+.mathbina-mobile .game-nav-action .game-nav-text { display: none; }
+.mathbina-mobile .hud-profile-icon { display: none !important; }
+.avatar-studio { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.avatar-showcase {
+  display: grid;
+  place-items: center;
+  width: clamp(100px, 22cqw, 146px);
+  aspect-ratio: 1;
+  border: 1px solid #9cd7e7;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 35%, #e8faff, #a6dceb 70%, #87bdce);
+}
+#avatar-live-preview { width: 100%; max-width: 146px; height: auto; }
+.avatar-studio .avatar-picker-row {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(62px,1fr));
+  gap: 6px;
+}
+.avatar-studio .avatar-chip {
+  width: 68px;
+  max-width: none;
+  min-height: 62px;
+  padding: 2px;
+  border: 1px solid #bad4e7;
+  border-radius: 12px;
+  background: #f2fbff;
+}
+.avatar-studio .avatar-chip.active { border: 2px solid #157c75; background: #d3f5ef; }
+.avatar-choice-model { display: block; width: 56px; height: 56px; }
+.avatar-choice-model img, .profile-preview-avatar img, .avatar-icon-bubble img,
+.device-account-avatar img, .community-card-avatar img, .safe-chat-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.profile-preview-avatar, .avatar-icon-bubble, .device-account-avatar,
+.community-card-avatar, .safe-chat-avatar { overflow: hidden; }
+.mathbina-mobile .lobby-profile .profile-preview-kicker { display: none; }
+.mathbina-mobile .lobby-profile .form-label { font-size: .88rem; }
+
+@keyframes mathbinaTitleIn {
+  from { transform: translateY(8px) scale(.95); opacity: .4; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes mathbinaSceneryDrift {
+  from { transform: scale(1.035) translateX(-1%); }
+  to { transform: scale(1.11) translateX(1%); }
+}
+#mathbina-startup .startup-content { animation: mathbinaTitleIn .48s ease-out both; }
+.mathbina-startup-scene #mathbina-startup img.startup-scene { animation: mathbinaSceneryDrift 4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  #mathbina-startup .startup-content,
+  .mathbina-startup-scene #mathbina-startup img.startup-scene { animation: none; }
+}
+
+.mathbina-startup-scene #mathbina-startup #startup-video { opacity: 0; }
+.mathbina-startup-scene #mathbina-startup #startup-video.playing { opacity: 1; }
+#mathbina-startup .startup-content {
+  padding: 11px 25px;
+  background: #102743bb;
+  box-shadow: 0 8px 40px #09283b4f;
+}
+
+#battle-dialog {
+  inset: 0;
+  margin: auto;
+  width: min(780px, calc(100% - 24px));
+  padding: clamp(12px, 2.1cqw, 22px);
+  border: 1px solid #8ab9d4;
+  border-radius: 19px;
+  background: linear-gradient(155deg,#19374e,#152841 65%,#183b44);
+  color: #fff;
+}
+.mathbina-sideways #battle-dialog {
+  inset: 50% auto auto 50%;
+  margin: 0;
+  width: min(750px, calc(100dvh - 24px));
+}
+#battle-dialog [hidden] { display: none !important; }
+#battle-dialog::backdrop { background: #071a28e0; }
+.battle-header, .battle-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.battle-header h2 { font-size: clamp(1.15rem, 3cqw, 1.55rem); }
+#battle-dialog :is(button,input,select) {
+  min-width: 0;
+  min-height: 43px;
+  border: 1px solid #75a9c2;
+  border-radius: 9px;
+  padding: 5px 10px;
+  font: inherit;
+}
+#battle-dialog button { background: #d9f1f8; color: #144281; cursor: pointer; font-weight: 850; }
+#battle-dialog button:hover, #battle-dialog button:focus-visible { background: #ffe5a3; }
+#battle-dialog button:disabled { opacity: .56; cursor: default; }
+#battle-dialog :is(input,select) { width: 100%; background: #fff; color: #163948; user-select: text; font-size: 16px; }
+#battle-dialog .battle-close { display: grid; place-items: center; width: 43px; font-size: 1.4rem; padding: 0; }
+#battle-status { color: #fff2b8; padding-block: 5px; font-size: .9rem; }
+#battle-status:empty { display: none; }
+#battle-menu { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+#battle-menu form, #battle-menu label { display: grid; gap: 6px; }
+#battle-match { display: grid; gap: 7px; }
+.battle-meta { font-size: .84rem; }
+#battle-dialog #battle-copy { background: #264d67; color: #fff; }
+.battle-arena { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 7px; align-items: center; }
+.battle-versus { color: #ffe193; font-size: 1.2rem; font-weight: 950; }
+.battle-side {
+  --battle-accent: #58d5f0;
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) 48px;
+  align-items: center;
+  min-width: 0;
+  gap: 3px 7px;
+  padding: 4px 6px;
+  border: 1px solid var(--battle-accent);
+  border-radius: 12px;
+  background: #10253ea9;
+}
+.battle-side-guest { --battle-accent: #ffbe78; }
+.battle-side strong { font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.battle-side output { grid-column: 2; color: var(--battle-accent); font-size: 1.15rem; font-weight: 900; }
+.battle-avatar { width: 45px; height: 45px; border-radius: 10px; background: #1e4764; grid-row: span 2; overflow: hidden; }
+.battle-avatar img { width: 100%; height: 100%; object-fit: contain; }
+.battle-tower {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: end;
+  gap: 1px;
+  height: 51px;
+  padding-bottom: 3px;
+  border-bottom: 3px solid #ffffff48;
+}
+.battle-tower i {
+  flex: 0 0 7px;
+  width: 31px;
+  border: 1px solid #ffffff18;
+  border-radius: 2px;
+  background: #13223b;
+}
+.battle-tower i:nth-child(2) { width: 29px; }
+.battle-tower i:nth-child(3) { width: 26px; }
+.battle-tower i:nth-child(4) { width: 23px; }
+.battle-tower i:nth-child(5) { width: 19px; }
+.battle-tower i.earned {
+  border-color: #ffffff85;
+  background: linear-gradient(135deg,#ffffff6e,transparent),var(--battle-accent);
+  box-shadow: 2px 1px 0 #142337;
+}
+#battle-question-panel { display: grid; gap: 6px; text-align: center; }
+#battle-question { color: #fff2c7; font-size: clamp(1.1rem,3cqw,1.55rem); }
+#battle-round, #battle-feedback { font-size: .86rem; }
+.battle-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+#battle-dialog .battle-choices button { overflow-wrap: anywhere; line-height: 1.1; font-size: .93rem; }
+#battle-dialog .battle-choices .answer-correct { opacity: 1; background: #98f8c1; color: #08512b; }
+#battle-dialog .battle-choices .answer-wrong { opacity: 1; background: #ffd8ce; color: #8b2b24; }
+#battle-back, #battle-next { justify-self: center; }

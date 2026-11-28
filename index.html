@@ -32,11 +32,13 @@
       const revealGame = () => {
         clearTimeout(showVillage);
         root.classList.remove('mathbina-starting', 'mathbina-startup-scene');
+        document.getElementById('startup-video')?.pause();
       };
       const fallback = setTimeout(revealGame, 9000);
       window.finishMathBinaStartup = () => {
         clearTimeout(fallback);
-        setTimeout(revealGame, Math.max(0, 720 - (performance.now() - started)));
+        const introLength = matchMedia('(prefers-reduced-motion: reduce)').matches ? 720 : 2350;
+        setTimeout(revealGame, Math.max(0, introLength - (performance.now() - started)));
       };
     })();
   </script>
@@ -2529,19 +2531,38 @@
 
   </style>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-  <link rel="stylesheet" href="mathbina-layout.css?v=landskap40">
+  <link rel="stylesheet" href="mathbina-layout.css?v=battle41">
 </head>
 <body>
 <div id="mathbina-shell">
+  <svg class="game-icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="game-icon-profile" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.4"/><path d="M5 21v-2.2A4.8 4.8 0 0 1 9.8 14h4.4a4.8 4.8 0 0 1 4.8 4.8V21z"/></symbol>
+    <symbol id="game-icon-settings" viewBox="0 0 24 24"><path d="m10 3-.6 2.3-2 .9-2-.9-2 3.4 1.7 1.5v2.5l-1.7 1.5 2 3.4 2-.9 2 .9.6 2.4h4l.6-2.4 2-.9 2 .9 2-3.4-1.7-1.5v-2.5l1.7-1.5-2-3.4-2 .9-2-.9L14 3z"/><circle cx="12" cy="11.8" r="3"/></symbol>
+    <symbol id="game-icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-1v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="game-icon-village" viewBox="0 0 24 24"><path d="m2 11 6-5 6 5m-10-1v9h8v-9m2-1 4-3 4 3m-6-1v11h4V8M7 19v-4h2v4"/></symbol>
+    <symbol id="game-icon-math" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 8h7m-7 4h1m5 0h1m-7 4h1m5 0h1"/></symbol>
+    <symbol id="game-icon-challenge" viewBox="0 0 24 24"><path d="M5 21V4m0 0c5-5 9 5 15 0v11c-6 5-10-5-15 0"/></symbol>
+    <symbol id="game-icon-record" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-3m4 3V9m4 7V6"/></symbol>
+    <symbol id="game-icon-battle" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zm0 1H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 3v5m-4 1h8"/></symbol>
+  </svg>
   <div id="mathbina-startup" role="status">
     <img class="startup-scene" src="mathbina-kampung-mula.jpg" alt="" width="1440" height="810">
+    <video id="startup-video" class="startup-scene" muted playsinline aria-hidden="true" preload="none"></video>
     <div class="startup-content">
       <img class="startup-logo" src="mathbina-icon-192.png" alt="" width="72" height="72">
       <strong>MathBina</strong>
-      <span>Memuatkan permainan…</span>
+      <span class="game-sr-only">Memuatkan permainan…</span>
       <progress aria-label="Memuatkan MathBina"></progress>
     </div>
   </div>
+  <script>
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+      const video = document.getElementById('startup-video');
+      video.src = 'mathbina-intro.mp4';
+      video.play().then(() => video.classList.add('playing')).catch(() => {});
+    })();
+  </script>
   <div id="app-container">
     <div class="bg-clouds">
       <div class="bg-cloud bg-cloud-1"></div>
@@ -2569,9 +2590,9 @@
             <b>MOHAMMAD FIKREY BIN ABDUL GAPAR</b>
           </div>
           <div class="mobile-home-actions">
-            <button type="button" id="mobile-profile-toggle" aria-controls="lobby-profile" aria-expanded="false" onclick="setMobileProfileOpen()" data-i18n="profile">Profil</button>
+            <button type="button" class="home-icon-button" id="mobile-profile-toggle" aria-controls="lobby-profile" aria-expanded="false" aria-label="Profil" data-i18n-aria="navProfile" onclick="setMobileProfileOpen()"><svg class="game-icon" aria-hidden="true"><use href="#game-icon-profile"/></svg></button>
             <details class="mobile-home-settings" id="mobile-home-settings">
-              <summary data-i18n="settings">Tetapan</summary>
+              <summary class="home-icon-button" aria-label="Tetapan" data-i18n-aria="settings"><svg class="game-icon" aria-hidden="true"><use href="#game-icon-settings"/></svg></summary>
               <div class="mobile-settings-menu" onclick="if(event.target.closest('button')) document.getElementById('mobile-home-settings').open=false">
                 <button type="button" onclick="openLanguageModal()" data-i18n="language">Bahasa</button>
                 <button type="button" data-i18n="leaderboard" onclick="openLeaderboardModal()">Papan skor</button>
@@ -2639,7 +2660,7 @@
           <div class="name-entry-pen" style="font-size: 1.6rem; align-self: center;" aria-hidden="true">✍️</div>
           <div class="name-entry-status" id="student-name-status">Isi nama untuk memuat simpanan & ID pengguna.</div>
           <div class="profile-preview-card" aria-live="polite">
-            <div class="profile-preview-avatar" id="profile-preview-avatar">👷‍♂️</div>
+            <div class="profile-preview-avatar" id="profile-preview-avatar" aria-hidden="true"></div>
             <div>
               <div class="profile-preview-kicker" data-i18n="playerProfile">Profil Pemain MathBina</div>
               <div class="profile-preview-name" id="profile-preview-name">Your name will appear here</div>
@@ -2665,21 +2686,15 @@
 
         <details class="lobby-optional lobby-avatar-options">
           <summary>Tukar avatar</summary>
-        <div class="form-group">
-          <label class="form-label" style="text-align: center;" data-i18n="avatarLabel">4. PILIH AVATAR ANDA:</label>
-          <div class="avatar-picker-row">
-            <div class="avatar-chip active" id="av-builder" onclick="pickAvatar('👷‍♂️', 'Arkitek Cilik')">
-              <span>👷‍♂️</span> <span data-i18n="avatarBuilder">Junior Architect</span>
-            </div>
-            <div class="avatar-chip" id="av-designer" onclick="pickAvatar('🧕', 'Pereka Rumah')">
-              <span>🧕</span> <span data-i18n="avatarDesigner">Home Designer</span>
-            </div>
-            <div class="avatar-chip" id="av-agent" onclick="pickAvatar('🦸‍♂️', 'Ejen Kripto')">
-              <span>🦸‍♂️</span> <span data-i18n="avatarAgent">Crypto Agent</span>
-            </div>
-            <div class="avatar-chip" id="av-robot" onclick="pickAvatar('🤖', 'Mecha Builder')">
-              <span>🤖</span> <span data-i18n="avatarRobot">Mecha Builder</span>
-            </div>
+        <div class="avatar-studio">
+          <div class="avatar-showcase">
+            <canvas id="avatar-live-preview" width="160" height="160" aria-label="Pratonton avatar 3D"></canvas>
+          </div>
+          <div class="avatar-picker-row" role="group" aria-label="Pilih avatar">
+            <button type="button" class="avatar-chip active" id="av-builder" data-avatar-code="builder" aria-label="Arkitek Cilik" data-i18n-aria="avatarBuilder" aria-pressed="true" onclick="pickAvatar('👷‍♂️', 'Arkitek Cilik')"><span class="avatar-choice-model" aria-hidden="true"></span></button>
+            <button type="button" class="avatar-chip" id="av-designer" data-avatar-code="designer" aria-label="Pereka Rumah" data-i18n-aria="avatarDesigner" aria-pressed="false" onclick="pickAvatar('🧕', 'Pereka Rumah')"><span class="avatar-choice-model" aria-hidden="true"></span></button>
+            <button type="button" class="avatar-chip" id="av-agent" data-avatar-code="agent" aria-label="Ejen Kripto" data-i18n-aria="avatarAgent" aria-pressed="false" onclick="pickAvatar('🦸‍♂️', 'Ejen Kripto')"><span class="avatar-choice-model" aria-hidden="true"></span></button>
+            <button type="button" class="avatar-chip" id="av-robot" data-avatar-code="robot" aria-label="Mecha Builder" data-i18n-aria="avatarRobot" aria-pressed="false" onclick="pickAvatar('🤖', 'Mecha Builder')"><span class="avatar-choice-model" aria-hidden="true"></span></button>
           </div>
         </div>
         </details>
@@ -2688,14 +2703,15 @@
           <section class="lobby-pane lobby-play" aria-labelledby="lobby-play-title">
             <h2 id="lobby-play-title">Pilih aktiviti</h2>
             <div class="lobby-primary-actions">
-              <button type="button" id="open-village" class="village-entry">Kampung MathBina</button>
+              <button type="button" id="open-village" class="village-entry game-nav-action" aria-label="Kampung MathBina"><svg class="game-icon" aria-hidden="true"><use href="#game-icon-village"/></svg><span class="game-nav-text">Kampung MathBina</span></button>
         <!-- Enter World Button -->
-        <button class="btn-enter-world" onclick="enterBuildingPlot()" id="enter-world-btn" data-i18n="enterWorld">
-          Bina rumah
+        <button class="btn-enter-world" onclick="enterBuildingPlot()" id="enter-world-btn" aria-label="Bina rumah" data-i18n-aria="enterWorld">
+          <svg class="game-icon" aria-hidden="true"><use href="#game-icon-home"/></svg><span data-i18n="enterWorld">Bina rumah</span>
         </button>
-              <button type="button" class="lobby-records-btn" onclick="openPracticeRecords()">📊 Rekod Saya</button>
-              <button type="button" class="mobile-activity" aria-controls="lobby-math-games" aria-expanded="false" onclick="toggleLobbyActivity('lobby-math-games',this)" data-i18n="lobbyMath">Matematik</button>
-              <button type="button" class="mobile-activity" aria-controls="lobby-build-challenges" aria-expanded="false" onclick="toggleLobbyActivity('lobby-build-challenges',this)" data-i18n="lobbyChallenges">Cabaran</button>
+              <button type="button" id="open-battle" class="lobby-records-btn game-nav-action battle-entry" aria-label="Battle Matematik" title="Battle Matematik"><svg class="game-icon" aria-hidden="true"><use href="#game-icon-battle"/></svg><span class="game-nav-text">Battle</span></button>
+              <button type="button" class="lobby-records-btn game-nav-action" onclick="openPracticeRecords()" aria-label="Rekod Saya"><svg class="game-icon" aria-hidden="true"><use href="#game-icon-record"/></svg><span class="game-nav-text">Rekod Saya</span></button>
+              <button type="button" class="mobile-activity game-nav-action" aria-controls="lobby-math-games" aria-expanded="false" onclick="toggleLobbyActivity('lobby-math-games',this)" aria-label="Matematik" data-i18n-aria="lobbyMath"><svg class="game-icon" aria-hidden="true"><use href="#game-icon-math"/></svg></button>
+              <button type="button" class="mobile-activity game-nav-action" aria-controls="lobby-build-challenges" aria-expanded="false" onclick="toggleLobbyActivity('lobby-build-challenges',this)" aria-label="Cabaran" data-i18n-aria="lobbyChallenges"><svg class="game-icon" aria-hidden="true"><use href="#game-icon-challenge"/></svg></button>
             </div>
             <p class="challenge-notice" id="lobby-challenge-notice" hidden></p>
         <!-- ZON PERMAINAN MATEMATIK & CARI XP (MESRA FON & DESKTOP) -->
@@ -2770,13 +2786,13 @@
       <!-- Top HUD -->
       <div class="sandbox-top-hud">
           <div class="player-hud-badge">
-          <div class="avatar-icon-bubble" id="hud-sandbox-avatar">👷‍♂️</div>
+          <div class="avatar-icon-bubble" id="hud-sandbox-avatar" aria-hidden="true"></div>
           <div>
             <div class="hud-name-label" id="hud-sandbox-name">Murid</div>
             <span class="hud-class-tag" id="hud-sandbox-class">Tahun 1</span>
             <button class="mini-action-btn" id="hud-user-id" onclick="copyUserId()" title="Salin ID untuk dikongsi dengan kawan">ID MathBina</button>
           </div>
-          <button class="mini-action-btn" id="hud-btn-profile" style="display:none;" onclick="editPlayerProfile()" data-i18n="profile">✏️ Profile</button>
+          <button type="button" class="mini-action-btn hud-profile-icon" id="hud-btn-profile" style="display:none;" onclick="editPlayerProfile()" aria-label="Profil" data-i18n-aria="navProfile"><svg class="game-icon" aria-hidden="true"><use href="#game-icon-profile"/></svg></button>
         </div>
 
         <div class="hud-stats-group" style="display: flex; gap: 8px; align-items: center;">
@@ -3540,12 +3556,13 @@
 
   <script src="firebase-config.js"></script>
   <script src="math-topics.js"></script>
+  <script src="mathbina-avatars.js?v=battle41"></script>
   <script>
     const LANGUAGE_STORAGE_KEY = 'mathbina_language_v2';
     const I18N = Object.freeze({
       ms: {
-        language:'Bahasa', lobbyMath:'Matematik', lobbyChallenges:'Cabaran', settings:'Tetapan', profileDone:'Selesai', camFront:'Depan', camIso:'Serong', camTop:'Atas', camRotate:'360°', chooseLanguage:'🌐 Pilih Bahasa', languageHint:'Pilihan bahasa akan disimpan pada peranti ini.', languageSaved:'Bahasa Malaysia dipilih.',
-        ageLabel:'1. PILIH UMUR / TAHUN (WAJIB):', chooseAge:'🎓 Tekan untuk pilih umur / tahun', ageRequired:'⚠️ Sila pilih umur supaya soalan mengikut aras anda.', schoolClassLabel:'2. SEKOLAH & KELAS:', schoolPlaceholder:'Nama sekolah', classPlaceholder:'Nama kelas', nameLabel:'3. ISI NAMA PENUH ANDA:', namePlaceholder:'Taip nama penuh anda', playerProfile:'Profil Pemain MathBina', avatarLabel:'4. PILIH AVATAR ANDA:', enterWorld:'Bina rumah',
+        language:'Bahasa', navProfile:'Profil', lobbyMath:'Matematik', lobbyChallenges:'Cabaran', settings:'Tetapan', profileDone:'Selesai', camFront:'Depan', camIso:'Serong', camTop:'Atas', camRotate:'360°', chooseLanguage:'🌐 Pilih Bahasa', languageHint:'Pilihan bahasa akan disimpan pada peranti ini.', languageSaved:'Bahasa Malaysia dipilih.',
+        ageLabel:'Tahun', chooseAge:'🎓 Tekan untuk pilih umur / tahun', ageRequired:'⚠️ Sila pilih umur supaya soalan mengikut aras anda.', schoolClassLabel:'2. SEKOLAH & KELAS:', schoolPlaceholder:'Nama sekolah', classPlaceholder:'Nama kelas', nameLabel:'Nama', namePlaceholder:'Taip nama penuh anda', playerProfile:'Profil Pemain MathBina', avatarLabel:'4. PILIH AVATAR ANDA:', enterWorld:'Bina rumah',
         brandSubtitle:'Misi Bina Rumah Impian — Matematik Tahun 1 hingga Tahun 6', developerLabel:'👨‍💻 Pembangun Sistem:', communityGallery:'🏘️ Galeri Rumah Kawan-Kawan', communityAdd:'Tambah rumah kawan menggunakan ID MathBina', viewGallery:'Lihat Galeri →', copyId:'📋 Salin ID', deviceAccounts:'👥 Akaun Peranti', newAccount:'＋ Akaun Baharu', avatarBuilder:'Arkitek Cilik', avatarDesigner:'Pereka Rumah', avatarAgent:'Ejen Kripto', avatarRobot:'Mecha Builder', leaderboard:'📅 Papan Skor Kalendar', recordTemplate:'📄 Templat Semakan Rekod', teacherTools:'⚙️ Alat Guru', profile:'✏️ Profil', undo:'↶ UNDO', redo:'↷ REDO', rotate:'↻ PUTAR BLOK', buildHelp:'Ketuk petak untuk bina • Seret untuk putar kamera • Cubit/skrol untuk zum', coinsUnit:'Syiling', blocksUnit:'Blok', levelUnit:'Aras', stageUnit:'Tahap', houseProgress:'Kemajuan rumah', yourHouse:'Rumah', visitHint:'Ketuk pulau terapung untuk melawat rumah kawan',        nameRequired:'⚠️ Sila isi nama penuh anda terlebih dahulu!', fillName:'Isi nama untuk muat simpanan & ID pengguna.', progressFound:'💾 Kemajuan lama ditemui: {blocks} blok sedia.', idStable:'🪪 ID {id} kekal pada peranti ini.', idWillGenerate:'🪪 ID baharu dijana selepas masuk.', welcomeBack:'✅ Selamat kembali {name}! Menyemak simpanan awan…', checkingHouse:'☁️ Menyemak rumah {name} dalam simpanan awan…',
         mathShooter:'CARI XP: MATH SHOOTER', mathWheel:'CARI XP: RODA SIFIR', arcade:'ARKED XP', shop:'KEDAI BLOK & LEGO', eraser:'ALAT PADAM', photo:'TANGKAP GAMBAR RUMAH', tools:'Alatan:', buyMore:'+ BELI LAGI BLOK', more:'LAGI', close:'TUTUP',
         shopTitle:'KEDAI BLOK & HIASAN RUMAH', structure:'🧱 Struktur Asas', house:'🏠 Rumah & Pintu', nature:'🌳 Taman & Alam', vehicles:'🚗 Kenderaan & Khas', megaItems:'👑 Item Mega', owned:'Milik', sellValue:'Jual', buy:'Beli +1', sell:'Jual −1', confirmSell:'Sahkan jual', coins:'Syiling',
@@ -3555,8 +3572,8 @@
         hello:'Hai semua! 👋', nice_house:'Rumah kamu cantik! 🏡✨', great_build:'Binaan yang hebat! 🧱👏', lets_math:'Jom main Matematik! 🎯', good_luck:'Semoga berjaya! ⭐', thank_you:'Terima kasih! 😊', wow:'Wah, kreatifnya! 🌈', keep_going:'Teruskan membina! 💪'
       },
       en: {
-        language:'English', lobbyMath:'Math Games', lobbyChallenges:'Challenges', settings:'Settings', profileDone:'Done', camFront:'Front', camIso:'Angled', camTop:'Top', camRotate:'360°', chooseLanguage:'🌐 Choose Language', languageHint:'Your language choice will be saved on this device.', languageSaved:'English selected.',
-        ageLabel:'1. CHOOSE AGE / YEAR (REQUIRED):', chooseAge:'🎓 Tap to choose your age / year', ageRequired:'⚠️ Choose your age so questions match your level.', schoolClassLabel:'2. SCHOOL & CLASS:', schoolPlaceholder:'School name', classPlaceholder:'Class name', nameLabel:'3. ENTER YOUR FULL NAME:', namePlaceholder:'Type your full name', playerProfile:'MathBina Player Profile', avatarLabel:'4. CHOOSE YOUR AVATAR:', enterWorld:'Build a house',
+        language:'English', navProfile:'Profile', lobbyMath:'Math Games', lobbyChallenges:'Challenges', settings:'Settings', profileDone:'Done', camFront:'Front', camIso:'Angled', camTop:'Top', camRotate:'360°', chooseLanguage:'🌐 Choose Language', languageHint:'Your language choice will be saved on this device.', languageSaved:'English selected.',
+        ageLabel:'Year', chooseAge:'🎓 Tap to choose your age / year', ageRequired:'⚠️ Choose your age so questions match your level.', schoolClassLabel:'2. SCHOOL & CLASS:', schoolPlaceholder:'School name', classPlaceholder:'Class name', nameLabel:'Name', namePlaceholder:'Type your full name', playerProfile:'MathBina Player Profile', avatarLabel:'4. CHOOSE YOUR AVATAR:', enterWorld:'Build a house',
         brandSubtitle:'Dream House Building Mission — Primary & Secondary Mathematics', developerLabel:'👨‍💻 System Developer:', communityGallery:"🏘️ Friends' House Gallery", communityAdd:"Add a friend's house using a MathBina ID", viewGallery:'View Gallery →', copyId:'📋 Copy ID', deviceAccounts:'👥 Device Accounts', newAccount:'＋ New Account', avatarBuilder:'Junior Architect', avatarDesigner:'Home Designer', avatarAgent:'Crypto Agent', avatarRobot:'Mecha Builder', leaderboard:'📅 Calendar Leaderboard', recordTemplate:'📄 Record Review Template', teacherTools:'⚙️ Teacher Tools', profile:'✏️ Profile', undo:'↶ UNDO', redo:'↷ REDO', rotate:'↻ ROTATE BLOCK', buildHelp:'Tap a tile to build • Drag to rotate • Pinch/scroll to zoom', coinsUnit:'Coins', blocksUnit:'Blocks', levelUnit:'Level', stageUnit:'Level', houseProgress:'House progress', yourHouse:'House of', visitHint:"Tap a floating island to visit a friend's house", nameRequired:'⚠️ Please enter your full name first!', fillName:'Enter your name to load saved build & ID.', progressFound:'💾 Previous progress found: {blocks} blocks ready.', idStable:'🪪 ID {id} linked to this device.', idWillGenerate:'🪪 New ID generated upon entry.', welcomeBack:'✅ Welcome back, {name}! Checking cloud save…', checkingHouse:'☁️ Checking {name}’s house in cloud save…',
         mathShooter:'EARN XP: MATH SHOOTER', mathWheel:'EARN XP: TIMES-TABLE WHEEL', arcade:'XP ARCADE', shop:'BLOCK & LEGO SHOP', eraser:'ERASER', photo:'TAKE A HOUSE PHOTO', tools:'Tools:', buyMore:'+ BUY MORE BLOCKS', more:'MORE', close:'CLOSE',
         shopTitle:'BLOCK & HOME DECOR SHOP', structure:'🧱 Basic Structure', house:'🏠 House & Doors', nature:'🌳 Garden & Nature', vehicles:'🚗 Vehicles & Special', megaItems:'👑 Mega Items', owned:'Owned', sellValue:'Sell', buy:'Buy +1', sell:'Sell −1', confirmSell:'Confirm sale', coins:'Coins',
@@ -3566,8 +3583,8 @@
         hello:'Hello everyone! 👋', nice_house:'Your house is beautiful! 🏡✨', great_build:'Great build! 🧱👏', lets_math:'Let’s play Maths! 🎯', good_luck:'Good luck! ⭐', thank_you:'Thank you! 😊', wow:'Wow, so creative! 🌈', keep_going:'Keep building! 💪'
       },
       zh: {
-        language:'中文', lobbyMath:'数学游戏', lobbyChallenges:'挑战', settings:'设置', profileDone:'完成', camFront:'前视', camIso:'斜视', camTop:'俯视', camRotate:'360°', chooseLanguage:'🌐 选择语言', languageHint:'语言选择将保存在此设备上。', languageSaved:'已选择中文。',
-        ageLabel:'1. 选择年龄 / 年级（必填）：', chooseAge:'🎓 点击选择年龄 / 年级', ageRequired:'⚠️ 请选择年龄，以获得适合程度的题目。', schoolClassLabel:'2. 学校和班级：', schoolPlaceholder:'学校名称', classPlaceholder:'班级名称', nameLabel:'3. 输入你的全名：', namePlaceholder:'输入你的全名', playerProfile:'MathBina 玩家资料', avatarLabel:'4. 选择你的头像：', enterWorld:'🚀 进入梦想家园！',
+        language:'中文', navProfile:'资料', lobbyMath:'数学游戏', lobbyChallenges:'挑战', settings:'设置', profileDone:'完成', camFront:'前视', camIso:'斜视', camTop:'俯视', camRotate:'360°', chooseLanguage:'🌐 选择语言', languageHint:'语言选择将保存在此设备上。', languageSaved:'已选择中文。',
+        ageLabel:'年级', chooseAge:'🎓 点击选择年龄 / 年级', ageRequired:'⚠️ 请选择年龄，以获得适合程度的题目。', schoolClassLabel:'2. 学校和班级：', schoolPlaceholder:'学校名称', classPlaceholder:'班级名称', nameLabel:'姓名', namePlaceholder:'输入你的全名', playerProfile:'MathBina 玩家资料', avatarLabel:'4. 选择你的头像：', enterWorld:'🚀 进入梦想家园！',
         brandSubtitle:'梦想房屋建造任务 — 小学一年级至六年级数学', developerLabel:'👨‍💻 系统开发者：', communityGallery:'🏘️ 好友房屋画廊', communityAdd:'使用 MathBina ID 添加好友房屋', viewGallery:'查看画廊 →', copyId:'📋 复制 ID', deviceAccounts:'👥 设备账户', newAccount:'＋ 新账户', avatarBuilder:'小小建筑师', avatarDesigner:'房屋设计师', avatarAgent:'密码特工', avatarRobot:'机甲建造者', leaderboard:'📅 日历排行榜', recordTemplate:'📄 记录检查模板', teacherTools:'⚙️ 教师工具', profile:'✏️ 资料', undo:'↶ 撤销', redo:'↷ 重做', rotate:'↻ 旋转积木', buildHelp:'点击格子建造 • 拖动旋转 • 捏合/滚动缩放', coinsUnit:'金币', blocksUnit:'积木', levelUnit:'层', stageUnit:'等级', houseProgress:'房屋进度', yourHouse:'房屋', visitHint:'点击浮岛参观好友房屋', nameRequired:'⚠️ 请先输入你的全名！', fillName:'输入姓名以读取已保存进度与 ID。', progressFound:'💾 找到之前的进度：{blocks} 积木就绪。', idStable:'🪪 ID {id} 已绑定此设备。', idWillGenerate:'🪪 进入后自动生成 ID。', welcomeBack:'✅ 欢迎回来，{name}！正在检查云端存档…', checkingHouse:'☁️ 正在检查 {name} 的云端房屋…',
         mathShooter:'赚取 XP：数学射击', mathWheel:'赚取 XP：乘法转盘', arcade:'XP 街机', shop:'积木与乐高商店', eraser:'橡皮工具', photo:'拍摄房屋照片', tools:'工具：', buyMore:'+ 购买更多积木', more:'更多', close:'关闭',
         shopTitle:'积木与家居装饰商店', structure:'🧱 基础结构', house:'🏠 房屋与门', nature:'🌳 花园与自然', vehicles:'🚗 交通工具与特别物品', megaItems:'👑 大型珍藏', owned:'拥有', sellValue:'售价', buy:'购买 +1', sell:'出售 −1', confirmSell:'确认出售', coins:'金币',
@@ -3577,8 +3594,8 @@
         hello:'大家好！👋', nice_house:'你的房子真漂亮！🏡✨', great_build:'建得真棒！🧱👏', lets_math:'一起玩数学吧！🎯', good_luck:'祝你好运！⭐', thank_you:'谢谢！😊', wow:'哇，真有创意！🌈', keep_going:'继续建造！💪'
       },
       ta: {
-        language:'தமிழ்', lobbyMath:'கணிதம்', lobbyChallenges:'சவால்கள்', settings:'அமைப்புகள்', profileDone:'முடிந்தது', camFront:'முன்', camIso:'சாய்வு', camTop:'மேல்', camRotate:'360°', chooseLanguage:'🌐 மொழியைத் தேர்ந்தெடுக்கவும்', languageHint:'மொழித் தேர்வு இந்தச் சாதனத்தில் சேமிக்கப்படும்.', languageSaved:'தமிழ் தேர்ந்தெடுக்கப்பட்டது.',
-        ageLabel:'1. வயது / ஆண்டைத் தேர்வுசெய்க (கட்டாயம்):', chooseAge:'🎓 வயது / ஆண்டைத் தேர்வு செய்ய தட்டவும்', ageRequired:'⚠️ உங்கள் நிலைக்கு ஏற்ற கேள்விகளுக்காக வயதைத் தேர்வுசெய்க.', schoolClassLabel:'2. பள்ளி மற்றும் வகுப்பு:', schoolPlaceholder:'பள்ளியின் பெயர்', classPlaceholder:'வகுப்பின் பெயர்', nameLabel:'3. உங்கள் முழுப் பெயரை உள்ளிடவும்:', namePlaceholder:'உங்கள் முழுப் பெயரைத் தட்டச்சு செய்யவும்', playerProfile:'MathBina விளையாட்டு வீரர் சுயவிவரம்', avatarLabel:'4. உங்கள் அவதாரைத் தேர்வுசெய்யவும்:', enterWorld:'🚀 உங்கள் கனவு வீட்டுக்குள் செல்லுங்கள்!',
+        language:'தமிழ்', navProfile:'சுயவிவரம்', lobbyMath:'கணிதம்', lobbyChallenges:'சவால்கள்', settings:'அமைப்புகள்', profileDone:'முடிந்தது', camFront:'முன்', camIso:'சாய்வு', camTop:'மேல்', camRotate:'360°', chooseLanguage:'🌐 மொழியைத் தேர்ந்தெடுக்கவும்', languageHint:'மொழித் தேர்வு இந்தச் சாதனத்தில் சேமிக்கப்படும்.', languageSaved:'தமிழ் தேர்ந்தெடுக்கப்பட்டது.',
+        ageLabel:'ஆண்டு', chooseAge:'🎓 வயது / ஆண்டைத் தேர்வு செய்ய தட்டவும்', ageRequired:'⚠️ உங்கள் நிலைக்கு ஏற்ற கேள்விகளுக்காக வயதைத் தேர்வுசெய்க.', schoolClassLabel:'2. பள்ளி மற்றும் வகுப்பு:', schoolPlaceholder:'பள்ளியின் பெயர்', classPlaceholder:'வகுப்பின் பெயர்', nameLabel:'பெயர்', namePlaceholder:'உங்கள் முழுப் பெயரைத் தட்டச்சு செய்யவும்', playerProfile:'MathBina விளையாட்டு வீரர் சுயவிவரம்', avatarLabel:'4. உங்கள் அவதாரைத் தேர்வுசெய்யவும்:', enterWorld:'🚀 உங்கள் கனவு வீட்டுக்குள் செல்லுங்கள்!',
         brandSubtitle:'கனவு வீடு கட்டும் பணி — ஆண்டு 1 முதல் ஆண்டு 6 வரை கணிதம்', developerLabel:'👨‍💻 அமைப்பு உருவாக்குநர்:', communityGallery:'🏘️ நண்பர்களின் வீட்டு காட்சியகம்', communityAdd:'MathBina ID மூலம் நண்பரின் வீட்டைச் சேர்க்கவும்', viewGallery:'காட்சியகத்தைப் பார்க்க →', copyId:'📋 ID நகலெடு', deviceAccounts:'👥 சாதனக் கணக்குகள்', newAccount:'＋ புதிய கணக்கு', avatarBuilder:'இளம் கட்டிடக் கலைஞர்', avatarDesigner:'வீட்டு வடிவமைப்பாளர்', avatarAgent:'கிரிப்டோ முகவர்', avatarRobot:'மெக்கா கட்டுநர்', leaderboard:'📅 நாள்காட்டி தரவரிசை', recordTemplate:'📄 பதிவு ஆய்வு வார்ப்புரு', teacherTools:'⚙️ ஆசிரியர் கருவிகள்', profile:'✏️ சுயவிவரம்', undo:'↶ செயல்தவிர்', redo:'↷ மீண்டும் செய்', rotate:'↻ கட்டையைச் சுழற்று', buildHelp:'கட்ட தட்டைத் தட்டவும் • சுழற்ற இழுக்கவும் • பெரிதாக்க கிள்ளவும்', coinsUnit:'நாணயங்கள்', blocksUnit:'கட்டைகள்', levelUnit:'நிலை', stageUnit:'நிலை', houseProgress:'வீட்டு முன்னேற்றம்', yourHouse:'வீடு', visitHint:'நண்பரின் வீட்டைக் காண மிதக்கும் தீவைத் தட்டவும்', nameRequired:'⚠️ முதலில் உங்கள் முழுப் பெயரை உள்ளிடவும்!', fillName:'சேமிப்பை ஏற்ற பெயரை உள்ளிடவும்.', progressFound:'💾 முந்தைய முன்னேற்றம்: {blocks} கட்டைகள் தயார்.', idStable:'🪪 ID {id} சாதனத்தில் உள்ளது.', idWillGenerate:'🪪 நுழைந்ததும் ID உருவாகும்.', welcomeBack:'✅ மீண்டும் வரவேற்கிறோம், {name}! மேகச் சேமிப்பைச் சரிபார்க்கிறது…', checkingHouse:'☁️ {name} வீட்டின் மேகச் சேமிப்பைச் சரிபார்க்கிறது…',
         mathShooter:'XP பெற: கணித சுடுதல்', mathWheel:'XP பெற: பெருக்கல் சக்கரம்', arcade:'XP ஆர்கேட்', shop:'கட்டைகள் மற்றும் LEGO கடை', eraser:'அழிக்கும் கருவி', photo:'வீட்டைப் படம் எடுக்கவும்', tools:'கருவிகள்:', buyMore:'+ மேலும் கட்டைகள் வாங்கவும்', more:'மேலும்', close:'மூடு',
         shopTitle:'கட்டைகள் மற்றும் வீட்டு அலங்காரக் கடை', structure:'🧱 அடிப்படை அமைப்பு', house:'🏠 வீடு மற்றும் கதவுகள்', nature:'🌳 தோட்டம் மற்றும் இயற்கை', vehicles:'🚗 வாகனங்கள் மற்றும் சிறப்புப் பொருட்கள்', megaItems:'👑 மெகா பொருட்கள்', owned:'உள்ளது', sellValue:'விற்பனை', buy:'வாங்கு +1', sell:'விற்பனை −1', confirmSell:'விற்பனையை உறுதிசெய்', coins:'நாணயங்கள்',
@@ -3601,6 +3618,11 @@
       try { localStorage.setItem(LANGUAGE_STORAGE_KEY,currentLanguage); } catch(e) {}
       document.documentElement.lang=({ms:'ms',en:'en',zh:'zh-CN',ta:'ta'})[currentLanguage];
       document.querySelectorAll('[data-i18n]').forEach(element=>{ const key=element.dataset.i18n; if(t(key))element.textContent=t(key); });
+      document.querySelectorAll('[data-i18n-aria]').forEach(element => {
+        const label = t(element.dataset.i18nAria);
+        element.setAttribute('aria-label',label);
+        element.title = label;
+      });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(element=>{ element.placeholder=t(element.dataset.i18nPlaceholder); });
       document.querySelectorAll('.language-option').forEach(button=>{ const active=button.dataset.language===currentLanguage; button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active)); });
       const lobbyButton=document.getElementById('btn-language-lobby');if(lobbyButton)lobbyButton.textContent=`🌐 ${t('language')}`;
@@ -4388,6 +4410,8 @@
       updateStudentSaveStatus();
       updateDeviceAccountCount();
       syncProfileLockState();
+      syncAvatarChoices();
+      document.querySelector('.lobby-avatar-options').addEventListener('toggle', showSelectedAvatar);
     }
 
     function scrollSelectedAgeIntoView(smooth = true) {
@@ -4441,7 +4465,7 @@
 
         const avatar = document.createElement('div');
         avatar.className = 'device-account-avatar';
-        avatar.textContent = profile.avatar || '👷‍♂️';
+        MathBinaAvatars.portrait(avatar,profile.avatar);
 
         const info = document.createElement('div');
         info.className = 'device-account-info';
@@ -4627,7 +4651,7 @@
       const avatar = document.getElementById('profile-preview-avatar');
       const name = document.getElementById('profile-preview-name');
       const meta = document.getElementById('profile-preview-meta');
-      if (avatar) avatar.textContent = STATE.avatar;
+      MathBinaAvatars.portrait(avatar, STATE.avatar);
       if (name) name.textContent = STATE.studentName || t('namePreview');
       if (meta) meta.textContent = `${localizedAvatarTitle()} • ${playerLevelLabel()}`;
       const id = document.getElementById('profile-user-id');
@@ -4662,14 +4686,27 @@
       }
     }
 
+    function showSelectedAvatar() {
+      const details = document.querySelector('.lobby-avatar-options');
+      if (details.open) MathBinaAvatars.preview(document.getElementById('avatar-live-preview'),STATE.avatar);
+    }
+
+    function syncAvatarChoices() {
+      const active = MathBinaAvatars.keyFor(STATE.avatar);
+      document.querySelectorAll('[data-avatar-code]').forEach(button => {
+        const selected = button.dataset.avatarCode === active;
+        button.classList.toggle('active',selected);
+        button.setAttribute('aria-pressed',String(selected));
+        MathBinaAvatars.portrait(button.firstElementChild,button.dataset.avatarCode);
+      });
+      showSelectedAvatar();
+    }
+
     function pickAvatar(emoji, title) {
       STATE.avatar = emoji;
       STATE.avatarTitle = title;
       persistDeviceProfile();
-      document.getElementById('av-builder').classList.toggle('active', emoji === '👷‍♂️');
-      document.getElementById('av-designer').classList.toggle('active', emoji === '🧕');
-      document.getElementById('av-agent').classList.toggle('active', emoji === '🦸‍♂️');
-      document.getElementById('av-robot').classList.toggle('active', emoji === '🤖');
+      syncAvatarChoices();
       updateProfilePreview();
       audio.init(); audio.playPop();
     }
@@ -4703,7 +4740,7 @@
       document.getElementById('view-sandbox').style.display = 'flex';
 
       // Update HUD
-      document.getElementById('hud-sandbox-avatar').textContent = STATE.avatar;
+      MathBinaAvatars.portrait(document.getElementById('hud-sandbox-avatar'),STATE.avatar);
       document.getElementById('hud-sandbox-name').textContent = STATE.studentName;
       document.getElementById('hud-sandbox-class').textContent = buildChallenge ? buildChallenge.title : playerLevelLabel();
       if (buildChallenge) {
@@ -8065,7 +8102,7 @@
       records.forEach(record=>{
         const isMine = normalizeUserId(record.senderId)===STATE.userId;
         const row=document.createElement('div');row.className=`safe-chat-message${isMine?' mine':''}`;
-        const avatar=document.createElement('div');avatar.className='safe-chat-avatar';avatar.textContent=String(record.avatar||'👷‍♂️').slice(0,4);
+        const avatar=document.createElement('div');avatar.className='safe-chat-avatar';MathBinaAvatars.portrait(avatar,record.avatar);
         const bubble=document.createElement('div');bubble.className='safe-chat-bubble';
         const name=document.createElement('div');name.className='safe-chat-name';name.textContent=cleanOptionalProfileText(record.displayName,30)||'Arkitek MathBina';
         const message=document.createElement('div');message.className='safe-chat-text';
@@ -8260,7 +8297,7 @@
         if (cloudState.mathStats) STATE.mathStats = cloudState.mathStats;
         if (Array.isArray(cloudState.chatMessages)) STATE.chatMessages = cloudState.chatMessages.slice(-12);
         rebuildVoxelWorld(); renderPaletteDock(); updateSandboxHud(); saveCurrentStudentState();
-        document.getElementById('hud-sandbox-avatar').textContent = STATE.avatar;
+        MathBinaAvatars.portrait(document.getElementById('hud-sandbox-avatar'),STATE.avatar);
         showToast(`☁️ Rumah ${STATE.studentName} berjaya dibuka dari simpanan awan!`);
         return true;
       } catch (error) {
@@ -9712,7 +9749,7 @@
       drawGalleryHouse(canvas, entry);
       const owner = document.getElementById('community-spotlight-owner');
       const meta = document.getElementById('community-spotlight-meta');
-      if (owner) owner.textContent = `${entry.avatar || '🏡'} ${galleryTerm('house')} ${entry.displayName || galleryTerm('architect')}`;
+      if (owner) owner.textContent = `${galleryTerm('house')} ${entry.displayName || galleryTerm('architect')}`;
       if (meta) meta.textContent = galleryMetaText(entry);
       const backdrop = document.getElementById('community-backdrop');
       if (backdrop && canvas) {
@@ -9733,7 +9770,7 @@
         if(focusId&&entry.id===focusId){card.style.outline='4px solid #facc15';card.style.boxShadow='0 0 0 7px rgba(2,132,199,.35)';}
         const canvas=document.createElement('canvas');canvas.width=420;canvas.height=240;drawGalleryHouse(canvas,entry);card.appendChild(canvas);
         const info=document.createElement('div');info.className='community-card-info';
-        const avatar=document.createElement('div');avatar.className='community-card-avatar';avatar.textContent=entry.avatar||'🏡';
+        const avatar=document.createElement('div');avatar.className='community-card-avatar';MathBinaAvatars.portrait(avatar,entry.avatar);
         const labels=document.createElement('div');
         const name=document.createElement('div');name.className='community-card-name';name.textContent=`${galleryTerm('house')} ${entry.displayName||galleryTerm('architect')}`;
         const meta=document.createElement('div');meta.className='community-card-meta';meta.textContent=galleryMetaText(entry);
@@ -9750,7 +9787,7 @@
           if(document.getElementById('view-sandbox').style.display!=='flex'){
             document.getElementById('view-lobby').style.display='none';
             document.getElementById('view-sandbox').style.display='flex';
-            document.getElementById('hud-sandbox-avatar').textContent=STATE.avatar||'👷‍♂️';
+            MathBinaAvatars.portrait(document.getElementById('hud-sandbox-avatar'),STATE.avatar);
             document.getElementById('hud-sandbox-name').textContent=STATE.studentName||'Pelawat';
             document.getElementById('hud-sandbox-class').textContent=playerLevelLabel();
             document.getElementById('hud-user-id').textContent=STATE.userId||'TETAMU';
@@ -10445,7 +10482,7 @@
           updateStudentNameInput(name);
           ensurePlayerIdentity();
         }
-        return STATE.userId ? {id:STATE.userId, alias:galleryDisplayName(name).slice(0, 32)} : null;
+        return STATE.userId ? {id:STATE.userId, alias:galleryDisplayName(name).slice(0, 32), year:STATE.grade, avatar:MathBinaAvatars.keyFor(STATE.avatar)} : null;
       },
       prepareTask(task) {
         buildChallenge = task;
@@ -10548,7 +10585,55 @@
       </section>
     </div>
   </dialog>
+  <dialog id="battle-dialog" class="practice-dialog battle-dialog" aria-labelledby="battle-title">
+    <header class="battle-header">
+      <h2 id="battle-title">Battle Matematik</h2>
+      <form method="dialog"><button type="submit" aria-label="Tutup" class="battle-close">×</button></form>
+    </header>
+    <p id="battle-status" role="status"></p>
+    <button id="battle-profile" type="button" hidden>Isi profil</button>
+    <div id="battle-menu">
+      <form id="battle-create">
+        <label>Topik<select id="battle-topic" required></select></label>
+        <button type="submit">Cipta bilik</button>
+      </form>
+      <form id="battle-join">
+        <label>Kod bilik<input id="battle-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="19" required></label>
+        <button type="submit">Sertai</button>
+      </form>
+    </div>
+    <section id="battle-match" hidden>
+      <div class="battle-meta">
+        <span id="battle-focus"></span>
+        <button id="battle-copy" type="button"></button>
+      </div>
+      <div class="battle-arena">
+        <div class="battle-side battle-side-host">
+          <span class="battle-avatar" id="battle-host-avatar"></span>
+          <strong id="battle-host-name"></strong>
+          <output id="battle-host-score">0</output>
+          <div class="battle-tower" id="battle-host-tower" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <span class="battle-versus" aria-hidden="true">VS</span>
+        <div class="battle-side battle-side-guest">
+          <span class="battle-avatar" id="battle-guest-avatar"></span>
+          <strong id="battle-guest-name"></strong>
+          <output id="battle-guest-score">0</output>
+          <div class="battle-tower" id="battle-guest-tower" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div id="battle-question-panel" hidden>
+        <p id="battle-round"></p>
+        <strong id="battle-question"></strong>
+        <div id="battle-choices" class="battle-choices"></div>
+        <p id="battle-feedback" aria-live="polite"></p>
+        <button id="battle-next" type="button" hidden>Seterusnya</button>
+      </div>
+      <button id="battle-back" type="button">Menu Battle</button>
+    </section>
+  </dialog>
 </div>
-  <script type="module" src="kampung.mjs?v=landskap40"></script>
+  <script type="module" src="kampung.mjs?v=battle41"></script>
+  <script type="module" src="mathbina-battle.mjs?v=battle41"></script>
 </body>
 </html>

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'mathbina-v40-landskap';
+const CACHE_NAME = 'mathbina-v41-battle';
 const APP_SHELL = [
   './',
   './index.html',
-  './mathbina-layout.css?v=landskap40',
+  './mathbina-layout.css?v=battle41',
+  './mathbina-avatars.js?v=battle41',
+  './mathbina-battle.mjs?v=battle41',
   './mathbina-kampung-mula.jpg',
-  './kampung.mjs?v=landskap40',
+  './kampung.mjs?v=battle41',
   './kampung-model.mjs',
   './firebase-config.js',
   './math-topics.js',
@@ -29,7 +31,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
+  if (event.request.method !== 'GET' || event.request.headers.has('range') || new URL(event.request.url).origin !== self.location.origin) return;
 
   if (new URL(event.request.url).pathname.endsWith('/gallery.json')) {
     event.respondWith(
