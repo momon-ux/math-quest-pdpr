@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#753c10">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MathBina — Ujian Tugasan Binaan</title>
+  <link rel="icon" href="../mathbina-icon-192.png">
+  <link rel="stylesheet" href="tugasan.css">
+  <script src="firebase-config.js"></script>
+  <script src="math-topics.js"></script>
+  <script type="module" src="tugasan.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <a href="../">MathBina</a>
+      <h1>Ujian Tugasan Binaan</h1>
+      <p>Untuk akaun ujian dan gambar contoh sahaja.</p>
+      <button type="button" id="sign-in" disabled>Log masuk dengan Google</button>
+      <div class="account" id="account" hidden>
+        <span id="account-name"></span>
+        <button type="button" class="secondary" id="sign-out">Log keluar</button>
+      </div>
+    </header>
+    <p id="status" role="status">Memuatkan log masuk…</p>
+    <section class="sheet" id="assignment" hidden aria-labelledby="assignment-title">
+      <p id="assignment-class" class="meta"></p>
+      <h2 id="assignment-title"></h2>
+      <p id="assignment-description"></p>
+      <p id="assignment-math-focus" hidden></p>
+      <div class="actions">
+        <a id="open-classroom" target="_blank" rel="noopener" hidden>Buka Google Classroom</a>
+      </div>
+      <form id="submission-form">
+        <label for="submission-image">Muat naik gambar binaan</label>
+        <input id="submission-image" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <img id="pending-image" alt="Pratonton gambar yang akan dihantar" hidden>
+        <button type="submit" id="submit-image" disabled>Hantar gambar</button>
+      </form>
+      <div id="own-submission" class="receipt" hidden>
+        <p id="own-submission-date"></p>
+        <img id="own-submission-image" alt="Gambar binaan yang telah dihantar">
+      </div>
+    </section>
+    <section class="sheet" id="history" hidden aria-labelledby="history-title">
+      <h2 id="history-title">Rekod Tugasan Saya</h2>
+      <ul id="history-list"></ul>
+    </section>
+    <section class="sheet" id="teacher" hidden aria-labelledby="teacher-title">
+      <h2 id="teacher-title">Paparan Guru</h2>
+      <form id="create-assignment">
+        <div class="fields">
+          <label>Kelas <input name="className" type="text" maxlength="60" placeholder="Contoh: 1 Cemerlang" required></label>
+          <label>Tahun
+            <select name="year" required>
+              <option value="">Pilih tahun</option><option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+            </select>
+          </label>
+        </div>
+        <label>Fokus Matematik (pilihan)
+          <select id="assignment-math-topic" name="mathTopic" disabled><option value="">Tiada topik wajib</option></select>
+        </label>
+        <label>Tajuk tugasan <input name="title" type="text" maxlength="100" placeholder="Contoh: Kandang Lembu" required></label>
+        <label>Arahan binaan <textarea name="description" maxlength="800" rows="3" required></textarea></label>
+        <label>Pautan tugasan Google Classroom (pilihan)
+          <input name="classroomUrl" type="url" maxlength="600" placeholder="https://classroom.google.com/…">
+        </label>
+        <button type="submit">Cipta tugasan</button>
+      </form>
+      <h3>Tugasan Cikgu</h3>
+      <ul id="teacher-list"></ul>
+      <section id="teacher-review" hidden>
+        <h3 id="teacher-review-title"></h3>
+        <label>Pautan MathBina untuk dikongsi dalam Google Classroom
+          <input id="share-url" type="url" readonly>
+        </label>
+        <div class="actions">
+          <button type="button" id="copy-link" class="secondary">Salin pautan</button>
+          <button type="button" id="refresh-submissions" class="secondary">Muat semula penghantaran</button>
+        </div>
+        <ul id="submissions-list"></ul>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
