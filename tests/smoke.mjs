@@ -69,7 +69,7 @@ assert.ok(gallery.entries[0]?.voxels?.some(v => v.type === 'fountain'), 'rumah c
 assert.ok(gallery.entries[0]?.voxels?.some(v => v.type === 'gold_block'), 'rumah contoh mesti mempunyai khazanah jongkong emas');
 assert.ok(gallery.entries[0]?.voxels?.some(v => v.type === 'diamond_block'), 'rumah contoh mesti mempunyai permata berlian');
 assert.ok(gallery.entries[0]?.voxels?.some(v => v.type === 'rainbow_block'), 'rumah contoh mesti mempunyai gerbang pelangi aras puncak');
-for (let age = 7; age <= 17; age++) {
+for (let age = 7; age <= 12; age++) {
   assert.match(html, new RegExp(`id="chip-age-${age}"`), `pilihan umur ${age} mesti tersedia`);
 }
 assert.doesNotMatch(html, /id="chip-age-none"/, 'pilihan melangkau umur mesti dibuang');
@@ -78,8 +78,8 @@ assert.match(html, /id="input-school-name"/, 'nama sekolah pilihan mesti boleh d
 assert.match(html, /id="input-class-name"/, 'nama kelas pilihan mesti boleh ditaip sendiri');
 assert.match(html, /function getWheelSlicesForGrade/, 'Roda Sifir mesti berubah mengikut aras tahun');
 assert.match(html, /function generateWheelQuestionForTopic/, 'penjana soalan roda sifir mesti memadankan topik dengan operasi matematik');
-assert.match(html, /grade === 1[\s\S]*TAMBAH CERIA/, 'soalan Tahun 1 mesti menggunakan operasi asas');
-assert.match(html, /COMBAT_BANK\[`grade\$\{STATE\.grade\}`\]/, 'Math Shooter mesti memilih bank soalan mengikut tahun');
+assert.doesNotMatch(html, /id="chip-age-1[3-7]"/, 'pilihan pendaftaran mesti terhad kepada Tahun 1 hingga Tahun 6');
+assert.match(html, /function loadNextShooterQuestion\(\)[\s\S]{0,80}practiceQuestion\(\)/, 'Math Shooter mesti menggunakan topik pilihan');
 assert.match(html, /FIREBASE_DATABASE_URL/, 'alamat Firebase mesti tersedia');
 assert.match(html, /crypto\.subtle\.digest\('SHA-256'/, 'identiti murid mesti dihash sebelum dihantar');
 assert.match(html, /function ensureCloudAuth/, 'pengesahan peranti Firebase mesti disediakan');
@@ -108,7 +108,7 @@ assert.match(html, /\.age-picker-wrap\.open \.toggle-grade-box/, 'senarai umur m
 assert.match(html, /function scrollSelectedAgeIntoView/, 'umur aktif mesti dibawa masuk ke kawasan yang kelihatan');
 assert.match(html, /if \(!STATE\.age\)[\s\S]*toggleAgePicker\(true\)/, 'umur mesti diwajibkan sebelum memasuki permainan');
 assert.match(html, /STATE\.grade = STATE\.age \? Math\.max\(1, Math\.min\(11, STATE\.age - 6\)\)/, 'aras soalan mesti dipetakan terus daripada umur');
-assert.match(html, /11:\s*\['Fungsi'/, 'Roda Matematik Tingkatan 5 mesti tersedia');
+assert.match(html, /generateWheelQuestionForTopic\(activePractice\.topic, activePractice\.year\)/, 'Roda Matematik mesti menggunakan topik dan tahun pilihan');
 assert.match(html, /const FRIEND_HOUSES_KEY/, 'senarai ID rumah kawan mesti disimpan pada peranti');
 assert.match(html, /id="world-owner-label"/, 'pentas 3D mesti memaparkan nama pemilik rumah');
 assert.match(html, /function createFriendIsland/, 'rumah kawan mesti dijana sebagai pulau terapung 3D');
@@ -121,7 +121,7 @@ assert.match(html, /function exitFriendHouseVisit/, 'pengguna mesti boleh kembal
 assert.match(html, /id="view-arcade"/, 'paparan Arked XP mesti tersedia');
 assert.match(html, /function launchArcadeGame/, 'Arked XP mesti boleh dibuka dari dunia binaan');
 assert.match(html, /function nextArcadeQuestion/, 'Arked XP mesti menjana soalan Matematik baharu');
-assert.match(html, /generateDynamicQuestion\(STATE\.grade\)/, 'soalan arked mesti mengikut aras umur pemain');
+assert.match(html, /function nextArcadeQuestion\(\)[\s\S]{0,300}practiceQuestion\(\)/, 'soalan arked mesti menggunakan topik dan tahun pilihan');
 assert.match(html, /className = 'arcade-answer-target'/, 'Arked XP mesti menyediakan musuh jawapan bergerak');
 assert.match(html, /id="arcade-player"/, 'Math Blaster mesti mempunyai kapal pemain yang boleh bergerak');
 assert.match(html, /function moveArcadeShip/, 'kapal Math Blaster mesti boleh digerakkan ke kiri dan kanan');
@@ -248,9 +248,9 @@ assert.match(html, /class="[^"]*btn-game-wheel/, 'butang pantas Roda Sifir mesti
 assert.match(html, /class="[^"]*btn-game-arcade/, 'butang pantas Arked Blaster mesti wujud dalam zon lobi');
 assert.match(html, /#toast-msg\s*\{[^}]*position:\s*fixed;[^}]*top:\s*10px;/, 'notifikasi toast mesti diposisikan fixed di bahagian atas agar tidak menghalang soalan');
 assert.match(html, /function hideToast\(\)/, 'fungsi hideToast mesti wujud');
-assert.match(html, /function launchMathShooter\(\)\s*\{[^}]*closeSafeChat\(\);\s*hideToast\(\);/, 'pelancaran Math Shooter mesti menutup sembang dan memadamkan toast');
-assert.match(html, /function launchMathWheel\(\)\s*\{[^}]*closeSafeChat\(\);\s*hideToast\(\);/, 'pelancaran Roda Sifir mesti menutup sembang dan memadamkan toast');
-assert.match(html, /function launchArcadeGame\(\)\s*\{[^}]*closeSafeChat\(\);\s*hideToast\(\);/, 'pelancaran Arked mesti menutup sembang dan memadamkan toast');
+assert.match(html, /function startMathShooter\(\)\s*\{[^}]*closeSafeChat\(\);\s*hideToast\(\);/, 'pelancaran Math Shooter mesti menutup sembang dan memadamkan toast');
+assert.match(html, /function startMathWheel\(\)\s*\{[^}]*closeSafeChat\(\);\s*hideToast\(\);/, 'pelancaran Roda Sifir mesti menutup sembang dan memadamkan toast');
+assert.match(html, /function startArcadeGame\(\)\s*\{[^}]*closeSafeChat\(\);\s*hideToast\(\);/, 'pelancaran Arked mesti menutup sembang dan memadamkan toast');
 assert.match(html, /\.name-entry-status\.has-progress/, 'status kemajuan lama mesti mempunyai penggayaan kompak beraksen');
 assert.match(html, /status\.classList\.(add|remove)\('has-progress'\)/, 'status simpanan mesti mengaktifkan kelas kompak');
 

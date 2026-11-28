@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #222b36;
+  background: #f5f3ec;
+  --ink: #222b36;
+  --primary: #78350f;
+  --line: #d8cbb5;
+  --surface: #fffdf7;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+.page-header, .sheet { padding: clamp(16px, 4vw, 28px); border-radius: 18px; }
+.page-header { background: var(--primary); color: #fff7e8; }
+.page-header a { color: inherit; font-weight: 750; }
+.page-header h1 { margin: 4px 0 16px; font-size: clamp(1.6rem, 5vw, 2.2rem); }
+.sheet { background: var(--surface); border: 1px solid var(--line); margin: 14px 0; }
+h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+.sheet h3 { margin-top: 20px; }
+#assignment-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.meta, #status { color: #544e45; }
+#status { margin: 14px 0; }
+form, label, .receipt { display: grid; gap: 8px; }
+form { gap: 14px; margin: 16px 0; }
+label { font-weight: 650; }
+.fields { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+input, textarea, select, button { font: inherit; }
+input, textarea, select {
+  width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #a39582;
+  border-radius: 8px; min-height: 44px; background: #fff; color: var(--ink);
+}
+button, .action {
+  width: max-content; max-width: 100%; min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--primary); border-radius: 8px; background: var(--primary);
+  color: #fff; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.secondary, .page-header button { background: #fff8e9; color: #672b09; }
+button:disabled { opacity: .6; cursor: default; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid #2465aa; outline-offset: 3px;
+}
+.account, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.actions { margin: 10px 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { overflow-wrap: anywhere; padding: 10px 0; }
+li + li { border-top: 1px solid var(--line); }
+img { width: min(100%, 440px); height: auto; border-radius: 8px; display: block; }
+details img { margin-top: 10px; }
+summary { cursor: pointer; }
+@media (max-width: 380px) { .fields { grid-template-columns: 1fr; } }
