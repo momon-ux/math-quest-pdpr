@@ -804,14 +804,14 @@
   to { transform: scale(1.11) translateX(1%); }
 }
 #mathbina-startup .startup-content { animation: mathbinaTitleIn .48s ease-out both; }
-.mathbina-startup-scene #mathbina-startup img.startup-scene { animation: mathbinaSceneryDrift 4s ease-out both; }
+.mathbina-startup-scene #mathbina-startup .startup-scene:first-child { animation: mathbinaSceneryDrift 4s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   #mathbina-startup .startup-content,
-  .mathbina-startup-scene #mathbina-startup img.startup-scene { animation: none; }
+  .mathbina-startup-scene #mathbina-startup .startup-scene:first-child { animation: none; }
 }
 
-.mathbina-startup-scene #mathbina-startup #startup-video { opacity: 0; }
-.mathbina-startup-scene #mathbina-startup #startup-video.playing { opacity: 1; }
+#mathbina-startup #startup-motion { opacity: 0; visibility: hidden; }
+.mathbina-startup-motion #mathbina-startup #startup-motion { opacity: 1; visibility: visible; }
 #mathbina-startup .startup-content {
   padding: 11px 25px;
   background: #102743bb;

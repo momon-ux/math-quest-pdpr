@@ -12,7 +12,6 @@
   <script>
     (() => {
       const root = document.documentElement;
-      const started = performance.now();
       const portrait = matchMedia('(orientation: portrait)');
       const touch = matchMedia('(any-pointer: coarse)');
       const compact = matchMedia('(max-width: 700px), (max-width: 1100px) and (max-height: 540px)');
@@ -28,17 +27,54 @@
       window.addEventListener('resize', syncScreen);
       syncScreen();
       root.classList.add('mathbina-starting');
-      const showVillage = setTimeout(() => root.classList.add('mathbina-startup-scene'), 280);
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let appReady = false;
+      let introDone = false;
+      let motionLoaded = false;
+      let motionVisible = false;
+      let closed = false;
+      let motionTimer;
+
       const revealGame = () => {
-        clearTimeout(showVillage);
-        root.classList.remove('mathbina-starting', 'mathbina-startup-scene');
-        document.getElementById('startup-video')?.pause();
+        if (closed) return;
+        closed = true;
+        clearTimeout(sceneTimer);
+        clearTimeout(posterTimer);
+        clearTimeout(motionTimer);
+        clearTimeout(failsafe);
+        root.classList.remove('mathbina-starting', 'mathbina-startup-scene', 'mathbina-startup-motion');
       };
-      const fallback = setTimeout(revealGame, 9000);
+      const finishIntro = () => {
+        introDone = true;
+        if (appReady) revealGame();
+      };
+      const showMotion = () => {
+        if (closed || introDone || motionVisible || !motionLoaded || !root.classList.contains('mathbina-startup-scene')) return;
+        motionVisible = true;
+        clearTimeout(posterTimer);
+        root.classList.add('mathbina-startup-motion');
+        requestAnimationFrame(() => {
+          if (!closed) motionTimer = setTimeout(finishIntro, 4100);
+        });
+      };
+      const sceneTimer = setTimeout(() => {
+        root.classList.add('mathbina-startup-scene');
+        showMotion();
+      }, 260);
+      const posterTimer = setTimeout(finishIntro, reduceMotion ? 720 : 4200);
+      const failsafe = setTimeout(revealGame, 9000);
+
+      window.loadMathBinaIntro = (image) => {
+        if (reduceMotion || navigator.connection?.saveData) return;
+        image.addEventListener('load', () => {
+          motionLoaded = true;
+          showMotion();
+        }, {once:true});
+        image.src = 'mathbina-intro.webp';
+      };
       window.finishMathBinaStartup = () => {
-        clearTimeout(fallback);
-        const introLength = matchMedia('(prefers-reduced-motion: reduce)').matches ? 720 : 2350;
-        setTimeout(revealGame, Math.max(0, introLength - (performance.now() - started)));
+        appReady = true;
+        if (introDone) revealGame();
       };
     })();
   </script>
@@ -2531,7 +2567,7 @@
 
   </style>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-  <link rel="stylesheet" href="mathbina-layout.css?v=battle41">
+  <link rel="stylesheet" href="mathbina-layout.css?v=intro42">
 </head>
 <body>
 <div id="mathbina-shell">
@@ -2547,7 +2583,7 @@
   </svg>
   <div id="mathbina-startup" role="status">
     <img class="startup-scene" src="mathbina-kampung-mula.jpg" alt="" width="1440" height="810">
-    <video id="startup-video" class="startup-scene" muted playsinline aria-hidden="true" preload="none"></video>
+    <img id="startup-motion" class="startup-scene" alt="" width="544" height="306" fetchpriority="high">
     <div class="startup-content">
       <img class="startup-logo" src="mathbina-icon-192.png" alt="" width="72" height="72">
       <strong>MathBina</strong>
@@ -2556,12 +2592,7 @@
     </div>
   </div>
   <script>
-    (() => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-      const video = document.getElementById('startup-video');
-      video.src = 'mathbina-intro.mp4';
-      video.play().then(() => video.classList.add('playing')).catch(() => {});
-    })();
+    window.loadMathBinaIntro(document.getElementById('startup-motion'));
   </script>
   <div id="app-container">
     <div class="bg-clouds">
@@ -3556,7 +3587,7 @@
 
   <script src="firebase-config.js"></script>
   <script src="math-topics.js"></script>
-  <script src="mathbina-avatars.js?v=battle41"></script>
+  <script src="mathbina-avatars.js?v=intro42"></script>
   <script>
     const LANGUAGE_STORAGE_KEY = 'mathbina_language_v2';
     const I18N = Object.freeze({
@@ -10633,7 +10664,7 @@
     </section>
   </dialog>
 </div>
-  <script type="module" src="kampung.mjs?v=battle41"></script>
-  <script type="module" src="mathbina-battle.mjs?v=battle41"></script>
+  <script type="module" src="kampung.mjs?v=intro42"></script>
+  <script type="module" src="mathbina-battle.mjs?v=intro42"></script>
 </body>
 </html>

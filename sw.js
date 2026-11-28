@@ -1,12 +1,13 @@
-const CACHE_NAME = 'mathbina-v41-battle';
+const CACHE_NAME = 'mathbina-v42-intro';
 const APP_SHELL = [
   './',
   './index.html',
-  './mathbina-layout.css?v=battle41',
-  './mathbina-avatars.js?v=battle41',
-  './mathbina-battle.mjs?v=battle41',
+  './mathbina-layout.css?v=intro42',
+  './mathbina-avatars.js?v=intro42',
+  './mathbina-battle.mjs?v=intro42',
   './mathbina-kampung-mula.jpg',
-  './kampung.mjs?v=battle41',
+  './mathbina-intro.webp',
+  './kampung.mjs?v=intro42',
   './kampung-model.mjs',
   './firebase-config.js',
   './math-topics.js',

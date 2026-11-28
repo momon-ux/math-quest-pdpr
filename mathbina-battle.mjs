@@ -1,4 +1,4 @@
-import {session} from './kampung.mjs?v=battle41';
+import {session} from './kampung.mjs?v=intro42';
 import {displayVillageCode,newVillageCode,normalizeVillageCode} from './kampung-model.mjs';
 
 const el = id => document.getElementById(id);

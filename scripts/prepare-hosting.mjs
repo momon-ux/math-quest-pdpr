@@ -8,6 +8,7 @@ const publicAssets = [
   'mathbina-avatars.js',
   'mathbina-battle.mjs',
   'mathbina-intro.mp4',
+  'mathbina-intro.webp',
   'mathbina-kampung-mula.jpg',
   'kampung.mjs',
   'kampung-model.mjs',
