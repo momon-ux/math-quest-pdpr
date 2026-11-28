@@ -1,6 +1,19 @@
-# 🏡 MathBina: Misi Bina Rumah Impian (Tahun 1 hingga Tingkatan 5)
+# 🏡 MathBina: Misi Bina Rumah Impian (Tahun 1 hingga Tahun 6)
 ### *Aplikasi Gamifikasi Pendidikan Matematik untuk murid dari pelbagai sekolah*
 ### 👨‍💻 **Pembangun Sistem:** Mohammad Fikrey bin Abdul Gapar (Cikgu Fikrey / Momon)
+
+---
+
+## Paparan landskap
+
+- Lobi landskap memaparkan profil dan pilihan aktiviti bersebelahan. Pilih **Skrin penuh** dalam pelayar yang menyokongnya.
+- Math Shooter, Roda Matematik dan Arked XP menawarkan pilihan topik berdasarkan tahun profil.
+- Kandang Lembu, Perhentian Bas dan Robot mempunyai tapak binaan dan rekod berasingan bagi setiap profil pada peranti.
+- Murid boleh memilih aktiviti menggunakan profil MathBina.
+
+### Firebase Hosting
+
+Repositori GitHub kekal sebagai sumber kod. Untuk menyemak kandungan yang akan dihoskan, jalankan `node scripts/prepare-hosting.mjs`. Konfigurasi `firebase.json` menjalankan langkah itu apabila Firebase CLI menerbitkan aset Hosting. Aset halaman ujian yang lama dan peraturan Realtime Database tidak termasuk dalam pakej hos.
 
 ---
 

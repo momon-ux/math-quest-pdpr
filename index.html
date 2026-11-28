@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0284c7">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1627,6 +1627,35 @@
     /* ==============================================================
        MODALS: KEDAI BLOK, PAPAN SKOR, ADMIN
        ============================================================== */
+    .practice-dialog {
+      width: min(520px, calc(100% - 28px));
+      max-height: 85dvh;
+      overflow: auto;
+      background: #fffdf6;
+      color: #18223b;
+      border: 3px solid #f2be52;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .practice-dialog::backdrop { background: #0f172ab8; }
+    .practice-dialog h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .practice-dialog p { margin: 0 0 9px; font-size: .95rem; }
+    .practice-options { display: grid; gap: 6px; margin: 12px 0; }
+    .practice-dialog button {
+      min-height: 44px;
+      padding: 7px 12px;
+      color: #352265;
+      background: #f2ecff;
+      border: 1px solid #c5b4ed;
+      border-radius: 9px;
+      text-align: left;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .practice-dialog button:focus-visible { outline: 3px solid #2563eb; outline-offset: 1px; }
+    #practice-record-list article { padding: 9px 0; border-bottom: 1px solid #e2e8f0; }
+
     .game-modal-overlay {
       position: fixed;
       inset: 0;
@@ -2426,6 +2455,7 @@
 
   </style>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+  <link rel="stylesheet" href="mathbina-layout.css">
 </head>
 <body>
 
@@ -2448,68 +2478,22 @@
             <img class="brand-app-icon" src="mathbina-icon-192.png" alt="Ikon MathBina">
             <div>
               <div class="game-title-logo">MATHBINA</div>
-              <div class="sub-badge" data-i18n="brandSubtitle">Dream House Building Mission — Primary & Secondary Mathematics</div>
+              <div class="sub-badge" data-i18n="brandSubtitle">Dream House Building Mission — Mathematics for Years 1–6</div>
             </div>
           </div>
           <div class="credit-badge">
             <span data-i18n="developerLabel">👨‍💻 System Developer:</span><br>
             <b>MOHAMMAD FIKREY BIN ABDUL GAPAR</b>
           </div>
-          <button class="language-trigger" id="btn-language-lobby" type="button" onclick="openLanguageModal()">🌐 Bahasa</button>
-        </div>
-
-        <div class="community-spotlight" role="button" tabindex="0" onclick="openCommunityGallery()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCommunityGallery();}" aria-label="Buka Galeri Rumah Kawan-Kawan">
-          <canvas id="community-spotlight-canvas" width="480" height="260" aria-label="Pratonton rumah pilihan"></canvas>
-          <div style="min-width:0;">
-            <div class="community-kicker" data-i18n="communityGallery">🏘️ Friends' House Gallery</div>
-            <div class="community-owner" id="community-spotlight-owner">Rumah Contoh MathBina</div>
-            <div class="community-meta" id="community-spotlight-meta" data-i18n="communityAdd">Add a friend's house using a MathBina ID</div>
-          </div>
-          <div class="community-open-hint" data-i18n="viewGallery">View Gallery →</div>
-        </div>
-
-        <!-- ZON PERMAINAN MATEMATIK & CARI XP (MESRA FON & DESKTOP) -->
-        <div class="lobby-games-hub" aria-label="Pilihan Permainan Matematik Cari XP">
-          <div class="lobby-games-hub-header">
-            <span class="lobby-games-hub-title">🎮 ZON CARI XP & SYILING MATEMATIK</span>
-            <span class="lobby-games-hub-tag">⭐ Kumpul XP Bina Rumah</span>
-          </div>
-          <div class="lobby-games-hub-grid">
-            <button class="lobby-game-btn btn-game-shooter" type="button" onclick="launchGameFromLobby('shooter')" title="Tembak belon matematik guna meriam 3D">
-              <span class="game-btn-badge">+100 XP</span>
-              <span class="game-btn-icon">🎯</span>
-              <div class="game-btn-text">
-                <b>Math Shooter</b>
-                <small>Meriam Belon 3D</small>
-              </div>
-            </button>
-            <button class="lobby-game-btn btn-game-wheel" type="button" onclick="launchGameFromLobby('wheel')" title="Putar roda cabaran sifir mengikut umur">
-              <span class="game-btn-badge">+300 XP</span>
-              <span class="game-btn-icon">🎡</span>
-              <div class="game-btn-text">
-                <b>Roda Sifir</b>
-                <small>Putar & Kuiz Aras</small>
-              </div>
-            </button>
-            <button class="lobby-game-btn btn-game-arcade" type="button" onclick="launchGameFromLobby('arcade')" title="Arked Math Blaster tembak musuh bergerak 30 saat">
-              <span class="game-btn-badge">Kombo Rush</span>
-              <span class="game-btn-icon">🕹️</span>
-              <div class="game-btn-text">
-                <b>Arked Blaster</b>
-                <small>Laser Angkasa 30s</small>
-              </div>
-            </button>
-            <button class="lobby-game-btn btn-game-sifir" type="button" onclick="openTimesTableModal()" title="Carta dan Jadual Sifir 1 hingga 12">
-              <span class="game-btn-badge">Sifir 1-12</span>
-              <span class="game-btn-icon">📖</span>
-              <div class="game-btn-text">
-                <b>Jadual Sifir</b>
-                <small>Carta & Semakan</small>
-              </div>
-            </button>
+          <div class="lobby-header-actions">
+            <button class="language-trigger" id="btn-language-lobby" type="button" onclick="openLanguageModal()">🌐 Bahasa</button>
+            <button class="language-trigger fullscreen-label" type="button" onclick="toggleMathBinaFullscreen()">Skrin penuh</button>
           </div>
         </div>
 
+        <div class="lobby-workspace">
+          <section class="lobby-pane lobby-profile" aria-labelledby="lobby-profile-title">
+            <h2 id="lobby-profile-title">Profil pemain</h2>
         <div class="lobby-row-grid">
           <!-- Umur wajib dipilih supaya semua permainan menggunakan aras soalan yang tepat. -->
           <div class="form-group">
@@ -2523,16 +2507,12 @@
                 <button class="grade-chip" id="chip-age-10" onclick="selectLobbyAge(10)">10 TAHUN • TAHUN 4</button>
                 <button class="grade-chip" id="chip-age-11" onclick="selectLobbyAge(11)">11 TAHUN • TAHUN 5</button>
                 <button class="grade-chip" id="chip-age-12" onclick="selectLobbyAge(12)">12 TAHUN • TAHUN 6</button>
-                <button class="grade-chip" id="chip-age-13" onclick="selectLobbyAge(13)">13 TAHUN • TINGKATAN 1</button>
-                <button class="grade-chip" id="chip-age-14" onclick="selectLobbyAge(14)">14 TAHUN • TINGKATAN 2</button>
-                <button class="grade-chip" id="chip-age-15" onclick="selectLobbyAge(15)">15 TAHUN • TINGKATAN 3</button>
-                <button class="grade-chip" id="chip-age-16" onclick="selectLobbyAge(16)">16 TAHUN • TINGKATAN 4</button>
-                <button class="grade-chip" id="chip-age-17" onclick="selectLobbyAge(17)">17 TAHUN • TINGKATAN 5</button>
               </div>
             </div>
           </div>
 
-          <!-- Sekolah dan kelas bebas supaya murid dari mana-mana sekolah boleh bermain. -->
+          <details class="lobby-optional">
+          <summary>Sekolah dan kelas (pilihan)</summary>
           <div class="form-group">
             <label class="form-label" data-i18n="schoolClassLabel">2. SEKOLAH & KELAS:</label>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -2550,6 +2530,7 @@
               <span>🌐</span> <span>Boleh taip apa jua nama sekolah & kelas anda secara bebas.</span>
             </div>
           </div>
+          </details>
         </div>
 
         <!-- Murid mengisi nama sendiri; tiada senarai nama dipaparkan atau ditanam dalam kod. -->
@@ -2585,7 +2566,8 @@
           </div>
         </div>
 
-        <!-- Pilih Avatar -->
+        <details class="lobby-optional lobby-avatar-options">
+          <summary>Tukar avatar</summary>
         <div class="form-group">
           <label class="form-label" style="text-align: center;" data-i18n="avatarLabel">4. PILIH AVATAR ANDA:</label>
           <div class="avatar-picker-row">
@@ -2603,17 +2585,80 @@
             </div>
           </div>
         </div>
-
+        </details>
+          </section>
+          <section class="lobby-pane lobby-play" aria-labelledby="lobby-play-title">
+            <h2 id="lobby-play-title">Pilih aktiviti</h2>
+            <div class="lobby-primary-actions">
         <!-- Enter World Button -->
-        <button class="btn-enter-world" onclick="enterBuildingPlot()" data-i18n="enterWorld">
+        <button class="btn-enter-world" onclick="enterBuildingPlot()" id="enter-world-btn" data-i18n="enterWorld">
           🚀 MASUK KE PADANG RUMAH IMPIAN!
         </button>
+              <button type="button" class="lobby-records-btn" onclick="openPracticeRecords()">📊 Rekod Saya</button>
+            </div>
+            <p class="challenge-notice" id="lobby-challenge-notice" hidden></p>
+        <!-- ZON PERMAINAN MATEMATIK & CARI XP (MESRA FON & DESKTOP) -->
+        <div class="lobby-games-hub" aria-label="Pilihan Permainan Matematik Cari XP">
+          <div class="lobby-games-hub-header">
+            <span class="lobby-games-hub-title">Permainan Matematik</span>
+            <span class="lobby-games-hub-tag">Topik ikut tahun</span>
+          </div>
+          <div class="lobby-games-hub-grid">
+            <button class="lobby-game-btn btn-game-shooter" type="button" onclick="launchGameFromLobby('shooter')" title="Tembak belon matematik guna meriam 3D">
+              <span class="game-btn-badge">+100 XP</span>
+              <span class="game-btn-icon">🎯</span>
+              <div class="game-btn-text">
+                <b>Math Shooter</b>
+                <small>Meriam Belon 3D</small>
+              </div>
+            </button>
+            <button class="lobby-game-btn btn-game-wheel" type="button" onclick="launchGameFromLobby('wheel')" title="Jawab soalan mengikut topik pilihan">
+              <span class="game-btn-badge">+300 XP</span>
+              <span class="game-btn-icon">🎡</span>
+              <div class="game-btn-text">
+                <b>Roda Matematik</b>
+                <small>Putar & Kuiz Aras</small>
+              </div>
+            </button>
+            <button class="lobby-game-btn btn-game-arcade" type="button" onclick="launchGameFromLobby('arcade')" title="Arked Math Blaster tembak musuh bergerak 30 saat">
+              <span class="game-btn-badge">Kombo Rush</span>
+              <span class="game-btn-icon">🕹️</span>
+              <div class="game-btn-text">
+                <b>Arked Blaster</b>
+                <small>Laser Angkasa 30s</small>
+              </div>
+            </button>
+            <button class="lobby-game-btn btn-game-sifir" type="button" onclick="openTimesTableModal()" title="Carta dan Jadual Sifir 1 hingga 12">
+              <span class="game-btn-badge">Sifir 1-12</span>
+              <span class="game-btn-icon">📖</span>
+              <div class="game-btn-text">
+                <b>Jadual Sifir</b>
+                <small>Carta & Semakan</small>
+              </div>
+            </button>
+          </div>
+        </div>
+            <section class="challenge-hub" aria-labelledby="challenge-hub-title">
+              <h3 id="challenge-hub-title">Cabaran binaan</h3>
+              <div class="challenge-grid" id="lobby-challenges"></div>
+            </section>
+        <div class="community-spotlight" role="button" tabindex="0" onclick="openCommunityGallery()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCommunityGallery();}" aria-label="Buka Galeri Rumah Kawan-Kawan">
+          <canvas id="community-spotlight-canvas" width="480" height="260" aria-label="Pratonton rumah pilihan"></canvas>
+          <div style="min-width:0;">
+            <div class="community-kicker" data-i18n="communityGallery">🏘️ Friends' House Gallery</div>
+            <div class="community-owner" id="community-spotlight-owner">Rumah Contoh MathBina</div>
+            <div class="community-meta" id="community-spotlight-meta" data-i18n="communityAdd">Add a friend's house using a MathBina ID</div>
+          </div>
+          <div class="community-open-hint" data-i18n="viewGallery">View Gallery →</div>
+        </div>
+          </section>
+        </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; gap: 8px; flex-wrap: wrap;">
+        <footer class="lobby-footer">
           <button onclick="openLeaderboardModal()" data-i18n="leaderboard" style="background: none; border: none; font-size: 0.78rem; font-weight: 800; color: #475569; cursor: pointer;">📅 Calendar Leaderboard</button>
           <button onclick="downloadRecordTemplateCSV()" data-i18n="recordTemplate" style="background: none; border: none; font-size: 0.78rem; font-weight: 800; color: #0369a1; cursor: pointer;">📄 Record Review Template</button>
           <button onclick="openAdminModal()" data-i18n="teacherTools" style="background: none; border: none; font-size: 0.78rem; font-weight: 800; color: #475569; cursor: pointer;">⚙️ Teacher Tools</button>
-        </div>
+        </footer>
       </div>
     </div>
 
@@ -2646,6 +2691,7 @@
         </div>
 
         <div class="hud-actions-group" style="display: flex; gap: 6px;">
+          <button type="button" class="challenge-home-btn" id="challenge-home-btn" onclick="returnToLobby()" hidden>Lobi</button>
           <button class="hud-action-extra" onclick="openAllGamesModal()" style="width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #0284c7; background: #e0f2fe; color: #0284c7; font-size: 1.05rem; cursor: pointer;" id="btn-all-games-hub" title="Pusat Permainan Matematik Cari XP">🎮</button>
           <button class="hud-action-extra" onclick="toggleGraphicsQuality()" style="width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer;" id="btn-gfx-quality" title="Kualiti Grafik: Lancar / Cantik">⚡</button>
           <button class="language-trigger hud-action-extra" id="btn-language-sandbox" type="button" onclick="openLanguageModal()" title="Language">🌐</button>
@@ -2697,6 +2743,12 @@
         <button class="ribbon-btn btn-snapshot mobile-secondary" onclick="closeMobileTools(); takeHousePhoto()" title="Tangkap Gambar Rumah" aria-label="Foto Rumah">
           <span class="ribbon-icon">📸</span> <span class="ribbon-label" data-i18n="photo">TANGKAP GAMBAR RUMAH</span>
         </button>
+        <button type="button" class="ribbon-btn mobile-secondary" onclick="closeMobileTools(); openPracticeRecords()">
+          <span class="ribbon-icon">📊</span> <span class="ribbon-label">REKOD LATIHAN</span>
+        </button>
+        <button type="button" class="ribbon-btn mobile-secondary" onclick="closeMobileTools(); toggleMathBinaFullscreen()" aria-label="Skrin penuh">
+          <span class="ribbon-icon" aria-hidden="true">⛶</span> <span class="ribbon-label fullscreen-label">Skrin penuh</span>
+        </button>
         <button class="ribbon-btn mobile-secondary mobile-only-tool" onclick="closeMobileTools(); openAllGamesModal()" title="Pusat Permainan Matematik" aria-label="Semua Game">
           <span class="ribbon-icon">🎮</span> <span class="ribbon-label">SEMUA GAME</span>
         </button>
@@ -2723,6 +2775,7 @@
       <!-- Sandbox Canvas Area -->
       <div class="sandbox-canvas-wrapper">
         <div class="voxel-stage" id="voxel-stage">
+          <p id="build-challenge-banner" class="build-challenge-banner" hidden></p>
           <div class="camera-quick-controls" role="group" aria-label="Kawalan kamera 3D">
             <button class="cam-btn" type="button" onclick="setCameraView('front')" title="Pandangan Hadapan" aria-label="Pandangan Hadapan"><span class="cam-icon">👁️</span> <span class="cam-label" data-i18n="camFront">Depan</span></button>
             <button class="cam-btn" type="button" onclick="setCameraView('iso')" title="Pandangan Isometrik" aria-label="Pandangan Isometrik"><span class="cam-icon">📐</span> <span class="cam-label" data-i18n="camIso">Isometrik</span></button>
@@ -2823,6 +2876,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; border-bottom: 2px dashed #cbd5e1; padding-bottom: 8px; flex-wrap: wrap; gap: 8px;">
           <div>
             <div style="font-size: 1.25rem; font-weight: 900; color: #6b21a8;" data-i18n="wheelTitle">🎡 TIMES-TABLE & QUICK-MATH WHEEL</div>
+            <div id="wheel-focus" style="font-weight:800;color:#6b21a8;"></div>
             <div style="font-size: 0.72rem; color: #475569;" data-i18n="wheelSubtitle">Spin the wheel and solve the challenge to earn a +150 XP bonus!</div>
           </div>
           <div style="display: flex; gap: 8px; align-items: center;">
@@ -2861,6 +2915,19 @@
     <!-- ==============================================================
          MODAL: CARTA & JADUAL SIFIR 1 - 12 (MESRA PERANTI)
          ============================================================== -->
+    <dialog class="practice-dialog" id="math-topic-picker" aria-labelledby="practice-title">
+      <h2 id="practice-title"></h2>
+      <p id="practice-instruction"></p>
+      <div class="practice-options" id="practice-topics"></div>
+      <form method="dialog"><button id="practice-cancel">Kembali</button></form>
+    </dialog>
+    <dialog class="practice-dialog" id="math-practice-record" aria-labelledby="practice-record-title">
+      <h2 id="practice-record-title">Rekod Latihan Saya</h2>
+      <div class="practice-options" id="practice-record-list"></div>
+      <h3>Rekod Binaan</h3>
+      <div class="practice-options" id="build-record-list"></div>
+      <form method="dialog"><button id="practice-record-close">Tutup</button></form>
+    </dialog>
     <div class="game-modal-overlay" id="modal-times-table" style="display: none;" onclick="if(event.target === this) closeTimesTableModal()">
       <div class="game-modal-box times-table-modal-box" role="dialog" aria-modal="true" aria-labelledby="times-table-modal-title">
         <div class="modal-head" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">
@@ -3325,11 +3392,6 @@
                   <option value="10">10 Tahun • Tahun 4</option>
                   <option value="11">11 Tahun • Tahun 5</option>
                   <option value="12">12 Tahun • Tahun 6</option>
-                  <option value="13">13 Tahun • Tingkatan 1</option>
-                  <option value="14">14 Tahun • Tingkatan 2</option>
-                  <option value="15">15 Tahun • Tingkatan 3</option>
-                  <option value="16">16 Tahun • Tingkatan 4</option>
-                  <option value="17">17 Tahun • Tingkatan 5</option>
                 </select>
               </div>
             </div>
@@ -3372,13 +3434,15 @@
 
   </div>
 
+  <script src="firebase-config.js"></script>
+  <script src="math-topics.js"></script>
   <script>
     const LANGUAGE_STORAGE_KEY = 'mathbina_language_v2';
     const I18N = Object.freeze({
       ms: {
         language:'Bahasa', chooseLanguage:'🌐 Pilih Bahasa', languageHint:'Pilihan bahasa akan disimpan pada peranti ini.', languageSaved:'Bahasa Malaysia dipilih.',
         ageLabel:'1. PILIH UMUR / TAHUN (WAJIB):', chooseAge:'🎓 Tekan untuk pilih umur / tahun', ageRequired:'⚠️ Sila pilih umur supaya soalan mengikut aras anda.', schoolClassLabel:'2. SEKOLAH & KELAS:', schoolPlaceholder:'Nama sekolah', classPlaceholder:'Nama kelas', nameLabel:'3. ISI NAMA PENUH ANDA:', namePlaceholder:'Taip nama penuh anda', playerProfile:'Profil Pemain MathBina', avatarLabel:'4. PILIH AVATAR ANDA:', enterWorld:'🚀 MASUK KE PADANG RUMAH IMPIAN!',
-        brandSubtitle:'Misi Bina Rumah Impian — Matematik Sekolah Rendah & Menengah', developerLabel:'👨‍💻 Pembangun Sistem:', communityGallery:'🏘️ Galeri Rumah Kawan-Kawan', communityAdd:'Tambah rumah kawan menggunakan ID MathBina', viewGallery:'Lihat Galeri →', copyId:'📋 Salin ID', deviceAccounts:'👥 Akaun Peranti', newAccount:'＋ Akaun Baharu', avatarBuilder:'Arkitek Cilik', avatarDesigner:'Pereka Rumah', avatarAgent:'Ejen Kripto', avatarRobot:'Mecha Builder', leaderboard:'📅 Papan Skor Kalendar', recordTemplate:'📄 Templat Semakan Rekod', teacherTools:'⚙️ Alat Guru', profile:'✏️ Profil', undo:'↶ UNDO', redo:'↷ REDO', rotate:'↻ PUTAR BLOK', buildHelp:'Ketuk petak untuk bina • Seret untuk putar kamera • Cubit/skrol untuk zum', coinsUnit:'Syiling', blocksUnit:'Blok', levelUnit:'Aras', stageUnit:'Tahap', houseProgress:'Kemajuan rumah', yourHouse:'Rumah', visitHint:'Ketuk pulau terapung untuk melawat rumah kawan',        nameRequired:'⚠️ Sila isi nama penuh anda terlebih dahulu!', fillName:'Isi nama untuk muat simpanan & ID pengguna.', progressFound:'💾 Kemajuan lama ditemui: {blocks} blok sedia.', idStable:'🪪 ID {id} kekal pada peranti ini.', idWillGenerate:'🪪 ID baharu dijana selepas masuk.', welcomeBack:'✅ Selamat kembali {name}! Menyemak simpanan awan…', checkingHouse:'☁️ Menyemak rumah {name} dalam simpanan awan…',
+        brandSubtitle:'Misi Bina Rumah Impian — Matematik Tahun 1 hingga Tahun 6', developerLabel:'👨‍💻 Pembangun Sistem:', communityGallery:'🏘️ Galeri Rumah Kawan-Kawan', communityAdd:'Tambah rumah kawan menggunakan ID MathBina', viewGallery:'Lihat Galeri →', copyId:'📋 Salin ID', deviceAccounts:'👥 Akaun Peranti', newAccount:'＋ Akaun Baharu', avatarBuilder:'Arkitek Cilik', avatarDesigner:'Pereka Rumah', avatarAgent:'Ejen Kripto', avatarRobot:'Mecha Builder', leaderboard:'📅 Papan Skor Kalendar', recordTemplate:'📄 Templat Semakan Rekod', teacherTools:'⚙️ Alat Guru', profile:'✏️ Profil', undo:'↶ UNDO', redo:'↷ REDO', rotate:'↻ PUTAR BLOK', buildHelp:'Ketuk petak untuk bina • Seret untuk putar kamera • Cubit/skrol untuk zum', coinsUnit:'Syiling', blocksUnit:'Blok', levelUnit:'Aras', stageUnit:'Tahap', houseProgress:'Kemajuan rumah', yourHouse:'Rumah', visitHint:'Ketuk pulau terapung untuk melawat rumah kawan',        nameRequired:'⚠️ Sila isi nama penuh anda terlebih dahulu!', fillName:'Isi nama untuk muat simpanan & ID pengguna.', progressFound:'💾 Kemajuan lama ditemui: {blocks} blok sedia.', idStable:'🪪 ID {id} kekal pada peranti ini.', idWillGenerate:'🪪 ID baharu dijana selepas masuk.', welcomeBack:'✅ Selamat kembali {name}! Menyemak simpanan awan…', checkingHouse:'☁️ Menyemak rumah {name} dalam simpanan awan…',
         mathShooter:'CARI XP: MATH SHOOTER', mathWheel:'CARI XP: RODA SIFIR', arcade:'ARKED XP', shop:'KEDAI BLOK & LEGO', eraser:'ALAT PADAM', photo:'TANGKAP GAMBAR RUMAH', tools:'Alatan:', buyMore:'+ BELI LAGI BLOK', more:'LAGI', close:'TUTUP',
         shopTitle:'KEDAI BLOK & HIASAN RUMAH', structure:'🧱 Struktur Asas', house:'🏠 Rumah & Pintu', nature:'🌳 Taman & Alam', vehicles:'🚗 Kenderaan & Khas', megaItems:'👑 Item Mega', owned:'Milik', sellValue:'Jual', buy:'Beli +1', sell:'Jual −1', confirmSell:'Sahkan jual', coins:'Syiling',
         shooterTitle:'CARI XP: MATH SHOOTER', shooterSubtitle:'Tembak belon dengan jawapan tepat untuk kumpul XP!', backHome:'🏡 KEMBALI KE RUMAH', mathOperation:'OPERASI MATEMATIK', wheelTitle:'🎡 RODA SIFIR & OPERASI KILAT', wheelSubtitle:'Putar roda dan selesaikan cabaran untuk kutip bonus +150 XP!', spinWheel:'🎲 PUTAR RODA SIFIR!', quickQuestion:'SOALAN KILAT', arcadeTitle:'🕹️ ARKED XP: MATH BLASTER', catches:'musuh', home:'🏡 RUMAH', arcadePrompt:'Gerakkan kapal dan tembak musuh yang membawa jawapan betul!', arcadeRules:'Gerak kiri atau kanan, sejajarkan kapal dan tekan TEMBAK. Jawapan salah memotong 2 saat & 300 XP. Anda ada 30 saat!', startPlaying:'🚀 MULA BERMAIN', playAgain:'🔁 MAIN LAGI', balance:'🪙 Baki:', lowCoins:'Kurang syiling? Main Math Shooter untuk tambah duit!', earnXpNow:'⚡ CARI XP SEKARANG', namePreview:'Nama anda akan muncul di sini', idAfterEntry:'ID dijana selepas masuk',
@@ -3400,7 +3464,7 @@
       zh: {
         language:'中文', chooseLanguage:'🌐 选择语言', languageHint:'语言选择将保存在此设备上。', languageSaved:'已选择中文。',
         ageLabel:'1. 选择年龄 / 年级（必填）：', chooseAge:'🎓 点击选择年龄 / 年级', ageRequired:'⚠️ 请选择年龄，以获得适合程度的题目。', schoolClassLabel:'2. 学校和班级：', schoolPlaceholder:'学校名称', classPlaceholder:'班级名称', nameLabel:'3. 输入你的全名：', namePlaceholder:'输入你的全名', playerProfile:'MathBina 玩家资料', avatarLabel:'4. 选择你的头像：', enterWorld:'🚀 进入梦想家园！',
-        brandSubtitle:'梦想房屋建造任务 — 小学与中学数学', developerLabel:'👨‍💻 系统开发者：', communityGallery:'🏘️ 好友房屋画廊', communityAdd:'使用 MathBina ID 添加好友房屋', viewGallery:'查看画廊 →', copyId:'📋 复制 ID', deviceAccounts:'👥 设备账户', newAccount:'＋ 新账户', avatarBuilder:'小小建筑师', avatarDesigner:'房屋设计师', avatarAgent:'密码特工', avatarRobot:'机甲建造者', leaderboard:'📅 日历排行榜', recordTemplate:'📄 记录检查模板', teacherTools:'⚙️ 教师工具', profile:'✏️ 资料', undo:'↶ 撤销', redo:'↷ 重做', rotate:'↻ 旋转积木', buildHelp:'点击格子建造 • 拖动旋转 • 捏合/滚动缩放', coinsUnit:'金币', blocksUnit:'积木', levelUnit:'层', stageUnit:'等级', houseProgress:'房屋进度', yourHouse:'房屋', visitHint:'点击浮岛参观好友房屋', nameRequired:'⚠️ 请先输入你的全名！', fillName:'输入姓名以读取已保存进度与 ID。', progressFound:'💾 找到之前的进度：{blocks} 积木就绪。', idStable:'🪪 ID {id} 已绑定此设备。', idWillGenerate:'🪪 进入后自动生成 ID。', welcomeBack:'✅ 欢迎回来，{name}！正在检查云端存档…', checkingHouse:'☁️ 正在检查 {name} 的云端房屋…',
+        brandSubtitle:'梦想房屋建造任务 — 小学一年级至六年级数学', developerLabel:'👨‍💻 系统开发者：', communityGallery:'🏘️ 好友房屋画廊', communityAdd:'使用 MathBina ID 添加好友房屋', viewGallery:'查看画廊 →', copyId:'📋 复制 ID', deviceAccounts:'👥 设备账户', newAccount:'＋ 新账户', avatarBuilder:'小小建筑师', avatarDesigner:'房屋设计师', avatarAgent:'密码特工', avatarRobot:'机甲建造者', leaderboard:'📅 日历排行榜', recordTemplate:'📄 记录检查模板', teacherTools:'⚙️ 教师工具', profile:'✏️ 资料', undo:'↶ 撤销', redo:'↷ 重做', rotate:'↻ 旋转积木', buildHelp:'点击格子建造 • 拖动旋转 • 捏合/滚动缩放', coinsUnit:'金币', blocksUnit:'积木', levelUnit:'层', stageUnit:'等级', houseProgress:'房屋进度', yourHouse:'房屋', visitHint:'点击浮岛参观好友房屋', nameRequired:'⚠️ 请先输入你的全名！', fillName:'输入姓名以读取已保存进度与 ID。', progressFound:'💾 找到之前的进度：{blocks} 积木就绪。', idStable:'🪪 ID {id} 已绑定此设备。', idWillGenerate:'🪪 进入后自动生成 ID。', welcomeBack:'✅ 欢迎回来，{name}！正在检查云端存档…', checkingHouse:'☁️ 正在检查 {name} 的云端房屋…',
         mathShooter:'赚取 XP：数学射击', mathWheel:'赚取 XP：乘法转盘', arcade:'XP 街机', shop:'积木与乐高商店', eraser:'橡皮工具', photo:'拍摄房屋照片', tools:'工具：', buyMore:'+ 购买更多积木', more:'更多', close:'关闭',
         shopTitle:'积木与家居装饰商店', structure:'🧱 基础结构', house:'🏠 房屋与门', nature:'🌳 花园与自然', vehicles:'🚗 交通工具与特别物品', megaItems:'👑 大型珍藏', owned:'拥有', sellValue:'售价', buy:'购买 +1', sell:'出售 −1', confirmSell:'确认出售', coins:'金币',
         shooterTitle:'赚取 XP：数学射击', shooterSubtitle:'射中正确答案的气球来赚取 XP！', backHome:'🏡 返回家园', mathOperation:'数学运算', wheelTitle:'🎡 乘法与速算转盘', wheelSubtitle:'转动转盘并完成挑战，赢取 +150 XP 奖励！', spinWheel:'🎲 转动转盘！', quickQuestion:'快速问题', arcadeTitle:'🕹️ XP 街机：数学战机', catches:'目标', home:'🏡 家园', arcadePrompt:'移动飞船，射击带有正确答案的敌机！', arcadeRules:'左右移动，对准目标后按“开火”。答错扣 2 秒及 300 XP。你有 30 秒！', startPlaying:'🚀 开始游戏', playAgain:'🔁 再玩一次', balance:'🪙 余额：', lowCoins:'金币不足？玩数学射击赚取更多！', earnXpNow:'⚡ 立即赚取 XP', namePreview:'你的名字会显示在这里', idAfterEntry:'进入后创建 ID',
@@ -3411,7 +3475,7 @@
       ta: {
         language:'தமிழ்', chooseLanguage:'🌐 மொழியைத் தேர்ந்தெடுக்கவும்', languageHint:'மொழித் தேர்வு இந்தச் சாதனத்தில் சேமிக்கப்படும்.', languageSaved:'தமிழ் தேர்ந்தெடுக்கப்பட்டது.',
         ageLabel:'1. வயது / ஆண்டைத் தேர்வுசெய்க (கட்டாயம்):', chooseAge:'🎓 வயது / ஆண்டைத் தேர்வு செய்ய தட்டவும்', ageRequired:'⚠️ உங்கள் நிலைக்கு ஏற்ற கேள்விகளுக்காக வயதைத் தேர்வுசெய்க.', schoolClassLabel:'2. பள்ளி மற்றும் வகுப்பு:', schoolPlaceholder:'பள்ளியின் பெயர்', classPlaceholder:'வகுப்பின் பெயர்', nameLabel:'3. உங்கள் முழுப் பெயரை உள்ளிடவும்:', namePlaceholder:'உங்கள் முழுப் பெயரைத் தட்டச்சு செய்யவும்', playerProfile:'MathBina விளையாட்டு வீரர் சுயவிவரம்', avatarLabel:'4. உங்கள் அவதாரைத் தேர்வுசெய்யவும்:', enterWorld:'🚀 உங்கள் கனவு வீட்டுக்குள் செல்லுங்கள்!',
-        brandSubtitle:'கனவு வீடு கட்டும் பணி — தொடக்க மற்றும் இடைநிலை கணிதம்', developerLabel:'👨‍💻 அமைப்பு உருவாக்குநர்:', communityGallery:'🏘️ நண்பர்களின் வீட்டு காட்சியகம்', communityAdd:'MathBina ID மூலம் நண்பரின் வீட்டைச் சேர்க்கவும்', viewGallery:'காட்சியகத்தைப் பார்க்க →', copyId:'📋 ID நகலெடு', deviceAccounts:'👥 சாதனக் கணக்குகள்', newAccount:'＋ புதிய கணக்கு', avatarBuilder:'இளம் கட்டிடக் கலைஞர்', avatarDesigner:'வீட்டு வடிவமைப்பாளர்', avatarAgent:'கிரிப்டோ முகவர்', avatarRobot:'மெக்கா கட்டுநர்', leaderboard:'📅 நாள்காட்டி தரவரிசை', recordTemplate:'📄 பதிவு ஆய்வு வார்ப்புரு', teacherTools:'⚙️ ஆசிரியர் கருவிகள்', profile:'✏️ சுயவிவரம்', undo:'↶ செயல்தவிர்', redo:'↷ மீண்டும் செய்', rotate:'↻ கட்டையைச் சுழற்று', buildHelp:'கட்ட தட்டைத் தட்டவும் • சுழற்ற இழுக்கவும் • பெரிதாக்க கிள்ளவும்', coinsUnit:'நாணயங்கள்', blocksUnit:'கட்டைகள்', levelUnit:'நிலை', stageUnit:'நிலை', houseProgress:'வீட்டு முன்னேற்றம்', yourHouse:'வீடு', visitHint:'நண்பரின் வீட்டைக் காண மிதக்கும் தீவைத் தட்டவும்', nameRequired:'⚠️ முதலில் உங்கள் முழுப் பெயரை உள்ளிடவும்!', fillName:'சேமிப்பை ஏற்ற பெயரை உள்ளிடவும்.', progressFound:'💾 முந்தைய முன்னேற்றம்: {blocks} கட்டைகள் தயார்.', idStable:'🪪 ID {id} சாதனத்தில் உள்ளது.', idWillGenerate:'🪪 நுழைந்ததும் ID உருவாகும்.', welcomeBack:'✅ மீண்டும் வரவேற்கிறோம், {name}! மேகச் சேமிப்பைச் சரிபார்க்கிறது…', checkingHouse:'☁️ {name} வீட்டின் மேகச் சேமிப்பைச் சரிபார்க்கிறது…',
+        brandSubtitle:'கனவு வீடு கட்டும் பணி — ஆண்டு 1 முதல் ஆண்டு 6 வரை கணிதம்', developerLabel:'👨‍💻 அமைப்பு உருவாக்குநர்:', communityGallery:'🏘️ நண்பர்களின் வீட்டு காட்சியகம்', communityAdd:'MathBina ID மூலம் நண்பரின் வீட்டைச் சேர்க்கவும்', viewGallery:'காட்சியகத்தைப் பார்க்க →', copyId:'📋 ID நகலெடு', deviceAccounts:'👥 சாதனக் கணக்குகள்', newAccount:'＋ புதிய கணக்கு', avatarBuilder:'இளம் கட்டிடக் கலைஞர்', avatarDesigner:'வீட்டு வடிவமைப்பாளர்', avatarAgent:'கிரிப்டோ முகவர்', avatarRobot:'மெக்கா கட்டுநர்', leaderboard:'📅 நாள்காட்டி தரவரிசை', recordTemplate:'📄 பதிவு ஆய்வு வார்ப்புரு', teacherTools:'⚙️ ஆசிரியர் கருவிகள்', profile:'✏️ சுயவிவரம்', undo:'↶ செயல்தவிர்', redo:'↷ மீண்டும் செய்', rotate:'↻ கட்டையைச் சுழற்று', buildHelp:'கட்ட தட்டைத் தட்டவும் • சுழற்ற இழுக்கவும் • பெரிதாக்க கிள்ளவும்', coinsUnit:'நாணயங்கள்', blocksUnit:'கட்டைகள்', levelUnit:'நிலை', stageUnit:'நிலை', houseProgress:'வீட்டு முன்னேற்றம்', yourHouse:'வீடு', visitHint:'நண்பரின் வீட்டைக் காண மிதக்கும் தீவைத் தட்டவும்', nameRequired:'⚠️ முதலில் உங்கள் முழுப் பெயரை உள்ளிடவும்!', fillName:'சேமிப்பை ஏற்ற பெயரை உள்ளிடவும்.', progressFound:'💾 முந்தைய முன்னேற்றம்: {blocks} கட்டைகள் தயார்.', idStable:'🪪 ID {id} சாதனத்தில் உள்ளது.', idWillGenerate:'🪪 நுழைந்ததும் ID உருவாகும்.', welcomeBack:'✅ மீண்டும் வரவேற்கிறோம், {name}! மேகச் சேமிப்பைச் சரிபார்க்கிறது…', checkingHouse:'☁️ {name} வீட்டின் மேகச் சேமிப்பைச் சரிபார்க்கிறது…',
         mathShooter:'XP பெற: கணித சுடுதல்', mathWheel:'XP பெற: பெருக்கல் சக்கரம்', arcade:'XP ஆர்கேட்', shop:'கட்டைகள் மற்றும் LEGO கடை', eraser:'அழிக்கும் கருவி', photo:'வீட்டைப் படம் எடுக்கவும்', tools:'கருவிகள்:', buyMore:'+ மேலும் கட்டைகள் வாங்கவும்', more:'மேலும்', close:'மூடு',
         shopTitle:'கட்டைகள் மற்றும் வீட்டு அலங்காரக் கடை', structure:'🧱 அடிப்படை அமைப்பு', house:'🏠 வீடு மற்றும் கதவுகள்', nature:'🌳 தோட்டம் மற்றும் இயற்கை', vehicles:'🚗 வாகனங்கள் மற்றும் சிறப்புப் பொருட்கள்', megaItems:'👑 மெகா பொருட்கள்', owned:'உள்ளது', sellValue:'விற்பனை', buy:'வாங்கு +1', sell:'விற்பனை −1', confirmSell:'விற்பனையை உறுதிசெய்', coins:'நாணயங்கள்',
         shooterTitle:'XP பெற: கணித சுடுதல்', shooterSubtitle:'சரியான விடையுள்ள பலூனைச் சுட்டு XP பெறுங்கள்!', backHome:'🏡 வீட்டிற்குத் திரும்பு', mathOperation:'கணிதச் செயல்', wheelTitle:'🎡 பெருக்கல் மற்றும் விரைவு கணிதச் சக்கரம்', wheelSubtitle:'சக்கரத்தைச் சுழற்றி சவாலை முடித்து +150 XP பெறுங்கள்!', spinWheel:'🎲 சக்கரத்தைச் சுழற்று!', quickQuestion:'விரைவுக் கேள்வி', arcadeTitle:'🕹️ XP ஆர்கேட்: கணித விண்கலம்', catches:'இலக்குகள்', home:'🏡 வீடு', arcadePrompt:'விண்கலத்தை நகர்த்தி சரியான விடையுள்ள எதிரியைச் சுடுங்கள்!', arcadeRules:'இடது அல்லது வலது நகர்ந்து இலக்கைச் சீரமைத்து FIRE அழுத்தவும். தவறான விடைக்கு 2 வினாடிகள் மற்றும் 300 XP குறையும். மொத்தம் 30 வினாடிகள்!', startPlaying:'🚀 விளையாடத் தொடங்கு', playAgain:'🔁 மீண்டும் விளையாடு', balance:'🪙 இருப்பு:', lowCoins:'மேலும் நாணயங்கள் வேண்டுமா? Math Shooter விளையாடுங்கள்!', earnXpNow:'⚡ இப்போது XP பெறுங்கள்', namePreview:'உங்கள் பெயர் இங்கே தோன்றும்', idAfterEntry:'நுழைந்ததும் ID உருவாகும்',
@@ -3420,13 +3484,13 @@
         hello:'அனைவருக்கும் வணக்கம்! 👋', nice_house:'உங்கள் வீடு அழகாக உள்ளது! 🏡✨', great_build:'அருமையான கட்டுமானம்! 🧱👏', lets_math:'கணிதம் விளையாடுவோம்! 🎯', good_luck:'வெற்றி பெற வாழ்த்துகள்! ⭐', thank_you:'நன்றி! 😊', wow:'ஆஹா, மிகவும் படைப்பாற்றல்! 🌈', keep_going:'தொடர்ந்து கட்டுங்கள்! 💪'
       }
     });
-    let currentLanguage = 'en';
+    let currentLanguage = 'ms';
 
     function t(key) { return I18N[currentLanguage]?.[key] || I18N.en[key] || key; }
     function uiMessage(ms,en,zh=en,ta=en) { return ({ms,en,zh,ta})[currentLanguage] || en; }
     function tf(key, values = {}) { return Object.entries(values).reduce((text,[name,value]) => text.replaceAll(`{${name}}`, String(value)), t(key)); }
     function getStoredLanguage() {
-      try { const value=localStorage.getItem(LANGUAGE_STORAGE_KEY); return I18N[value] ? value : 'en'; } catch(e) { return 'en'; }
+      try { const value=localStorage.getItem(LANGUAGE_STORAGE_KEY); return I18N[value] ? value : 'ms'; } catch(e) { return 'ms'; }
     }
     function applyLanguage(code, announce=false) {
       currentLanguage=I18N[code]?code:'en';
@@ -3696,218 +3760,79 @@
     }
 
     /* ==============================================================
-       BANK SOALAN KSSR SEMAKAN (TAHUN 5 & TAHUN 6)
-       ============================================================== */
-const COMBAT_BANK = {
-      grade5: [
-        { tag: "CAS TEMBAKAN", q: "12 × 5 =", opts: ["60", "50", "70"], ans: 0 },
-        { tag: "PEMECAH PERISAI", q: "150 + 250 =", opts: ["400", "350", "450"], ans: 0 },
-        { tag: "MISIL KOD", q: "Nilai digit 7 dlm 74 200?", opts: ["700", "70 000", "7 000"], ans: 1 },
-        { tag: "SERANGAN RADAR", q: "Nombor perdana antara 10-15?", opts: ["11 & 13", "12 & 14", "9 & 15"], ans: 0 },
-        { tag: "HYPER WARP", q: "Tukar 2 kg kepada gram:", opts: ["200 g", "2 000 g", "20 000 g"], ans: 1 },
-        { tag: "TUMBANGKAN TOWER", q: "Luas segi tiga (Tpk 10, Tgi 6):", opts: ["30 cm²", "60 cm²", "20 cm²"], ans: 0 },
-        { tag: "ULTIMATE BLAST", q: "20% daripada RM500 =", opts: ["RM80", "RM100", "RM120"], ans: 1 },
-        { tag: "PLASMA STRIKE", q: "³/₅ + ¹/₅ =", opts: ["⁴/₅", "⁴/₁₀", "²/₅"], ans: 0 },
-        { tag: "QUANTUM PULSE", q: "0.75 tukar kepada peratus:", opts: ["7.5%", "75%", "750%"], ans: 1 },
-        { tag: "CYBER MISSILE", q: "Bundarkan 48 762 kepada ribu terdekat:", opts: ["49 000", "48 000", "50 000"], ans: 0 },
-        { tag: "TURBO LASER", q: "4 500 ÷ 9 =", opts: ["450", "500", "50"], ans: 1 },
-        { tag: "SONIC BOOM", q: "1.25 km tukar kepada meter:", opts: ["1 250 m", "125 m", "12 500 m"], ans: 0 },
-        { tag: "PERIMETER SHIELD", q: "Perimeter segi empat sama (sisi 8 cm):", opts: ["16 cm", "32 cm", "64 cm"], ans: 1 },
-        { tag: "CHRONO CANNON", q: "3 jam tukar kepada minit:", opts: ["180 minit", "120 minit", "300 minit"], ans: 0 },
-        { tag: "ENERGY BEAM", q: "²/₃ daripada 60 =", opts: ["30", "40", "20"], ans: 1 },
-        { tag: "TREASURE BUSTER", q: "RM1 000 - RM340 =", opts: ["RM660", "RM760", "RM640"], ans: 0 },
-        { tag: "PRIME FORCE", q: "Nombor perdana terkecil:", opts: ["1", "2", "3"], ans: 1 },
-        { tag: "MECHA SLICE", q: "Isi padu kuboid (5cm × 3cm × 2cm):", opts: ["30 cm³", "15 cm³", "25 cm³"], ans: 0 },
-        { tag: "TIME WARP", q: "1 dekad bersamaan berapa tahun?", opts: ["5 tahun", "10 tahun", "100 tahun"], ans: 1 },
-        { tag: "DECIMAL BURST", q: "5.6 + 3.24 =", opts: ["8.84", "8.30", "8.80"], ans: 0 },
-        { tag: "MEGA CHARGE", q: "25 × 40 =", opts: ["100", "1 000", "10 000"], ans: 1 },
-        { tag: "RATIO LOCK", q: "Nisbah 3 epal kepada 5 oren:", opts: ["3 : 5", "5 : 3", "3 : 8"], ans: 0 },
-        { tag: "CENTURY SHIELD", q: "4 abad bersamaan berapa tahun?", opts: ["40 tahun", "400 tahun", "4 000 tahun"], ans: 1 },
-        { tag: "PROFIT SURGE", q: "Kos RM50, Untung RM15. Harga Jual:", opts: ["RM65", "RM35", "RM75"], ans: 0 },
-        { tag: "LIQUID FLOW", q: "7 500 mℓ tukar kepada liter:", opts: ["75 ℓ", "7.5 ℓ", "0.75 ℓ"], ans: 1 }
-      ],
-      grade6: [
-        { tag: "CAS MERIAM JUTA", q: "³/₄ Juta =", opts: ["750 000", "250 000", "500 000"], ans: 0 },
-        { tag: "BODMAS STRIKE", q: "20 + 5 × 4 =", opts: ["100", "40", "60"], ans: 1 },
-        { tag: "PEMECAH SHIELD", q: "(100 - 40) ÷ 6 =", opts: ["10", "15", "8"], ans: 0 },
-        { tag: "PERATUS UNTUNG", q: "Beli RM200 untung 25%. Jual:", opts: ["RM225", "RM250", "RM260"], ans: 1 },
-        { tag: "HYPER SPEED 999", q: "Isi padu kubus bersisi 4 cm:", opts: ["64 cm³", "16 cm³", "32 cm³"], ans: 0 },
-        { tag: "SUDUT POLIGON", q: "Sudut pedalaman segi tiga:", opts: ["90°", "180°", "360°"], ans: 1 },
-        { tag: "ULTIMATE BLAST", q: "0.08 Juta =", opts: ["80 000", "8 000", "800 000"], ans: 0 },
-        { tag: "FRACTION SLASH", q: "¹/₂ ÷ ¹/₄ =", opts: ["¹/₈", "2", "4"], ans: 1 },
-        { tag: "MEGA NUMERIC", q: "1.5 Juta tukar nombor bulat:", opts: ["1 500 000", "150 000", "15 000 000"], ans: 0 },
-        { tag: "ORDER OF ATTACK", q: "(50 + 25) × 2 =", opts: ["100", "150", "125"], ans: 1 },
-        { tag: "BANKING VAULT", q: "Simpan RM1 000, faedah 5% setahun:", opts: ["RM50", "RM5", "RM100"], ans: 0 },
-        { tag: "CIRCLE ROTATION", q: "Sudut putaran lengkap bulatan:", opts: ["180°", "360°", "90°"], ans: 1 },
-        { tag: "DECIMAL MILLION", q: "0.65 Juta bersamaan:", opts: ["650 000", "65 000", "6 500 000"], ans: 0 },
-        { tag: "SIMPLE RATIO", q: "Nisbah 4 kg kepada 12 kg termudah:", opts: ["4 : 12", "1 : 3", "1 : 4"], ans: 1 },
-        { tag: "EIGHTH MILLION", q: "¹/₈ Juta bersamaan:", opts: ["125 000", "250 000", "12 500"], ans: 0 },
-        { tag: "COMBO BREAKER", q: "72 ÷ 8 + 15 =", opts: ["14", "24", "32"], ans: 1 },
-        { tag: "HEXAGON MATRIX", q: "Bilangan sisi sebuah heksagon:", opts: ["6", "8", "5"], ans: 0 },
-        { tag: "DISCOUNT STRIKE", q: "Harga RM80 diskaun 50%. Bayar:", opts: ["RM30", "RM40", "RM50"], ans: 1 },
-        { tag: "CARTESIAN ORIGIN", q: "Titik asalan pada satah Cartes:", opts: ["(0, 0)", "(1, 1)", "(0, 1)"], ans: 0 },
-        { tag: "GLOBAL CLOCK", q: "Beza masa Tokyo (+9) & KL (+8):", opts: ["2 jam", "1 jam", "3 jam"], ans: 1 },
-        { tag: "PROBABILITY SCAN", q: "Matahari terbit dari timur:", opts: ["Pasti", "Mustahil", "Sama Kemungkinan"], ans: 0 },
-        { tag: "MASS SYNTHESIS", q: "2.4 kg + 800 g =", opts: ["10.4 kg", "3.2 kg", "2.8 kg"], ans: 1 },
-        { tag: "FRACTION POWER", q: "³/₄ + ¹/₂ =", opts: ["1 ¹/₄", "⁴/₆", "1 ¹/₂"], ans: 0 },
-        { tag: "BODMAS DEFENSE", q: "100 - (30 × 3) =", opts: ["210", "10", "70"], ans: 1 },
-        { tag: "QUARTER MILLION", q: "¹/₄ Juta bersamaan:", opts: ["250 000", "500 000", "750 000"], ans: 0 }
-      ]
-    };
-
-    function makeNumberQuestion(tag, question, correct, delta = 1, suffix = '') {
-      const values = [correct, correct + delta, Math.max(0, correct - delta)];
-      if (values[2] === values[0]) values[2] = correct + (delta * 2);
-      const correctLabel = `${Number(correct).toLocaleString('ms-MY')}${suffix}`;
-      const opts = [...new Set(values.map(value => `${Number(value).toLocaleString('ms-MY')}${suffix}`))];
-      while (opts.length < 3) opts.push(`${Number(correct + delta * (opts.length + 1)).toLocaleString('ms-MY')}${suffix}`);
-      opts.sort(() => Math.random() - 0.5);
-      return { tag, q: question, opts, ans: opts.indexOf(correctLabel) };
-    }
-
-    function generateDynamicQuestion(grade) {
-      grade = Math.max(1, Math.min(11, Number(grade) || 1));
-      if (grade >= 7) {
-        const form = grade - 6;
-        const type = Math.floor(Math.random() * 3);
-        if (form === 1) {
-          if (type === 0) { const a=Math.floor(Math.random()*16)-8,b=Math.floor(Math.random()*16)-8; return makeNumberQuestion('INTEGER',`${a} + (${b}) =`,a+b,2); }
-          if (type === 1) { const x=Math.floor(Math.random()*8)+2,k=Math.floor(Math.random()*12)+2; return makeNumberQuestion('ALGEBRA ASAS',`Jika x = ${x}, 3x + ${k} =`,3*x+k,3); }
-          const base=Math.floor(Math.random()*6)+2; return makeNumberQuestion('KUASA DUA',`${base}² =`,base*base,base);
-        }
-        if (form === 2) {
-          if (type === 0) { const x=Math.floor(Math.random()*10)+2,a=Math.floor(Math.random()*5)+2,b=Math.floor(Math.random()*12)+1; return makeNumberQuestion('PERSAMAAN LINEAR',`${a}x + ${b} = ${a*x+b}. Nilai x =`,x,2); }
-          if (type === 1) { const a=Math.floor(Math.random()*4)+2,b=Math.floor(Math.random()*3)+2; return makeNumberQuestion('HUKUM INDEKS',`${a}² × ${a}³ = ${a}ⁿ. n =`,5,1); }
-          const n=(Math.floor(Math.random()*7)+2)*5; return makeNumberQuestion('PERATUS',`15% daripada ${n*20/3} =`,n,5);
-        }
-        if (form === 3) {
-          if (type === 0) { const triples=[[3,4,5],[5,12,13],[8,15,17]][Math.floor(Math.random()*3)]; return makeNumberQuestion('PYTHAGORAS',`Sisi tegak ${triples[0]} cm dan ${triples[1]} cm. Hipotenus =`,triples[2],2,' cm'); }
-          if (type === 1) { const m=Math.floor(Math.random()*5)+1,x=Math.floor(Math.random()*5)+2,c=Math.floor(Math.random()*8)+1; return makeNumberQuestion('GARIS LURUS',`y = ${m}x + ${c}, x = ${x}. y =`,m*x+c,3); }
-          const r=Math.floor(Math.random()*6)+2; return makeNumberQuestion('BULATAN',`Diameter bulatan berjari-jari ${r} cm =`,r*2,2,' cm');
-        }
-        if (form === 4) {
-          if (type === 0) { const x=Math.floor(Math.random()*6)+2,a=Math.floor(Math.random()*4)+1,b=Math.floor(Math.random()*4)+5; return makeNumberQuestion('KUADRATIK',`(x − ${a})(x − ${b}) = 0. Satu punca ialah ${a}; punca lain =`,b,2); }
-          if (type === 1) { const p=[30,45,60][Math.floor(Math.random()*3)]; const values={30:0.5,45:0.71,60:0.87}; const correct=`${values[p]}`; const opts=[correct,'1.00','0.25'].sort(()=>Math.random()-.5); return {tag:'TRIGONOMETRI',q:`Nilai anggaran sin ${p}° =`,opts,ans:opts.indexOf(correct)}; }
-          const mean=Math.floor(Math.random()*12)+5; return makeNumberQuestion('MIN',`Min bagi ${mean-2}, ${mean}, ${mean+2} =`,mean,2);
-        }
-        if (type === 0) { const p=[0.2,0.4,0.6,0.8][Math.floor(Math.random()*4)]; const correct=`${Number((1-p).toFixed(1))}`; const opts=[correct,`${p}`,`${Number(Math.min(1,p+.1).toFixed(1))}`].sort(()=>Math.random()-.5); return {tag:'KEBARANGKALIAN',q:`P(A) = ${p}. P(bukan A) =`,opts,ans:opts.indexOf(correct)}; }
-        if (type === 1) { const principal=(Math.floor(Math.random()*5)+1)*1000,rate=5; return makeNumberQuestion('FAEDAH MUDAH',`Faedah ${rate}% setahun bagi RM${principal} =`,principal*rate/100,50,''); }
-        const n=Math.floor(Math.random()*5)+2; return makeNumberQuestion('FUNGSI',`f(x)=2x+3. f(${n}) =`,2*n+3,2);
-      }
-      if (grade === 1) {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const a = Math.floor(Math.random() * 10) + 1;
-          const b = Math.floor(Math.random() * (20 - a)) + 1;
-          return makeNumberQuestion('TAMBAH CERIA', `${a} + ${b} =`, a + b, 1);
-        }
-        if (type === 1) {
-          const a = Math.floor(Math.random() * 15) + 5;
-          const b = Math.floor(Math.random() * a) + 1;
-          return makeNumberQuestion('TOLAK CERIA', `${a} − ${b} =`, a - b, 1);
-        }
-        const start = Math.floor(Math.random() * 15) + 1;
-        return makeNumberQuestion('SAMBUNG NOMBOR', `${start}, ${start + 1}, ${start + 2}, ___`, start + 3, 1);
-      }
-
-      if (grade === 2) {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const a = Math.floor(Math.random() * 50) + 10;
-          const b = Math.floor(Math.random() * (100 - a)) + 1;
-          return makeNumberQuestion('TAMBAH PANTAS', `${a} + ${b} =`, a + b, 5);
-        }
-        if (type === 1) {
-          const table = [2, 5, 10][Math.floor(Math.random() * 3)];
-          const mult = Math.floor(Math.random() * 9) + 1;
-          return makeNumberQuestion('SIFIR ASAS', `${table} × ${mult} =`, table * mult, table);
-        }
-        const ringgit = Math.floor(Math.random() * 8) + 2;
-        const sen = ringgit * 100;
-        return makeNumberQuestion('WANG MUDAH', `RM${ringgit} bersamaan berapa sen?`, sen, 100, ' sen');
-      }
-
-      if (grade === 3) {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const a = Math.floor(Math.random() * 9) + 2;
-          const b = Math.floor(Math.random() * 9) + 2;
-          return makeNumberQuestion('SIFIR HEBAT', `${a} × ${b} =`, a * b, a);
-        }
-        if (type === 1) {
-          const divisor = Math.floor(Math.random() * 8) + 2;
-          const quotient = Math.floor(Math.random() * 9) + 2;
-          return makeNumberQuestion('BAHAGI TEPAT', `${divisor * quotient} ÷ ${divisor} =`, quotient, 1);
-        }
-        const half = Math.floor(Math.random() * 20) + 2;
-        return makeNumberQuestion('PECAHAN MUDAH', `½ daripada ${half * 2} =`, half, 2);
-      }
-
-      if (grade === 4) {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const a = Math.floor(Math.random() * 80) + 20;
-          const b = Math.floor(Math.random() * 8) + 2;
-          return makeNumberQuestion('DARAB PANTAS', `${a} × ${b} =`, a * b, b * 5);
-        }
-        if (type === 1) {
-          const side = Math.floor(Math.random() * 12) + 3;
-          return makeNumberQuestion('PERIMETER', `Perimeter segi empat sama bersisi ${side} cm =`, side * 4, 4, ' cm');
-        }
-        const thousands = Math.floor(Math.random() * 8) + 1;
-        const hundreds = Math.floor(Math.random() * 9);
-        const value = thousands * 1000 + hundreds * 100;
-        return makeNumberQuestion('NILAI TEMPAT', `${thousands} ribu + ${hundreds} ratus =`, value, 100);
-      }
-
-      if (grade === 6) {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const a = (Math.floor(Math.random() * 8) + 2) * 5;
-          const b = Math.floor(Math.random() * 6) + 2;
-          const c = Math.floor(Math.random() * 10) + 10;
-          const correct = (a * b) + c;
-          const opts = [`${correct}`, `${correct - 10}`, `${correct + 10}`].sort(() => Math.random() - 0.5);
-          return { tag: "BODMAS KILAT", q: `${a} × ${b} + ${c} =`, opts: opts, ans: opts.indexOf(`${correct}`) };
-        } else if (type === 1) {
-          const quarters = [1, 2, 3][Math.floor(Math.random() * 3)];
-          const val = quarters * 250000;
-          const label = quarters === 1 ? "¹/₄" : quarters === 2 ? "¹/₂" : "³/₄";
-          const opts = [`${val.toLocaleString()}`, `${(val - 100000).toLocaleString()}`, `${(val + 100000).toLocaleString()}`].sort(() => Math.random() - 0.5);
-          return { tag: "PECAHAN JUTA", q: `${label} Juta =`, opts: opts, ans: opts.indexOf(val.toLocaleString()) };
-        } else {
-          const pct = [10, 20, 25, 50][Math.floor(Math.random() * 4)];
-          const principal = (Math.floor(Math.random() * 5) + 1) * 200;
-          const correct = Math.round((pct / 100) * principal);
-          const opts = [`RM${correct}`, `RM${correct + 20}`, `RM${Math.max(10, correct - 20)}`].sort(() => Math.random() - 0.5);
-          return { tag: "PERATUS WANG", q: `${pct}% daripada RM${principal} =`, opts: opts, ans: opts.indexOf(`RM${correct}`) };
-        }
-      } else {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const m1 = Math.floor(Math.random() * 8) + 3;
-          const m2 = Math.floor(Math.random() * 8) + 3;
-          const correct = m1 * m2;
-          const opts = [`${correct}`, `${correct + 4}`, `${Math.max(2, correct - 4)}`].sort(() => Math.random() - 0.5);
-          return { tag: "SIFIR KILAT", q: `${m1} × ${m2} =`, opts: opts, ans: opts.indexOf(`${correct}`) };
-        } else if (type === 1) {
-          const kg = (Math.floor(Math.random() * 8) + 2);
-          const g = kg * 1000;
-          const opts = [`${g} g`, `${g / 10} g`, `${g * 10} g`].sort(() => Math.random() - 0.5);
-          return { tag: "UKURAN JISIM", q: `Tukar ${kg} kg kepada gram:`, opts: opts, ans: opts.indexOf(`${g} g`) };
-        } else {
-          const side = Math.floor(Math.random() * 9) + 3;
-          const peri = side * 4;
-          const opts = [`${peri} cm`, `${peri + 4} cm`, `${side * 2} cm`].sort(() => Math.random() - 0.5);
-          return { tag: "PERIMETER KOTAK", q: `Perimeter segi empat sama (sisi ${side} cm):`, opts: opts, ans: opts.indexOf(`${peri} cm`) };
-        }
-      }
-    }
-
-    /* ==============================================================
        GAME STATE & MULTI-STUDENT SAVE STORAGE
        ============================================================== */
-    const SAVE_STORAGE_KEY = "MATH_CRAFT_SAVE_SK_RANGGU_V2";
+    const buildChallenges = Object.freeze({
+      kandang: { title: 'Kandang Lembu', brief: 'Bina pagar dengan satu pintu masuk dan ruang untuk lembu.' },
+      perhentian: { title: 'Perhentian Bas', brief: 'Bina bumbung, bangku dan ruang menunggu.' },
+      robot: { title: 'Robot', brief: 'Bina robot dengan kepala, badan dan dua tangan.' }
+    });
+    const challengeName = new URLSearchParams(location.search).get('cabaran');
+    const buildChallenge = Object.hasOwn(buildChallenges, challengeName) ? buildChallenges[challengeName] : null;
+    const challengeSaveKey = (name) => 'MATHBINA_BUILD_CHALLENGE:' + name;
+    const SAVE_STORAGE_KEY = buildChallenge ? challengeSaveKey(challengeName) : 'MATH_CRAFT_SAVE_SK_RANGGU_V2';
+    let loadedSaveUserId = '';
+
+    function openBuildChallenge(name) {
+      if (!Object.hasOwn(buildChallenges, name)) return;
+      if (!STATE.age || !window.MathBinaTopics.forYear(STATE.grade).length) {
+        showToast(t('ageRequired'));
+        document.getElementById('age-picker-trigger').focus();
+        toggleAgePicker(true);
+        return;
+      }
+      const nameInput = document.getElementById('input-student-name');
+      const studentName = nameInput.value.trim();
+      if (studentName.length < 3) {
+        showToast(t('nameRequired'));
+        nameInput.focus();
+        return;
+      }
+      updateSchoolClassInput();
+      updateStudentNameInput(studentName);
+      ensurePlayerIdentity();
+      const url = new URL(location.href);
+      url.searchParams.set('cabaran', name);
+      url.hash = '';
+      location.assign(url.href);
+    }
+
+    function renderLobbyChallenges() {
+      const container = document.getElementById('lobby-challenges');
+      container.replaceChildren(...Object.entries(buildChallenges).map(([name, challenge]) => {
+        const button = document.createElement('button');
+        const heading = document.createElement('strong');
+        const brief = document.createElement('span');
+        button.type = 'button';
+        heading.textContent = challenge.title;
+        brief.textContent = challenge.brief;
+        button.append(heading, brief);
+        button.addEventListener('click', () => openBuildChallenge(name));
+        return button;
+      }));
+    }
+
+    async function toggleMathBinaFullscreen() {
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+          return;
+        }
+        if (!document.fullscreenEnabled) throw new Error('Fullscreen unavailable');
+        await document.documentElement.requestFullscreen();
+        if (screen.orientation?.lock) await screen.orientation.lock('landscape').catch(() => {});
+      } catch {
+        showToast('Untuk paparan lebih luas, putar telefon ke landskap.');
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const full = Boolean(document.fullscreenElement);
+      document.querySelectorAll('.fullscreen-label').forEach((element) => {
+        element.textContent = full ? 'Keluar skrin penuh' : 'Skrin penuh';
+      });
+      if (!full) screen.orientation?.unlock?.();
+    });
     const LEADERBOARD_KEY = "MATH_CRAFT_LEADERBOARD_SK_RANGGU_V2";
     const DEVICE_PROFILE_KEY = "MATHBINA_DEVICE_PROFILE_V1";
     const DEVICE_PROFILES_KEY = "MATHBINA_DEVICE_PROFILES_V2";
@@ -4010,9 +3935,9 @@ const COMBAT_BANK = {
     }
     STATE.grid = initEmptyGrid();
 
-    function getAllSaves() {
+    function getAllSaves(storageKey = SAVE_STORAGE_KEY) {
       try {
-        const s = localStorage.getItem(SAVE_STORAGE_KEY);
+        const s = localStorage.getItem(storageKey);
         if (s) return JSON.parse(s);
       } catch(e) {}
       return {};
@@ -4181,6 +4106,7 @@ const COMBAT_BANK = {
       const all = getAllSaves();
       const canonicalKey = getStudentSaveKey(name, cls);
       if (all[canonicalKey]) return { key: canonicalKey, saved: all[canonicalKey] };
+      if (buildChallenge) return null;
 
       // Cari juga kunci versi lama supaya binaan sedia ada tidak hilang selepas
       // nama mula dipadankan tanpa mengira huruf besar atau jarak berlebihan.
@@ -4292,7 +4218,7 @@ const COMBAT_BANK = {
        LOBBY SETUP & EVENT HANDLERS
        ============================================================== */
     function syncAgePickerUI() {
-      for (let age = 7; age <= 17; age++) {
+      for (let age = 7; age <= 12; age++) {
         const chip = document.getElementById(`chip-age-${age}`);
         chip?.classList.toggle('active', age === STATE.age);
         chip?.setAttribute('aria-selected', String(age === STATE.age));
@@ -4336,7 +4262,7 @@ const COMBAT_BANK = {
 
     function selectLobbyAge(value) {
       const age = Number(value) || 0;
-      STATE.age = age >= 7 && age <= 17 ? age : 0;
+      STATE.age = Number.isInteger(age) && age >= 7 && age <= 12 ? age : 0;
       STATE.grade = STATE.age ? Math.max(1, Math.min(11, STATE.age - 6)) : 1;
       syncAgePickerUI();
       toggleAgePicker(false);
@@ -4600,7 +4526,7 @@ const COMBAT_BANK = {
     function enterBuildingPlot() {
       audio.init();
       updateSchoolClassInput();
-      if (!STATE.age) {
+      if (!STATE.age || !window.MathBinaTopics.forYear(STATE.grade).length) {
         showToast(t('ageRequired'));
         document.getElementById('age-picker-trigger')?.focus();
         setTimeout(() => toggleAgePicker(true), 0);
@@ -4627,12 +4553,22 @@ const COMBAT_BANK = {
       // Update HUD
       document.getElementById('hud-sandbox-avatar').textContent = STATE.avatar;
       document.getElementById('hud-sandbox-name').textContent = STATE.studentName;
-      document.getElementById('hud-sandbox-class').textContent = playerLevelLabel();
+      document.getElementById('hud-sandbox-class').textContent = buildChallenge ? buildChallenge.title : playerLevelLabel();
+      if (buildChallenge) {
+        const banner = document.getElementById('build-challenge-banner');
+        banner.textContent = buildChallenge.title + ' · ' + buildChallenge.brief;
+        banner.hidden = false;
+        document.getElementById('challenge-home-btn').hidden = false;
+      }
       document.getElementById('hud-user-id').textContent = STATE.userId;
 
       updateSandboxHud();
       renderPaletteDock();
       initSandboxCanvas();
+      if (buildChallenge) {
+        showToast((restored ? 'Sambung cabaran: ' : 'Cabaran: ') + buildChallenge.title);
+        return;
+      }
       restoreStudentFromCloud().finally(async()=>{
         await syncExistingFriendConnectionsToCloud(true);
         await loadCommunityGallery(true);
@@ -4648,6 +4584,12 @@ const COMBAT_BANK = {
       hideToast();
       if(V3.visitingEntry)exitFriendHouseVisit();
       saveCurrentStudentState();
+      if (buildChallenge) {
+        const url = new URL(location.href);
+        url.searchParams.delete('cabaran');
+        location.assign(url.href);
+        return;
+      }
       document.getElementById('view-sandbox').style.display = 'none';
       document.getElementById('view-lobby').style.display = 'flex';
       updateProfilePreview();
@@ -4994,7 +4936,144 @@ const COMBAT_BANK = {
     /* ==============================================================
        MINIGAME 1: MATH SHOOTER (MERIAM BELON CARI XP)
        ============================================================== */
-    function launchMathShooter() {
+
+    const practiceGameNames = {
+      shooter: ['Math Shooter', 'Math Shooter'],
+      wheel: ['Roda Matematik', 'Math Wheel'],
+      arcade: ['Arked XP', 'XP Arcade']
+    };
+    const practiceStarts = {shooter:startMathShooter, wheel:startMathWheel, arcade:startArcadeGame};
+    let activePractice = null;
+
+    function practiceCopy(ms, en) {
+      return currentLanguage === 'ms' ? ms : en;
+    }
+
+    function openMathTopicPicker(game, fromLobby = false) {
+      const year = STATE.grade;
+      const topics = window.MathBinaTopics.forYear(year);
+      if (!STATE.age || !topics.length) {
+        showToast(practiceCopy('Pilih Tahun 1 hingga Tahun 6 dalam profil terlebih dahulu.',
+          'Select Year 1 to Year 6 in your profile first.'));
+        if (fromLobby) {
+          document.getElementById('age-picker-trigger').focus();
+          toggleAgePicker(true);
+        }
+        return;
+      }
+      const dialog = document.getElementById('math-topic-picker');
+      const gameName = practiceGameNames[game][currentLanguage === 'ms' ? 0 : 1];
+      document.getElementById('practice-title').textContent = gameName + ' · ' + gradeLabel(year);
+      document.getElementById('practice-instruction').textContent = practiceCopy('Pilih topik untuk mula bermain.', 'Choose a topic to start playing.');
+      document.getElementById('practice-cancel').textContent = practiceCopy('Kembali', 'Back');
+      document.getElementById('practice-topics').replaceChildren(...topics.map((topic) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = window.MathBinaTopics.label(topic, year, currentLanguage);
+        button.addEventListener('click', () => {
+          dialog.close();
+          if (fromLobby) {
+            updateSchoolClassInput();
+            const name = document.getElementById('input-student-name').value.trim();
+            if (name.length < 3) {
+              showToast(t('nameRequired'));
+              document.getElementById('input-student-name').focus();
+              return;
+            }
+            updateStudentNameInput(name);
+            ensurePlayerIdentity();
+            loadStudentProfile(STATE.studentName, STATE.className);
+            window.lastGameReturnScreen = 'lobby';
+            document.getElementById('view-lobby').style.display = 'none';
+          }
+          activePractice = {year, topic, userId:STATE.userId};
+          practiceStarts[game]();
+        });
+        return button;
+      }));
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function practiceQuestion() {
+      if (!activePractice) return null;
+      const {year,topic} = activePractice;
+      return window.MathBinaTopics.generate(year,topic,currentLanguage);
+    }
+
+    function readPracticeRecords(userId) {
+      if (!userId) return {};
+      try { return JSON.parse(localStorage.getItem('MATHBINA_TOPIC_RECORD_' + userId)) || {}; }
+      catch { return {}; }
+    }
+
+    function recordPracticeAttempt(question, result) {
+      if (!question || question.recorded || !activePractice?.userId || activePractice.userId !== STATE.userId) return;
+      question.recorded = true;
+      const {userId} = activePractice;
+      const records = readPracticeRecords(userId);
+      const year = (records[question.year] ??= {});
+      const record = (year[question.topic] ??= {total:0, first:[], recent:[]});
+      record.total++;
+      if (record.first.length < 5) record.first.push(result);
+      record.recent.push(result);
+      if (record.recent.length > 5) record.recent.shift();
+      record.updatedAt = new Date().toISOString();
+      try { localStorage.setItem('MATHBINA_TOPIC_RECORD_' + userId, JSON.stringify(records)); }
+      catch { showToast(practiceCopy('Rekod topik tidak dapat disimpan pada peranti ini.', 'This device could not save your topic record.')); }
+    }
+
+    function openPracticeRecords() {
+      const dialog = document.getElementById('math-practice-record');
+      const title = document.getElementById('practice-record-title');
+      const list = document.getElementById('practice-record-list');
+      title.textContent = practiceCopy('Rekod Latihan Saya', 'My Practice Record');
+      document.getElementById('practice-record-close').textContent = practiceCopy('Tutup', 'Close');
+      const records = readPracticeRecords(STATE.userId);
+      list.replaceChildren();
+      const count = (items) => items.filter(Boolean).length + '/' + items.length;
+      Object.entries(records).forEach(([year,topics]) => {
+        for (const topic of window.MathBinaTopics.forYear(Number(year))) {
+          const record = topics[topic];
+          if (!record) continue;
+          const row = document.createElement('article');
+          const name = document.createElement('strong');
+          const detail = document.createElement('p');
+          name.textContent = gradeLabel(year) + ' · ' + window.MathBinaTopics.label(topic,year,currentLanguage);
+          const attempts = practiceCopy('Dijawab: ', 'Answered: ') + record.total;
+          const first = record.first.length === 5 ? practiceCopy('5 pertama: ', 'First 5: ') + count(record.first) : '';
+          const recent = record.total >= 10 ? practiceCopy('5 terkini: ', 'Latest 5: ') + count(record.recent) :
+            practiceCopy('Perbandingan selepas 10 jawapan', 'Comparison after 10 answers');
+          const date = new Date(record.updatedAt).toLocaleDateString(currentLanguage === 'ms' ? 'ms-MY' : 'en-MY');
+          detail.textContent = [attempts,first,recent,date].filter(Boolean).join(' · ');
+          row.append(name,detail);
+          list.append(row);
+        }
+      });
+      if (!list.children.length) {
+        list.textContent = practiceCopy('Belum ada jawapan direkod untuk profil ini.', 'This profile has no recorded answers yet.');
+      }
+      const buildingList = document.getElementById('build-record-list');
+      buildingList.replaceChildren();
+      if (STATE.userId) {
+        Object.entries(buildChallenges).forEach(([name, challenge]) => {
+          const saved = getAllSaves(challengeSaveKey(name))['id:' + STATE.userId];
+          if (!saved?.placedBlocks) return;
+          const row = document.createElement('article');
+          row.textContent = challenge.title + ' · ' + saved.placedBlocks + ' blok · ' +
+            new Date(saved.lastUpdated).toLocaleDateString('ms-MY');
+          buildingList.append(row);
+        });
+      }
+      if (!buildingList.children.length) buildingList.textContent = 'Belum ada binaan bagi cabaran.';
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function launchMathShooter() { openMathTopicPicker('shooter'); }
+    function launchMathWheel() { openMathTopicPicker('wheel'); }
+    function launchArcadeGame() { openMathTopicPicker('arcade'); }
+    function launchGameFromLobby(game) { openMathTopicPicker(game, true); }
+
+    function startMathShooter() {
       closeSafeChat();
       hideToast();
       saveCurrentStudentState();
@@ -5018,43 +5097,15 @@ const COMBAT_BANK = {
       if (modal) modal.style.display = 'none';
     }
 
-    function launchGameFromLobby(game) {
-      audio.init();
-      if (!STATE.age) {
-        showToast(currentLanguage === 'ms'
-          ? '⚠️ Sila pilih Umur / Tahun (Langkah 1) dahulu untuk aras soalan yang tepat!'
-          : '⚠️ Please select your Age / Grade (Step 1) first for the correct difficulty!');
-        document.getElementById('age-picker-trigger')?.focus();
-        setTimeout(() => toggleAgePicker(true), 80);
-        return;
-      }
-      const nameInput = document.getElementById('input-student-name');
-      if (nameInput && nameInput.value) {
-        updateStudentNameInput(nameInput.value);
-      }
-      if (!STATE.studentName || STATE.studentName.length < 3) {
-        STATE.studentName = (nameInput?.value?.trim()) || 'Arkitek Cilik';
-      }
-      ensurePlayerIdentity();
-      persistDeviceProfile();
-
-      window.lastGameReturnScreen = 'lobby';
-      document.getElementById('view-lobby').style.display = 'none';
-
-      if (game === 'shooter') {
-        launchMathShooter();
-      } else if (game === 'wheel') {
-        launchMathWheel();
-      } else if (game === 'arcade') {
-        launchArcadeGame();
-      }
-    }
-
     function exitMinigameToSandbox() {
       closeSafeChat();
       hideToast();
       if (STATE.shooter.animId) cancelAnimationFrame(STATE.shooter.animId);
       stopArcadeTimers();
+      if (STATE.wheel.animFrameId) cancelAnimationFrame(STATE.wheel.animFrameId);
+      STATE.wheel.animFrameId = null;
+      STATE.wheel.isSpinning = false;
+      activePractice = null;
       document.getElementById('view-shooter').style.display = 'none';
       document.getElementById('view-wheel').style.display = 'none';
       document.getElementById('view-arcade').style.display = 'none';
@@ -5414,7 +5465,7 @@ const COMBAT_BANK = {
       }, 120);
     }
 
-    function launchArcadeGame() {
+    function startArcadeGame() {
       closeSafeChat();
       hideToast();
       saveCurrentStudentState();
@@ -5444,6 +5495,7 @@ const COMBAT_BANK = {
       initArcadeControls();
       updateArcadeHud();
       clearArcadeAnswers();
+      startArcadeRound();
     }
 
     function startArcadeRound() {
@@ -5477,23 +5529,16 @@ const COMBAT_BANK = {
       }, 1000);
     }
 
-    function getArcadeLevelLabel(grade) {
-      const number = grade <= 6 ? grade : grade - 6;
-      if (currentLanguage === 'ms') return grade <= 6 ? `Tahun ${number}` : `Tingkatan ${number}`;
-      if (currentLanguage === 'zh') return grade <= 6 ? `小学 ${number} 年级` : `中学 ${number} 年级`;
-      if (currentLanguage === 'ta') return grade <= 6 ? `ஆண்டு ${number}` : `படிவம் ${number}`;
-      return grade <= 6 ? `Year ${number}` : `Form ${number}`;
-    }
-
     function nextArcadeQuestion() {
       if (!STATE.arcade.running) return;
       clearTimeout(STATE.arcade.spawnId);
       clearArcadeAnswers();
       STATE.arcade.locked = false;
       STATE.arcade.shotInFlight = false;
-      const question = generateDynamicQuestion(STATE.grade);
+      const question = practiceQuestion();
+      if (!question) return;
       STATE.arcade.currentQ = question;
-      document.getElementById('arcade-level-badge').textContent = `${question.tag} • ${getArcadeLevelLabel(STATE.grade)}`;
+      document.getElementById('arcade-level-badge').textContent = `${question.tag} • ${gradeLabel(question.year)}`;
       document.getElementById('arcade-problem').textContent = question.q;
       const zone = document.getElementById('arcade-answer-zone');
       const palette = [
@@ -5670,7 +5715,7 @@ const COMBAT_BANK = {
         const coinReward = 2 + Math.floor(STATE.arcade.combo / 3);
         STATE.arcade.earned += xpReward;
         STATE.arcade.coinsEarned += coinReward;
-        awardMathReward(xpReward,coinReward);
+        awardMathReward(xpReward,coinReward,STATE.arcade.currentQ);
         target.classList.add('is-correct');
         spawnArcadeExplosion(target);
         feedback = `✅ +${xpReward} XP${STATE.arcade.combo >= 2 ? ` • 🔥 ×${STATE.arcade.combo}` : ''}`;
@@ -5680,7 +5725,7 @@ const COMBAT_BANK = {
         STATE.arcade.combo = 0;
         STATE.arcade.seconds = Math.max(0,STATE.arcade.seconds - 2);
         STATE.arcade.earned = Math.max(0, (STATE.arcade.earned || 0) - 300);
-        recordWrongMathAttempt(300);
+        recordWrongMathAttempt(300,STATE.arcade.currentQ);
         target.classList.add('is-wrong');
         feedback = uiMessage('❌ Salah • −300 XP • −2 saat','❌ Wrong • −300 XP • −2 seconds','❌ 错误 • −300 XP • −2 秒','❌ தவறு • −300 XP • −2 வினாடிகள்');
         audio.playPop();
@@ -5835,14 +5880,12 @@ const COMBAT_BANK = {
     ];
 
     function loadNextShooterQuestion() {
-      const pool = COMBAT_BANK[`grade${STATE.grade}`] || [];
-      let q = pool.length && Math.random() <= 0.5
-        ? pool[Math.floor(Math.random() * pool.length)]
-        : generateDynamicQuestion(STATE.grade);
+      const q = practiceQuestion();
+      if (!q) return;
 
       STATE.shooter.currentQ = q;
 
-      document.getElementById('shooter-tag-text').textContent = currentLanguage === 'ms' && q.tag ? q.tag : t('mathOperation');
+      document.getElementById('shooter-tag-text').textContent = q.tag;
       document.getElementById('shooter-formula-text').textContent = q.q;
 
       // Spawn balloons with 3D palette
@@ -6409,11 +6452,11 @@ const COMBAT_BANK = {
           const hitX = target ? (target.currentX || target.x) : cb.targetX;
           const hitY = target ? (target.currentY || target.y) : cb.targetY;
 
-          if (target && target.isCorrect) {
+          if (target && !target.popped && target.isCorrect) {
             target.popped = true;
             const earned = 100 * s.combo;
             const coinReward = Math.max(5, Math.round(earned / 5));
-            awardMathReward(earned, coinReward);
+            awardMathReward(earned, coinReward,s.currentQ);
             s.combo++;
             audio.playPop();
             s.screenShake = 8;
@@ -6490,11 +6533,14 @@ const COMBAT_BANK = {
 
             document.getElementById('hud-shooter-xp').textContent = `${STATE.xp.toLocaleString()} XP • ${STATE.coins.toLocaleString()} 🪙`;
 
+            const answered = s.currentQ;
             setTimeout(() => {
-              loadNextShooterQuestion();
+              if (activePractice && s.currentQ === answered && document.getElementById('view-shooter').style.display === 'flex') {
+                loadNextShooterQuestion();
+              }
             }, 680);
-          } else {
-            recordWrongMathAttempt(300);
+          } else if (target && !target.popped) {
+            recordWrongMathAttempt(300,s.currentQ);
             audio.playBoing();
             s.combo = 1;
             s.screenShake = 4;
@@ -6803,41 +6849,20 @@ const COMBAT_BANK = {
        MINIGAME 2: RODA SIFIR & OPERASI (SPINNING WHEEL CARI XP)
        ============================================================== */
     function getWheelSlicesForGrade(grade) {
-      const slicesMs = {
-        1: ['Tambah', 'Tolak', 'Sambung Nombor', 'Banding Nombor', 'Wang Mudah', 'Masa Mudah', 'Bentuk', '🌟 JACKPOT'],
-        2: ['Tambah', 'Tolak', 'Sifir 2', 'Sifir 5', 'Sifir 10', 'Wang', 'Masa', '🌟 JACKPOT'],
-        3: ['Sifir 2', 'Sifir 3', 'Sifir 4', 'Sifir 5', 'Bahagi', 'Pecahan', 'Masa', '🌟 JACKPOT'],
-        4: ['Sifir 6', 'Sifir 7', 'Sifir 8', 'Sifir 9', 'Bahagi', 'Pecahan', 'Ukuran', '🌟 JACKPOT'],
-        5: ['Sifir 6', 'Sifir 7', 'Sifir 8', 'Sifir 9', 'Pecahan', 'Peratus', 'Wang', '🌟 JACKPOT'],
-        6: ['Operasi Bergabung', 'Nombor Juta', 'Pecahan', 'Peratus', 'Nisbah', 'Wang', 'Ukuran', '🌟 JACKPOT'],
-        7: ['Integer', 'Algebra Asas', 'Kuasa Dua', 'Pecahan', 'Nisbah', 'Perimeter', 'Data', '🌟 JACKPOT'],
-        8: ['Persamaan Linear', 'Indeks', 'Peratus', 'Koordinat', 'Nisbah', 'Bentuk', 'Data', '🌟 JACKPOT'],
-        9: ['Pythagoras', 'Garis Lurus', 'Bulatan', 'Sudut', 'Transformasi', 'Data', 'Kebarangkalian', '🌟 JACKPOT'],
-        10: ['Kuadratik', 'Trigonometri', 'Set', 'Min', 'Graf', 'Kebarangkalian', 'Kewangan', '🌟 JACKPOT'],
-        11: ['Fungsi', 'Kebarangkalian', 'Statistik', 'Faedah', 'Matriks', 'Graf', 'Nombor Indeks', '🌟 JACKPOT']
-      };
-      const slicesEn = {
-        1: ['Addition', 'Subtraction', 'Number Sequence', 'Compare Numbers', 'Simple Money', 'Simple Time', 'Shapes', '🌟 JACKPOT'],
-        2: ['Addition', 'Subtraction', 'Table 2', 'Table 5', 'Table 10', 'Money', 'Time', '🌟 JACKPOT'],
-        3: ['Table 2', 'Table 3', 'Table 4', 'Table 5', 'Division', 'Fractions', 'Time', '🌟 JACKPOT'],
-        4: ['Table 6', 'Table 7', 'Table 8', 'Table 9', 'Division', 'Fractions', 'Measurement', '🌟 JACKPOT'],
-        5: ['Table 6', 'Table 7', 'Table 8', 'Table 9', 'Fractions', 'Percentage', 'Money', '🌟 JACKPOT'],
-        6: ['Mixed Operations', 'Millions', 'Fractions', 'Percentage', 'Ratio', 'Money', 'Measurement', '🌟 JACKPOT'],
-        7: ['Integers', 'Basic Algebra', 'Squares', 'Fractions', 'Ratio', 'Perimeter', 'Data', '🌟 JACKPOT'],
-        8: ['Linear Equations', 'Indices', 'Percentage', 'Coordinates', 'Ratio', 'Shapes', 'Data', '🌟 JACKPOT'],
-        9: ['Pythagoras', 'Straight Lines', 'Circles', 'Angles', 'Transformations', 'Data', 'Probability', '🌟 JACKPOT'],
-        10: ['Quadratics', 'Trigonometry', 'Sets', 'Mean', 'Graphs', 'Probability', 'Finance', '🌟 JACKPOT'],
-        11: ['Functions', 'Probability', 'Statistics', 'Interest', 'Matrices', 'Graphs', 'Index Numbers', '🌟 JACKPOT']
-      };
-      const level = Math.max(1, Math.min(11, Number(grade) || 1));
-      return (currentLanguage === 'ms' ? slicesMs : slicesEn)[level];
+      if (!window.MathBinaTopics.forYear(grade).length) return [];
+      return practiceCopy(['Soalan 1','Soalan 2','Soalan 3','Soalan 4','Soalan 5','🌟 JACKPOT'],
+        ['Question 1','Question 2','Question 3','Question 4','Question 5','🌟 JACKPOT']);
     }
 
-    function launchMathWheel() {
+    function startMathWheel() {
       closeSafeChat();
       hideToast();
       saveCurrentStudentState();
-      STATE.wheel.slices = getWheelSlicesForGrade(STATE.grade);
+      STATE.wheel.slices = getWheelSlicesForGrade(activePractice.year);
+      STATE.wheel.angle = 0;
+      document.getElementById('wheel-focus').textContent = window.MathBinaTopics.label(activePractice.topic,activePractice.year,currentLanguage);
+      document.getElementById('wheel-question-panel').style.display = 'none';
+      document.getElementById('btn-spin-action').disabled = false;
       document.getElementById('view-sandbox').style.display = 'none';
       document.getElementById('view-wheel').style.display = 'flex';
 
@@ -6958,7 +6983,7 @@ const COMBAT_BANK = {
 
     function spinWheelAction() {
       const w = STATE.wheel;
-      if (w.isSpinning) return;
+      if (w.isSpinning || !activePractice) return;
       w.isSpinning = true;
       audio.init();
 
@@ -6982,14 +7007,15 @@ const COMBAT_BANK = {
         drawWheelCanvas(w.angle);
 
         if (progress < 1) {
-          requestAnimationFrame(anim);
+          w.animFrameId = requestAnimationFrame(anim);
         } else {
+          w.animFrameId = null;
           w.isSpinning = false;
           document.getElementById('btn-spin-action').disabled = false;
           onWheelFinished();
         }
       }
-      requestAnimationFrame(anim);
+      w.animFrameId = requestAnimationFrame(anim);
     }
 
     function onWheelFinished() {
@@ -7008,464 +7034,8 @@ const COMBAT_BANK = {
     }
 
     function generateWheelQuestionForTopic(topic, grade) {
-      const g = Math.max(1, Math.min(11, Number(grade) || 1));
-      const t = String(topic || '').toLowerCase().trim();
-      const isEn = typeof currentLanguage !== 'undefined' && currentLanguage === 'en';
-
-      const makeOpts = (correct, wrong1, wrong2) => {
-        const cStr = String(correct);
-        let w1Str = String(wrong1);
-        let w2Str = String(wrong2);
-        if (w1Str === cStr) w1Str = String(Number(correct) + 2);
-        if (w2Str === cStr || w2Str === w1Str) w2Str = String(Number(correct) - 2);
-        const arr = [cStr, w1Str, w2Str];
-        arr.sort(() => Math.random() - 0.5);
-        return { correct: cStr, opts: arr };
-      };
-
-      // 1. SIFIR / TIMES TABLE
-      if (t.includes('sifir') || t.includes('table')) {
-        const num = parseInt(t.replace(/\D/g, ''), 10) || (g <= 3 ? 3 : 7);
-        const mult = Math.floor(Math.random() * 8) + 2;
-        const correct = num * mult;
-        const { correct: c, opts } = makeOpts(correct, correct + num, Math.max(2, correct - num));
-        return { q: `${num} × ${mult} = ?`, correct: c, opts };
-      }
-
-      // 2. TAMBAH / ADDITION
-      if (t.includes('tambah') || t.includes('addition')) {
-        if (g === 1) {
-          const a = Math.floor(Math.random() * 10) + 1;
-          const b = Math.floor(Math.random() * (19 - a)) + 1;
-          const correct = a + b;
-          const { correct: c, opts } = makeOpts(correct, correct + 1, Math.max(1, correct - 1));
-          return { q: `${a} + ${b} = ?`, correct: c, opts };
-        } else if (g === 2) {
-          const a = Math.floor(Math.random() * 45) + 10;
-          const b = Math.floor(Math.random() * (99 - a)) + 10;
-          const correct = a + b;
-          const { correct: c, opts } = makeOpts(correct, correct + 5, Math.max(10, correct - 5));
-          return { q: `${a} + ${b} = ?`, correct: c, opts };
-        } else {
-          const a = (Math.floor(Math.random() * 40) + 10) * 10;
-          const b = (Math.floor(Math.random() * 50) + 10) * 10;
-          const correct = a + b;
-          const { correct: c, opts } = makeOpts(correct, correct + 20, Math.max(20, correct - 20));
-          return { q: `${a} + ${b} = ?`, correct: c, opts };
-        }
-      }
-
-      // 3. TOLAK / SUBTRACTION
-      if (t.includes('tolak') || t.includes('subtraction')) {
-        if (g === 1) {
-          const a = Math.floor(Math.random() * 12) + 6;
-          const b = Math.floor(Math.random() * (a - 1)) + 1;
-          const correct = a - b;
-          const { correct: c, opts } = makeOpts(correct, correct + 1, Math.max(0, correct - 1));
-          return { q: `${a} − ${b} = ?`, correct: c, opts };
-        } else if (g === 2) {
-          const a = Math.floor(Math.random() * 60) + 30;
-          const b = Math.floor(Math.random() * (a - 10)) + 10;
-          const correct = a - b;
-          const { correct: c, opts } = makeOpts(correct, correct + 4, Math.max(1, correct - 4));
-          return { q: `${a} − ${b} = ?`, correct: c, opts };
-        } else {
-          const a = (Math.floor(Math.random() * 60) + 30) * 10;
-          const b = (Math.floor(Math.random() * 20) + 5) * 10;
-          const correct = a - b;
-          const { correct: c, opts } = makeOpts(correct, correct + 30, Math.max(10, correct - 30));
-          return { q: `${a} − ${b} = ?`, correct: c, opts };
-        }
-      }
-
-      // 4. BAHAGI / DIVISION
-      if (t.includes('bahagi') || t.includes('division')) {
-        const divisor = Math.floor(Math.random() * 7) + 2;
-        const quotient = Math.floor(Math.random() * 8) + 2;
-        const total = divisor * quotient;
-        const { correct: c, opts } = makeOpts(quotient, quotient + 1, Math.max(1, quotient - 1));
-        return { q: `${total} ÷ ${divisor} = ?`, correct: c, opts };
-      }
-
-      // 5. PECAHAN / FRACTIONS
-      if (t.includes('pecahan') || t.includes('fraction')) {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const denom = [4, 5, 6, 8, 10][Math.floor(Math.random() * 5)];
-          const n1 = Math.floor(Math.random() * (denom - 2)) + 1;
-          const n2 = 1;
-          const correct = `${n1 + n2}/${denom}`;
-          const wrong1 = `${n1 + n2 + 1}/${denom}`;
-          const wrong2 = `${n1}/${denom}`;
-          const opts = [correct, wrong1, wrong2].sort(() => Math.random() - 0.5);
-          return { q: `${n1}/${denom} + ${n2}/${denom} = ?`, correct, opts };
-        } else if (type === 1) {
-          const mult = Math.floor(Math.random() * 8) + 2;
-          const val = mult * 4;
-          const correct = `${mult * 2}`;
-          const { correct: c, opts } = makeOpts(correct, Number(correct) + 2, Math.max(2, Number(correct) - 2));
-          const qText = isEn ? `½ of ${val} = ?` : `½ daripada ${val} = ?`;
-          return { q: qText, correct: c, opts };
-        } else {
-          const qText = isEn ? `Simplest form of 2/4 is:` : `Pecahan termudah bagi 2/4 ialah:`;
-          return { q: qText, correct: '1/2', opts: ['1/2', '2/2', '1/4'].sort(() => Math.random() - 0.5) };
-        }
-      }
-
-      // 6. PERATUS / PERCENTAGE
-      if (t.includes('peratus') || t.includes('percentage')) {
-        const pct = [10, 20, 25, 50][Math.floor(Math.random() * 4)];
-        const total = (Math.floor(Math.random() * 6) + 1) * 200;
-        const correct = Math.round((pct / 100) * total);
-        const { correct: c, opts } = makeOpts(correct, correct + 20, Math.max(10, correct - 20));
-        const qText = isEn ? `${pct}% of ${total} = ?` : `${pct}% daripada ${total} = ?`;
-        return { q: qText, correct: c, opts };
-      }
-
-      // 7. WANG / MONEY
-      if (t.includes('wang') || t.includes('money')) {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const rm = Math.floor(Math.random() * 8) + 2;
-          const qText = isEn ? `RM${rm} is equal to how many cents?` : `RM${rm} bersamaan berapa sen?`;
-          return { q: qText, correct: `${rm * 100} sen`, opts: [`${rm * 100} sen`, `${rm * 10} sen`, `${rm * 1000} sen`].sort(() => Math.random() - 0.5) };
-        } else if (type === 1) {
-          const a = (Math.floor(Math.random() * 8) + 2) * 10;
-          const b = (Math.floor(Math.random() * 5) + 1) * 10;
-          const correct = `RM${a + b}`;
-          const opts = [correct, `RM${a + b + 10}`, `RM${Math.max(10, a + b - 10)}`].sort(() => Math.random() - 0.5);
-          return { q: `RM${a} + RM${b} = ?`, correct, opts };
-        } else {
-          const kos = 50, untung = 15;
-          const qText = isEn ? `Cost RM${kos}, Profit RM${untung}. Selling Price = ?` : `Harga kos RM${kos}, untung RM${untung}. Harga jual = ?`;
-          return { q: qText, correct: 'RM65', opts: ['RM65', 'RM35', 'RM75'].sort(() => Math.random() - 0.5) };
-        }
-      }
-
-      // 8. MASA / TIME
-      if (t.includes('masa') || t.includes('time')) {
-        const type = Math.floor(Math.random() * 4);
-        if (type === 0) {
-          const qText = isEn ? `1 hour is equal to how many minutes?` : `1 jam bersamaan berapa minit?`;
-          const unit = isEn ? 'minutes' : 'minit';
-          return { q: qText, correct: `60 ${unit}`, opts: [`60 ${unit}`, `100 ${unit}`, `30 ${unit}`].sort(() => Math.random() - 0.5) };
-        } else if (type === 1) {
-          const qText = isEn ? `1 day is equal to how many hours?` : `1 hari bersamaan berapa jam?`;
-          const unit = isEn ? 'hours' : 'jam';
-          return { q: qText, correct: `24 ${unit}`, opts: [`24 ${unit}`, `12 ${unit}`, `48 ${unit}`].sort(() => Math.random() - 0.5) };
-        } else if (type === 2) {
-          const qText = isEn ? `1 decade is equal to how many years?` : `1 dekad bersamaan berapa tahun?`;
-          const unit = isEn ? 'years' : 'tahun';
-          return { q: qText, correct: `10 ${unit}`, opts: [`10 ${unit}`, `5 ${unit}`, `100 ${unit}`].sort(() => Math.random() - 0.5) };
-        } else {
-          const qText = isEn ? `1 century is equal to how many years?` : `1 abad bersamaan berapa tahun?`;
-          const unit = isEn ? 'years' : 'tahun';
-          return { q: qText, correct: `100 ${unit}`, opts: [`100 ${unit}`, `10 ${unit}`, `1 000 ${unit}`].sort(() => Math.random() - 0.5) };
-        }
-      }
-
-      // 9. BENTUK / SHAPES
-      if (t.includes('bentuk') || t.includes('shape')) {
-        const items = isEn ? [
-          { q: 'Number of sides of a square:', correct: '4', wrong: ['3', '5'] },
-          { q: 'Number of vertices of a triangle:', correct: '3', wrong: ['4', '2'] },
-          { q: 'The 3D shape of a soccer ball is:', correct: 'Sphere', wrong: ['Cube', 'Cylinder'] },
-          { q: 'Number of sides of a hexagon:', correct: '6', wrong: ['8', '5'] },
-          { q: 'The shape of a drink can is:', correct: 'Cylinder', wrong: ['Cone', 'Pyramid'] }
-        ] : [
-          { q: 'Bilangan sisi sebuah segi empat sama:', correct: '4', wrong: ['3', '5'] },
-          { q: 'Bilangan bucu sebuah segi tiga:', correct: '3', wrong: ['4', '2'] },
-          { q: 'Bentuk bagi sebiji bola ialah:', correct: 'Sfera', wrong: ['Kubus', 'Silinder'] },
-          { q: 'Bilangan sisi sebuah heksagon:', correct: '6', wrong: ['8', '5'] },
-          { q: 'Bentuk bagi sebuah tin minuman ialah:', correct: 'Silinder', wrong: ['Kon', 'Piramid'] }
-        ];
-        const pick = items[Math.floor(Math.random() * items.length)];
-        const opts = [pick.correct, pick.wrong[0], pick.wrong[1]].sort(() => Math.random() - 0.5);
-        return { q: pick.q, correct: pick.correct, opts };
-      }
-
-      // 10. SAMBUNG NOMBOR / NUMBER SEQUENCE
-      if (t.includes('sambung nombor') || t.includes('number sequence')) {
-        const start = Math.floor(Math.random() * 20) + 1;
-        const step = g === 1 ? 1 : 2;
-        const correct = `${start + step * 3}`;
-        const { correct: c, opts } = makeOpts(correct, Number(correct) + step, Math.max(1, Number(correct) - step));
-        return { q: `${start}, ${start + step}, ${start + step * 2}, ___`, correct: c, opts };
-      }
-
-      // 11. BANDING NOMBOR / COMPARE NUMBERS
-      if (t.includes('banding nombor') || t.includes('compare numbers')) {
-        const a = Math.floor(Math.random() * 40) + 10;
-        const b = a + (Math.floor(Math.random() * 20) + 5);
-        const c = a - (Math.floor(Math.random() * 8) + 1);
-        const maxVal = Math.max(a, b, c);
-        const opts = [`${a}`, `${b}`, `${c}`].sort(() => Math.random() - 0.5);
-        const qText = isEn ? `Which of the following numbers is the LARGEST?` : `Antara nombor berikut, manakah PALING BESAR?`;
-        return { q: qText, correct: `${maxVal}`, opts };
-      }
-
-      // 12. UKURAN / MEASUREMENT / PERIMETER
-      if (t.includes('ukuran') || t.includes('measurement') || t.includes('perimeter')) {
-        const type = Math.floor(Math.random() * 3);
-        if (type === 0) {
-          const side = Math.floor(Math.random() * 8) + 3;
-          const correct = `${side * 4} cm`;
-          const opts = [correct, `${side * 4 + 4} cm`, `${side * 2} cm`].sort(() => Math.random() - 0.5);
-          const qText = isEn ? `Perimeter of a square (side ${side} cm):` : `Perimeter segi empat sama (sisi ${side} cm):`;
-          return { q: qText, correct, opts };
-        } else if (type === 1) {
-          const kg = Math.floor(Math.random() * 6) + 2;
-          const correct = `${kg * 1000} g`;
-          const opts = [correct, `${kg * 100} g`, `${kg * 10} g`].sort(() => Math.random() - 0.5);
-          const qText = isEn ? `Convert ${kg} kg to grams:` : `Tukar ${kg} kg kepada gram:`;
-          return { q: qText, correct, opts };
-        } else {
-          const m = Math.floor(Math.random() * 5) + 2;
-          const correct = `${m * 100} cm`;
-          const opts = [correct, `${m * 10} cm`, `${m * 1000} cm`].sort(() => Math.random() - 0.5);
-          const qText = isEn ? `Convert ${m} meters to centimeters (cm):` : `Tukar ${m} meter kepada sentimeter (cm):`;
-          return { q: qText, correct, opts };
-        }
-      }
-
-      // 13. OPERASI BERGABUNG / MIXED OPERATIONS
-      if (t.includes('operasi bergabung') || t.includes('mixed operations')) {
-        const a = (Math.floor(Math.random() * 5) + 2) * 5;
-        const b = Math.floor(Math.random() * 4) + 2;
-        const c = Math.floor(Math.random() * 10) + 5;
-        const correct = a * b + c;
-        const { correct: correctStr, opts } = makeOpts(correct, correct + 10, Math.max(10, correct - 10));
-        return { q: `${a} × ${b} + ${c} = ?`, correct: correctStr, opts };
-      }
-
-      // 14. NOMBOR JUTA / MILLIONS
-      if (t.includes('juta') || t.includes('million')) {
-        const items = isEn ? [
-          { q: '¾ Million equals:', correct: '750 000', wrong: ['250 000', '500 000'] },
-          { q: '½ Million equals:', correct: '500 000', wrong: ['250 000', '750 000'] },
-          { q: '¼ Million equals:', correct: '250 000', wrong: ['125 000', '500 000'] },
-          { q: '0.2 Million equals:', correct: '200 000', wrong: ['20 000', '2 000 000'] },
-          { q: '1.5 Million equals:', correct: '1 500 000', wrong: ['150 000', '15 000 000'] }
-        ] : [
-          { q: '¾ Juta bersamaan:', correct: '750 000', wrong: ['250 000', '500 000'] },
-          { q: '½ Juta bersamaan:', correct: '500 000', wrong: ['250 000', '750 000'] },
-          { q: '¼ Juta bersamaan:', correct: '250 000', wrong: ['125 000', '500 000'] },
-          { q: '0.2 Juta bersamaan:', correct: '200 000', wrong: ['20 000', '2 000 000'] },
-          { q: '1.5 Juta bersamaan:', correct: '1 500 000', wrong: ['150 000', '15 000 000'] }
-        ];
-        const pick = items[Math.floor(Math.random() * items.length)];
-        const opts = [pick.correct, pick.wrong[0], pick.wrong[1]].sort(() => Math.random() - 0.5);
-        return { q: pick.q, correct: pick.correct, opts };
-      }
-
-      // 15. NISBAH / RATIO
-      if (t.includes('nisbah') || t.includes('ratio')) {
-        const items = isEn ? [
-          { q: 'Ratio of 4 kg to 12 kg in simplest form:', correct: '1 : 3', wrong: ['1 : 4', '4 : 12'] },
-          { q: 'Ratio of 3 apples to 5 oranges:', correct: '3 : 5', wrong: ['5 : 3', '3 : 8'] },
-          { q: 'Ratio of 6 to 18 in simplest form:', correct: '1 : 3', wrong: ['2 : 3', '1 : 2'] },
-          { q: 'Ratio of 10 to 15 in simplest form:', correct: '2 : 3', wrong: ['1 : 2', '2 : 5'] }
-        ] : [
-          { q: 'Nisbah 4 kg kepada 12 kg dalam bentuk termudah:', correct: '1 : 3', wrong: ['1 : 4', '4 : 12'] },
-          { q: 'Nisbah 3 epal kepada 5 oren:', correct: '3 : 5', wrong: ['5 : 3', '3 : 8'] },
-          { q: 'Nisbah 6 kepada 18 dalam bentuk termudah:', correct: '1 : 3', wrong: ['2 : 3', '1 : 2'] },
-          { q: 'Nisbah 10 kepada 15 dalam bentuk termudah:', correct: '2 : 3', wrong: ['1 : 2', '2 : 5'] }
-        ];
-        const pick = items[Math.floor(Math.random() * items.length)];
-        const opts = [pick.correct, pick.wrong[0], pick.wrong[1]].sort(() => Math.random() - 0.5);
-        return { q: pick.q, correct: pick.correct, opts };
-      }
-
-      // 16. INTEGER / INTEGERS
-      if (t.includes('integer')) {
-        const a = Math.floor(Math.random() * 16) - 8;
-        const b = Math.floor(Math.random() * 16) - 8;
-        const correct = a + b;
-        const { correct: c, opts } = makeOpts(correct, correct + 2, correct - 2);
-        return { q: `${a} + (${b}) = ?`, correct: c, opts };
-      }
-
-      // 17. ALGEBRA ASAS / BASIC ALGEBRA
-      if (t.includes('algebra')) {
-        const x = Math.floor(Math.random() * 6) + 2;
-        const k = Math.floor(Math.random() * 8) + 1;
-        const correct = 3 * x + k;
-        const { correct: c, opts } = makeOpts(correct, correct + 3, Math.max(1, correct - 3));
-        const qText = isEn ? `If x = ${x}, then 3x + ${k} = ?` : `Jika x = ${x}, maka 3x + ${k} = ?`;
-        return { q: qText, correct: c, opts };
-      }
-
-      // 18. KUASA DUA / SQUARES
-      if (t.includes('kuasa dua') || t.includes('square')) {
-        const base = Math.floor(Math.random() * 8) + 2;
-        const correct = base * base;
-        const { correct: c, opts } = makeOpts(correct, correct + base, Math.max(1, correct - base));
-        return { q: `${base}² = ?`, correct: c, opts };
-      }
-
-      // 19. PERSAMAAN LINEAR / LINEAR EQUATIONS
-      if (t.includes('persamaan linear') || t.includes('linear equation')) {
-        const x = Math.floor(Math.random() * 6) + 2;
-        const a = Math.floor(Math.random() * 4) + 2;
-        const b = Math.floor(Math.random() * 8) + 1;
-        const rhs = a * x + b;
-        const { correct: c, opts } = makeOpts(x, x + 1, Math.max(1, x - 1));
-        const qText = isEn ? `${a}x + ${b} = ${rhs}. Find x = ?` : `${a}x + ${b} = ${rhs}. Nilai x = ?`;
-        return { q: qText, correct: c, opts };
-      }
-
-      // 20. INDEKS / INDICES
-      if (t.includes('indeks') || t.includes('indice')) {
-        const qText = isEn ? `a² × a³ = aⁿ. Value of n = ?` : `a² × a³ = aⁿ. Nilai n = ?`;
-        return { q: qText, correct: '5', opts: ['5', '6', '1'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 21. KOORDINAT / COORDINATES
-      if (t.includes('koordinat') || t.includes('coordinate')) {
-        const qText = isEn ? `Origin point on Cartesian plane is:` : `Titik asalan pada satah Cartes ialah:`;
-        return { q: qText, correct: '(0, 0)', opts: ['(0, 0)', '(1, 1)', '(0, 1)'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 22. PYTHAGORAS
-      if (t.includes('pythagoras')) {
-        const triples = [[3, 4, 5], [5, 12, 13], [6, 8, 10]];
-        const pick = triples[Math.floor(Math.random() * triples.length)];
-        const correct = `${pick[2]} cm`;
-        const opts = [correct, `${pick[2] + 2} cm`, `${pick[2] - 1} cm`].sort(() => Math.random() - 0.5);
-        const qText = isEn ? `Legs ${pick[0]} cm & ${pick[1]} cm. Hypotenuse = ?` : `Sisi tegak ${pick[0]} cm dan ${pick[1]} cm. Hipotenus = ?`;
-        return { q: qText, correct, opts };
-      }
-
-      // 23. GARIS LURUS / STRAIGHT LINES
-      if (t.includes('garis lurus') || t.includes('straight line')) {
-        const m = Math.floor(Math.random() * 5) + 2;
-        const c = Math.floor(Math.random() * 8) + 1;
-        const qText = isEn ? `Gradient of line y = ${m}x + ${c} is:` : `Kecerunan bagi garis y = ${m}x + ${c} ialah:`;
-        return { q: qText, correct: `${m}`, opts: [`${m}`, `${c}`, `-${m}`].sort(() => Math.random() - 0.5) };
-      }
-
-      // 24. BULATAN / CIRCLES
-      if (t.includes('bulatan') || t.includes('circle')) {
-        const r = Math.floor(Math.random() * 8) + 3;
-        const correct = `${r * 2} cm`;
-        const opts = [correct, `${r} cm`, `${r * 4} cm`].sort(() => Math.random() - 0.5);
-        const qText = isEn ? `Diameter of a circle with radius ${r} cm:` : `Diameter bulatan jika jejari ialah ${r} cm:`;
-        return { q: qText, correct, opts };
-      }
-
-      // 25. SUDUT / ANGLES
-      if (t.includes('sudut') || t.includes('angle')) {
-        const qText = isEn ? `Sum of interior angles of a triangle:` : `Jumlah sudut pedalaman bagi sebuah segi tiga:`;
-        return { q: qText, correct: '180°', opts: ['180°', '360°', '90°'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 26. TRANSFORMASI / TRANSFORMATIONS
-      if (t.includes('transformasi') || t.includes('transformation')) {
-        const qText = isEn ? `Translation (2, 3) from point (1, 1) results in:` : `Translasi (2, 3) pada titik (1, 1) menghasilkan:`;
-        return { q: qText, correct: '(3, 4)', opts: ['(3, 4)', '(2, 3)', '(1, 4)'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 27. KUADRATIK / QUADRATICS
-      if (t.includes('kuadratik') || t.includes('quadratic')) {
-        const a = Math.floor(Math.random() * 4) + 1;
-        const b = Math.floor(Math.random() * 4) + 5;
-        const qText = isEn ? `(x − ${a})(x − ${b}) = 0. Roots are ${a} and:` : `(x − ${a})(x − ${b}) = 0. Punca-punca ialah ${a} dan:`;
-        return { q: qText, correct: `${b}`, opts: [`${b}`, `${b + 2}`, `${a + 1}`].sort(() => Math.random() - 0.5) };
-      }
-
-      // 28. TRIGONOMETRI / TRIGONOMETRY
-      if (t.includes('trigonometri') || t.includes('trigonometry')) {
-        const items = isEn ? [
-          { q: 'Value of sin 30° is:', correct: '0.5', wrong: ['1', '0.71'] },
-          { q: 'Value of tan 45° is:', correct: '1', wrong: ['0.5', '0'] },
-          { q: 'Value of cos 60° is:', correct: '0.5', wrong: ['0.87', '1'] }
-        ] : [
-          { q: 'Nilai sin 30° ialah:', correct: '0.5', wrong: ['1', '0.71'] },
-          { q: 'Nilai tan 45° ialah:', correct: '1', wrong: ['0.5', '0'] },
-          { q: 'Nilai kos 60° ialah:', correct: '0.5', wrong: ['0.87', '1'] }
-        ];
-        const pick = items[Math.floor(Math.random() * items.length)];
-        const opts = [pick.correct, pick.wrong[0], pick.wrong[1]].sort(() => Math.random() - 0.5);
-        return { q: pick.q, correct: pick.correct, opts };
-      }
-
-      // 29. SET / SETS
-      if (t.includes('set')) {
-        const qText = isEn ? `If A = {2, 4, 6, 8}, number of elements n(A) is:` : `Jika A = {2, 4, 6, 8}, bilangan unsur n(A) ialah:`;
-        return { q: qText, correct: '4', opts: ['4', '3', '8'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 30. MIN / MEAN
-      if (t.includes('min') || t.includes('mean')) {
-        const m = (Math.floor(Math.random() * 8) + 2) * 5;
-        const qText = isEn ? `Mean of ${m - 10}, ${m}, ${m + 10} is:` : `Min bagi ${m - 10}, ${m}, ${m + 10} ialah:`;
-        return { q: qText, correct: `${m}`, opts: [`${m}`, `${m - 5}`, `${m + 10}`].sort(() => Math.random() - 0.5) };
-      }
-
-      // 31. GRAF / GRAPHS
-      if (t.includes('graf') || t.includes('graph')) {
-        const qText = isEn ? `Gradient of speed-time graph represents:` : `Kecerunan bagi graf laju-masa mewakili:`;
-        const correct = isEn ? 'Acceleration' : 'Pecutan';
-        const opts = isEn ? ['Acceleration', 'Distance', 'Speed'] : ['Pecutan', 'Jarak', 'Laju'];
-        return { q: qText, correct, opts: opts.sort(() => Math.random() - 0.5) };
-      }
-
-      // 32. KEBARANGKALIAN / PROBABILITY
-      if (t.includes('kebarangkalian') || t.includes('probability')) {
-        const p = [0.2, 0.3, 0.4, 0.7][Math.floor(Math.random() * 4)];
-        const correct = `${Number((1 - p).toFixed(1))}`;
-        const opts = [correct, `${p}`, '1.0'].sort(() => Math.random() - 0.5);
-        const qText = isEn ? `If P(A) = ${p}, then P(not A) = ?` : `Jika P(A) = ${p}, maka P(bukan A) = ?`;
-        return { q: qText, correct, opts };
-      }
-
-      // 33. KEWANGAN / FINANCE / FAEDAH / INTEREST
-      if (t.includes('kewangan') || t.includes('finance') || t.includes('faedah') || t.includes('interest')) {
-        const principal = (Math.floor(Math.random() * 5) + 1) * 1000;
-        const correct = `RM${principal * 0.05}`;
-        const opts = [correct, `RM${principal * 0.1}`, `RM${principal * 0.02}`].sort(() => Math.random() - 0.5);
-        const qText = isEn ? `Simple interest 5% per year on RM${principal} is:` : `Faedah 5% setahun bagi RM${principal} ialah:`;
-        return { q: qText, correct, opts };
-      }
-
-      // 34. FUNGSI / FUNCTIONS
-      if (t.includes('fungsi') || t.includes('function')) {
-        const n = Math.floor(Math.random() * 5) + 2;
-        const correct = `${2 * n + 3}`;
-        const { correct: c, opts } = makeOpts(correct, Number(correct) + 2, Number(correct) - 2);
-        const qText = isEn ? `Given f(x) = 2x + 3. Find f(${n}) = ?` : `Diberi f(x) = 2x + 3. Nilai f(${n}) = ?`;
-        return { q: qText, correct: c, opts };
-      }
-
-      // 35. STATISTIK / STATISTICS
-      if (t.includes('statistik') || t.includes('statistic')) {
-        const qText = isEn ? `If standard deviation is 3, variance is:` : `Jika sisihan piawai ialah 3, maka varians ialah:`;
-        return { q: qText, correct: '9', opts: ['9', '6', '12'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 36. MATRIKS / MATRICES
-      if (t.includes('matriks') || t.includes('matrice')) {
-        const qText = isEn ? `Order of matrix [1 2; 3 4] is:` : `Peringkat bagi matriks [1 2; 3 4] ialah:`;
-        return { q: qText, correct: '2 × 2', opts: ['2 × 2', '1 × 2', '2 × 1'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 37. NOMBOR INDEKS / INDEX NUMBERS
-      if (t.includes('nombor indeks') || t.includes('index number')) {
-        const qText = isEn ? `Price year 2020: RM50, year 2024: RM60. Price index = ?` : `Harga tahun 2020: RM50, tahun 2024: RM60. Nombor indeks = ?`;
-        return { q: qText, correct: '120', opts: ['120', '110', '150'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 38. DATA
-      if (t.includes('data')) {
-        const qText = isEn ? `Mode for the numbers 2, 4, 4, 6, 8 is:` : `Mod bagi set nombor 2, 4, 4, 6, 8 ialah:`;
-        return { q: qText, correct: '4', opts: ['4', '2', '6'].sort(() => Math.random() - 0.5) };
-      }
-
-      // 39. JACKPOT ATAU FALLBACK KATEGORI DINAMIK
-      const dyn = generateDynamicQuestion(g);
-      const isJackpot = t.includes('jackpot');
-      const qText = isJackpot ? `${dyn.q} (BONUS JACKPOT ${gradeLabel(g).toUpperCase()}!)` : dyn.q;
-      return { q: qText, correct: String(dyn.opts[dyn.ans]), opts: dyn.opts };
+      const question = window.MathBinaTopics.generate(grade,topic,currentLanguage);
+      return {...question, correct:question.opts[question.ans]};
     }
 
     function presentWheelMathQuestion(topic) {
@@ -7473,12 +7043,12 @@ const COMBAT_BANK = {
       qBox.style.display = 'flex';
       qBox.style.flexDirection = 'column';
 
-      const qData = generateWheelQuestionForTopic(topic, STATE.grade);
+      const qData = generateWheelQuestionForTopic(activePractice.topic, activePractice.year);
       const qText = qData.q;
       const correctAns = qData.correct;
       const opts = qData.opts;
 
-      document.getElementById('wheel-cat-badge').textContent = topic;
+      document.getElementById('wheel-cat-badge').textContent = qData.tag + ' · ' + topic;
       document.getElementById('wheel-math-problem').textContent = qText;
 
       const btnGroup = document.getElementById('wheel-answers-container');
@@ -7489,14 +7059,15 @@ const COMBAT_BANK = {
         btn.textContent = val;
         btn.onclick = () => {
           audio.init();
+          if (qData.recorded) return;
           if (String(val) === String(correctAns)) {
             audio.playFanfare();
             const reward = topic.includes("JACKPOT") ? 300 : 150;
             const coinReward = Math.max(20, Math.round(reward / 5));
-            awardMathReward(reward, coinReward);
+            awardMathReward(reward, coinReward,qData);
             showToast(currentLanguage === 'ms' ? `🎉 Betul! +${reward} XP dan +${coinReward} syiling!` : `🎉 Correct! +${reward} XP and +${coinReward} coins!`);
           } else {
-            recordWrongMathAttempt(300);
+            recordWrongMathAttempt(300,qData);
             audio.playBoing();
             showToast(uiMessage('❌ Jawapan salah! −300 XP. Boleh putar lagi!','❌ Wrong answer! −300 XP. You can spin again!','❌ 答错了！−300 XP。你可以再转一次！','❌ தவறான பதில்! −300 XP. மீண்டும் சுழற்றலாம்!'));
           }
@@ -7936,8 +7507,9 @@ const COMBAT_BANK = {
       const newName = cleanOptionalProfileText(document.getElementById('admin-edit-student-name')?.value, 80);
       const newSchool = cleanOptionalProfileText(document.getElementById('admin-edit-school-name')?.value, 80);
       const newClass = cleanOptionalProfileText(document.getElementById('admin-edit-class-name')?.value, 40);
-      const newAge = Number(document.getElementById('admin-edit-student-age')?.value) || 7;
-      const newGrade = Math.max(1, Math.min(11, newAge - 6));
+      const newAge = Number(document.getElementById('admin-edit-student-age')?.value);
+      if (!Number.isInteger(newAge) || newAge < 7 || newAge > 12) return showToast('Pilih Tahun 1 hingga Tahun 6.');
+      const newGrade = newAge - 6;
       const newClassName = [ageLabel(newAge), newClass, newSchool].filter(Boolean).join(' • ');
 
       // 1. Kemas kini dalam device profiles
@@ -8214,8 +7786,7 @@ const COMBAT_BANK = {
       return voxels;
     }
 
-    const FIREBASE_API_KEY = 'AIzaSyDmHTkWr9C0Yi2Ow1Joj0hz1ycVSxksQjU';
-    const FIREBASE_DATABASE_URL = 'https://mathbina-cloud-c8de8-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const {apiKey: FIREBASE_API_KEY, databaseURL: FIREBASE_DATABASE_URL} = window.MathBinaFirebase;
     const CLOUD_AUTH_SESSION_KEY = 'MATHBINA_FIREBASE_AUTH_V1';
     let cloudSaveTimer = null;
     let cloudRestoreInProgress = false;
@@ -8438,12 +8009,14 @@ const COMBAT_BANK = {
     }
 
     function scheduleCloudSave(delay = 4200) {
+      if (buildChallenge) return;
       if (cloudRestoreInProgress || !STATE.userId || !STATE.ownerSecret) return;
       clearTimeout(cloudSaveTimer);
       cloudSaveTimer = setTimeout(syncStudentToCloud, delay);
     }
 
     async function syncStudentToCloud() {
+      if (buildChallenge) return false;
       const identity = await getCloudIdentity();
       if (!identity) return false;
       try {
@@ -8471,6 +8044,7 @@ const COMBAT_BANK = {
     }
 
     async function restoreStudentFromCloud() {
+      if (buildChallenge) return false;
       const identity = await getCloudIdentity();
       if (!identity) {
         showToast('ℹ️ ID pengguna belum tersedia. Masuk semula untuk menjana ID.');
@@ -8520,7 +8094,7 @@ const COMBAT_BANK = {
     }
 
     function saveCurrentStudentState() {
-      if (!STATE.studentName) return;
+      if (!STATE.studentName || !STATE.userId || loadedSaveUserId !== STATE.userId) return;
       const key = getStudentSaveKey(STATE.studentName, STATE.className);
       const all = getAllSaves();
       const progress = calculateHouseProgress();
@@ -8553,6 +8127,7 @@ const COMBAT_BANK = {
     }
 
     function loadStudentProfile(name, cls) {
+      loadedSaveUserId = STATE.userId;
       const match = findStudentSave(name, cls);
       const saved = match?.saved;
       if (saved) {
@@ -8589,6 +8164,7 @@ const COMBAT_BANK = {
     }
 
     function recordToLeaderboard(name, cls, grade, xp, blocks, progress = calculateHouseProgress()) {
+      if (buildChallenge) return;
       try {
         const raw = localStorage.getItem(LEADERBOARD_KEY);
         const list = raw ? JSON.parse(raw) : [];
@@ -9517,7 +9093,10 @@ const COMBAT_BANK = {
     function takeHousePhoto() {
       audio.init();audio.playFanfare();if(!V3.renderer)return;
       V3.renderer.render(V3.scene,V3.camera);
-      const a=document.createElement('a');a.href=V3.renderer.domElement.toDataURL('image/png');a.download=`Rumah_3D_${STATE.studentName.replace(/ /g,'_')}.png`;
+      const a=document.createElement('a');
+      a.href=V3.renderer.domElement.toDataURL('image/png');
+      const title = buildChallenge?.title || 'Rumah 3D';
+      a.download = (title + '_' + STATE.studentName).replace(/[^\p{L}\p{N}_-]+/gu, '_') + '.png';
       document.body.appendChild(a);a.click();a.remove();showToast(uiMessage('📸 Gambar rumah 3D berjaya dimuat turun!','📸 Your 3D house image was downloaded!','📸 3D 房屋图片已下载！','📸 உங்கள் 3D வீட்டு படம் பதிவிறக்கப்பட்டது!'));
     }
 
@@ -9571,12 +9150,14 @@ const COMBAT_BANK = {
       showToast(currentLanguage === 'ms' ? `♻️ ${item.name} dijual (+${resale} syiling).` : `♻️ ${catalogItemName(item)} sold (+${resale} coins).`);
     }
 
-    function awardMathReward(xp, coins) {
+    function awardMathReward(xp, coins, question) {
+      recordPracticeAttempt(question,true);
       STATE.xp+=xp;STATE.coins+=coins;STATE.mathStats.total++;STATE.mathStats.correct++;
       saveCurrentStudentState();return {xp,coins};
     }
 
-    function recordWrongMathAttempt(penalty = 300) {
+    function recordWrongMathAttempt(penalty = 300, question) {
+      recordPracticeAttempt(question,false);
       STATE.mathStats.total++;
       STATE.xp = Math.max(0, (STATE.xp || 0) - penalty);
       updateSandboxHud();
@@ -9944,6 +9525,14 @@ const COMBAT_BANK = {
     function initMathBinaLobby() {
       applyLanguage(getStoredLanguage());
       initLobbyUI();
+      renderLobbyChallenges();
+      if (buildChallenge) {
+        const notice = document.getElementById('lobby-challenge-notice');
+        notice.textContent = buildChallenge.title + ' · ' + buildChallenge.brief;
+        notice.hidden = false;
+        if (STATE.age && STATE.studentName.trim().length >= 3) enterBuildingPlot();
+        return;
+      }
       loadCommunityGallery();
       syncExistingFriendConnectionsToCloud(true).then(synced=>{
         if (synced) loadCommunityGallery(true);
@@ -9951,7 +9540,6 @@ const COMBAT_BANK = {
     }
 
     window.addEventListener('DOMContentLoaded', initMathBinaLobby);
-    setTimeout(initLobbyUI, 100);
     window.addEventListener('pagehide', saveCurrentStudentState);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') saveCurrentStudentState();

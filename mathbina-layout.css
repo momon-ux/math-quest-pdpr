@@ -1,0 +1,144 @@
+#view-lobby {
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  justify-content: flex-start;
+}
+
+.lobby-box {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  background: rgba(240, 249, 255, .95);
+  padding: clamp(10px, 2vw, 24px);
+  gap: 12px;
+}
+
+.lobby-header-actions, .lobby-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lobby-pane { display: grid; align-content: start; gap: 10px; min-width: 0; }
+.lobby-workspace { display: grid; gap: 12px; width: 100%; min-height: 0; }
+.lobby-pane h2 { color: #153a60; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.lobby-profile .lobby-row-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.lobby-profile .name-entry-card { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.lobby-profile .name-entry-pen { display: none; }
+.lobby-optional { border-top: 1px solid #cbddef; padding-top: 5px; }
+.lobby-optional summary { min-height: 35px; color: #255276; font-size: .9rem; font-weight: 800; cursor: pointer; }
+.lobby-optional[open] summary { margin-bottom: 6px; }
+.lobby-optional summary:focus-visible, .challenge-grid button:focus-visible, .lobby-records-btn:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.lobby-primary-actions, .challenge-grid { display: grid; gap: 8px; }
+.lobby-primary-actions { grid-template-columns: minmax(0, 1fr) auto; }
+.lobby-primary-actions .btn-enter-world { min-height: 46px; padding: 8px 12px; font-size: clamp(.95rem, 2vw, 1.28rem); }
+.lobby-records-btn {
+  min-height: 44px;
+  border: 1px solid #91abc5;
+  border-radius: 12px;
+  padding: 8px 13px;
+  color: #17395e;
+  background: #f8fbff;
+  font-size: .95rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+.lobby-games-hub-title, .challenge-hub h3 { color: #174268; font-size: .97rem; font-weight: 900; }
+.challenge-hub h3 { margin-bottom: 6px; }
+.challenge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.challenge-grid button {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 54px;
+  padding: 9px;
+  border: 1px solid #b395d9;
+  border-radius: 10px;
+  text-align: left;
+  color: #35155c;
+  background: #f1e8ff;
+  font-size: .95rem;
+  cursor: pointer;
+}
+.challenge-grid button:hover { background: #e9d9ff; }
+.challenge-grid span { color: #493870; font-size: .82rem; line-height: 1.3; }
+.challenge-notice { color: #3c2267; background: #ede3fc; padding: 8px 10px; border-radius: 8px; }
+
+.build-challenge-banner {
+  position: absolute;
+  z-index: 8;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #172b46;
+  color: #fff;
+  font-size: .78rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.challenge-home-btn {
+  min-height: 34px;
+  padding: 4px 8px;
+  border: 1px solid #8db8db;
+  border-radius: 7px;
+  background: #e8f4ff;
+  color: #163b60;
+  font-weight: 800;
+  cursor: pointer;
+}
+.voxel-stage { width: 100%; min-height: 0; }
+#build-record-list article { padding: 6px 0; border-bottom: 1px solid #dbe4ee; }
+
+@media (min-width: 620px) and (min-aspect-ratio: 6/5) {
+  #view-lobby { overflow: hidden; }
+  .lobby-box {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+  .lobby-workspace { grid-template-columns: minmax(0, .83fr) minmax(0, 1.37fr); }
+  .lobby-pane { overflow: auto; scrollbar-gutter: stable; padding: 8px 12px 8px 5px; }
+  .lobby-profile { border-right: 1px solid #cbddef; }
+  .lobby-header { flex-direction: row; }
+  .lobby-games-hub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lobby-game-btn { min-height: 80px; }
+  .lobby-game-btn .game-btn-text b { font-size: clamp(.79rem, 1.32vw, 1.12rem); }
+  .lobby-game-btn .game-btn-text small { font-size: .75rem; }
+  .practice-dialog { width: min(1000px, calc(100% - 24px)); max-height: calc(100dvh - 24px); }
+  .practice-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-wheel { justify-content: flex-start; }
+  .wheel-card-container { width: 100%; max-width: none; min-height: 100%; }
+  .wheel-spinner-row { flex: 1; flex-flow: row nowrap; align-items: center; }
+  .wheel-right-panel { flex: 1; width: auto; min-width: 0; }
+  .wheel-canvas-wrapper { flex: 0 1 min(43vw, 560px); min-width: 0; }
+  #wheel-canvas { width: min(43vw, 71dvh, 540px); height: auto; }
+}
+
+@media (min-width: 620px) and (min-aspect-ratio: 6/5) and (max-height: 520px) {
+  .lobby-box { padding: 8px; gap: 5px; }
+  .lobby-pane { padding-top: 3px; gap: 6px; }
+  .lobby-games-hub { padding: 5px 7px; gap: 4px; }
+  .lobby-game-btn { min-height: 61px; }
+  .lobby-game-btn .game-btn-text small, .challenge-grid span { display: none; }
+  .challenge-grid button { min-height: 43px; }
+  .lobby-box .community-spotlight { min-height: 44px; }
+  .lobby-box .community-spotlight canvas { height: 38px; }
+  .lobby-box .profile-preview-card { min-height: 0; }
+  .lobby-pane h2 { font-size: 1.05rem; }
+}
+
+@media (max-width: 480px) {
+  .lobby-primary-actions { grid-template-columns: minmax(0, 1fr); }
+  .challenge-grid { grid-template-columns: minmax(0, 1fr); }
+  .lobby-header-actions { justify-content: flex-start; }
+}

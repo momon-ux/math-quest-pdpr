@@ -1,7 +1,10 @@
-const CACHE_NAME = 'mathbina-v35-full-game-restore';
+const CACHE_NAME = 'mathbina-v37-landscape';
 const APP_SHELL = [
   './',
   './index.html',
+  './mathbina-layout.css',
+  './firebase-config.js',
+  './math-topics.js',
   './manifest.webmanifest',
   './gallery.json',
   './mathbina-icon-192.png',
@@ -39,11 +42,16 @@ self.addEventListener('fetch', event => {
   }
 
   if (event.request.mode === 'navigate') {
+    const appUrl = new URL('./', self.registration.scope);
+    const requestPath = new URL(event.request.url).pathname;
+    if (requestPath !== appUrl.pathname && requestPath !== new URL('index.html', appUrl).pathname) return;
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          }
           return response;
         })
         .catch(() => caches.match('./index.html'))

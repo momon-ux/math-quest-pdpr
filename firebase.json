@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "public": "firebase-public",
+    "predeploy": ["node scripts/prepare-hosting.mjs"],
+    "headers": [
+      {
+        "source": "/sw.js",
+        "headers": [{"key": "Cache-Control", "value": "no-cache"}]
+      }
+    ]
+  }
+}
