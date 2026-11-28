@@ -9,6 +9,24 @@
   <title>MathBina — Dream House Building Mission</title>
   <meta name="application-name" content="MathBina">
   <meta name="apple-mobile-web-app-title" content="MathBina">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const started = performance.now();
+      root.classList.add('mathbina-starting');
+      const showVillage = setTimeout(() => root.classList.add('mathbina-startup-scene'), 280);
+      const revealGame = () => {
+        clearTimeout(showVillage);
+        root.classList.remove('mathbina-starting', 'mathbina-startup-scene');
+      };
+      const fallback = setTimeout(revealGame, 9000);
+      window.finishMathBinaStartup = () => {
+        clearTimeout(fallback);
+        setTimeout(revealGame, Math.max(0, 720 - (performance.now() - started)));
+      };
+    })();
+  </script>
+  <link rel="preload" as="image" href="mathbina-kampung-mula.jpg" fetchpriority="high">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="mathbina-icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="mathbina-apple-touch-icon.png">
@@ -61,6 +79,48 @@
       display: flex;
       flex-direction: column;
       background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-bot) 85%, #86efac 100%);
+    }
+
+    #mathbina-startup { display: none; }
+    .mathbina-starting #app-container { visibility: hidden; }
+    .mathbina-starting #mathbina-startup {
+      position: fixed;
+      z-index: 10000;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 12px;
+      color: #fff;
+      background: radial-gradient(ellipse at 50% 35%, #116dad 0%, #12355e 75%);
+      text-align: center;
+    }
+    #mathbina-startup .startup-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 65% center;
+      opacity: 0;
+      transition: opacity .24s ease;
+    }
+    .mathbina-startup-scene #mathbina-startup .startup-scene { opacity: 1; }
+    #mathbina-startup .startup-content {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 18px;
+      background: #102c48d9;
+    }
+    #mathbina-startup .startup-logo { width: 72px; height: 72px; border-radius: 18px; }
+    #mathbina-startup strong { font-size: 2rem; }
+    #mathbina-startup span { color: #e0f4ff; font-size: 1rem; }
+    #mathbina-startup progress { width: 140px; accent-color: #95f2b6; }
+    @media (prefers-reduced-motion: reduce) {
+      #mathbina-startup .startup-scene { transition: none; }
     }
 
     /* Top Sky Clouds */
@@ -2455,10 +2515,19 @@
 
   </style>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-  <link rel="stylesheet" href="mathbina-layout.css?v=kampung38b">
+  <link rel="stylesheet" href="mathbina-layout.css?v=telefon39b">
 </head>
 <body>
 
+  <div id="mathbina-startup" role="status">
+    <img class="startup-scene" src="mathbina-kampung-mula.jpg" alt="" width="1440" height="810">
+    <div class="startup-content">
+      <img class="startup-logo" src="mathbina-icon-192.png" alt="" width="72" height="72">
+      <strong>MathBina</strong>
+      <span>Memuatkan permainan…</span>
+      <progress aria-label="Memuatkan MathBina"></progress>
+    </div>
+  </div>
   <div id="app-container">
     <div class="bg-clouds">
       <div class="bg-cloud bg-cloud-1"></div>
@@ -2485,6 +2554,20 @@
             <span data-i18n="developerLabel">👨‍💻 System Developer:</span><br>
             <b>MOHAMMAD FIKREY BIN ABDUL GAPAR</b>
           </div>
+          <div class="mobile-home-actions">
+            <button type="button" id="mobile-profile-toggle" aria-controls="lobby-profile" aria-expanded="false" onclick="setMobileProfileOpen()" data-i18n="profile">Profil</button>
+            <details class="mobile-home-settings" id="mobile-home-settings">
+              <summary data-i18n="settings">Tetapan</summary>
+              <div class="mobile-settings-menu" onclick="if(event.target.closest('button')) document.getElementById('mobile-home-settings').open=false">
+                <button type="button" onclick="openLanguageModal()" data-i18n="language">Bahasa</button>
+                <button type="button" class="fullscreen-label" onclick="toggleMathBinaFullscreen()">Skrin penuh</button>
+                <button type="button" data-i18n="leaderboard" onclick="openLeaderboardModal()">Papan skor</button>
+                <button type="button" data-i18n="recordTemplate" onclick="downloadRecordTemplateCSV()">Templat rekod</button>
+                <button type="button" data-i18n="teacherTools" onclick="openAdminModal()">Alat guru</button>
+                <small class="mobile-settings-credit"><span data-i18n="developerLabel">Pembangun Sistem</span> Mohammad Fikrey bin Abdul Gapar</small>
+              </div>
+            </details>
+          </div>
           <div class="lobby-header-actions">
             <button class="language-trigger" id="btn-language-lobby" type="button" onclick="openLanguageModal()">🌐 Bahasa</button>
             <button class="language-trigger fullscreen-label" type="button" onclick="toggleMathBinaFullscreen()">Skrin penuh</button>
@@ -2492,7 +2575,7 @@
         </div>
 
         <div class="lobby-workspace">
-          <section class="lobby-pane lobby-profile" aria-labelledby="lobby-profile-title">
+          <section class="lobby-pane lobby-profile" id="lobby-profile" aria-labelledby="lobby-profile-title">
             <h2 id="lobby-profile-title">Profil pemain</h2>
         <div class="lobby-row-grid">
           <!-- Umur wajib dipilih supaya semua permainan menggunakan aras soalan yang tepat. -->
@@ -2586,13 +2669,15 @@
           </div>
         </div>
         </details>
+            <button class="mobile-profile-done" type="button" onclick="finishMobileProfile()" data-i18n="profileDone">Selesai</button>
           </section>
           <section class="lobby-pane lobby-play" aria-labelledby="lobby-play-title">
             <h2 id="lobby-play-title">Pilih aktiviti</h2>
             <div class="lobby-primary-actions">
+              <button type="button" id="open-village" class="village-entry">Kampung MathBina</button>
         <!-- Enter World Button -->
         <button class="btn-enter-world" onclick="enterBuildingPlot()" id="enter-world-btn" data-i18n="enterWorld">
-          🚀 MASUK KE PADANG RUMAH IMPIAN!
+          Bina rumah
         </button>
               <button type="button" class="lobby-records-btn" onclick="openPracticeRecords()">📊 Rekod Saya</button>
             </div>
@@ -2640,7 +2725,6 @@
         </div>
             <section class="challenge-hub" aria-labelledby="challenge-hub-title">
               <h3 id="challenge-hub-title">Cabaran binaan</h3>
-              <button type="button" id="open-village" class="village-entry">Kampung MathBina <span>Tugasan binaan kelas</span></button>
               <div class="challenge-grid" id="lobby-challenges"></div>
             </section>
         <div class="community-spotlight" role="button" tabindex="0" onclick="openCommunityGallery()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCommunityGallery();}" aria-label="Buka Galeri Rumah Kawan-Kawan">
@@ -2694,6 +2778,7 @@
         <div class="hud-actions-group" style="display: flex; gap: 6px;">
           <button type="button" class="challenge-home-btn" id="challenge-home-btn" onclick="returnToLobby()" hidden>Lobi</button>
           <button type="button" id="publish-village-lot" class="challenge-home-btn" hidden>Hantar binaan</button>
+          <button type="button" class="challenge-home-btn mobile-back-home" onclick="returnToLobby()">Lobi</button>
           <button class="hud-action-extra" onclick="openAllGamesModal()" style="width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #0284c7; background: #e0f2fe; color: #0284c7; font-size: 1.05rem; cursor: pointer;" id="btn-all-games-hub" title="Pusat Permainan Matematik Cari XP">🎮</button>
           <button class="hud-action-extra" onclick="toggleGraphicsQuality()" style="width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer;" id="btn-gfx-quality" title="Kualiti Grafik: Lancar / Cantik">⚡</button>
           <button class="language-trigger hud-action-extra" id="btn-language-sandbox" type="button" onclick="openLanguageModal()" title="Language">🌐</button>
@@ -2707,6 +2792,24 @@
 
       <!-- Action Ribbon -->
       <div class="sandbox-action-ribbon">
+        <div class="level-control">
+          <button onclick="changeBuildLevel(-1)" aria-label="Turun aras">−</button>
+          <span id="build-level-label">Level 1</span>
+          <button onclick="changeBuildLevel(1)" aria-label="Naik aras">+</button>
+        </div>
+        <button class="ribbon-btn btn-eraser mobile-build-action" id="btn-eraser-mode" type="button" aria-pressed="false" onclick="closeMobileTools(); toggleEraserTool()" title="Alat Padam" aria-label="Alat Padam">
+          <span class="ribbon-icon">🧹</span> <span class="ribbon-label" data-i18n="eraser">ALAT PADAM</span>
+        </button>
+        <button class="ribbon-btn btn-build-tool mobile-build-action" onclick="closeMobileTools(); undoBuild()" title="Undo Bina" aria-label="Undo Bina">
+          <span class="ribbon-icon mobile-only" aria-hidden="true">↶</span><span class="ribbon-label desktop-only" data-i18n="undo">↶ UNDO</span>
+        </button>
+        <button class="ribbon-btn btn-build-tool mobile-build-action" onclick="closeMobileTools(); redoBuild()" title="Redo Bina" aria-label="Redo Bina">
+          <span class="ribbon-icon mobile-only" aria-hidden="true">↷</span><span class="ribbon-label desktop-only" data-i18n="redo">↷ REDO</span>
+        </button>
+        <button class="ribbon-btn mobile-more-toggle" id="btn-mobile-more" type="button" onclick="toggleMobileTools()" aria-controls="sandbox-extra-tools" aria-expanded="false" title="Lagi Alatan" aria-label="Lagi Alatan">
+          <span class="ribbon-icon">☰</span> <span class="ribbon-label" data-i18n="more">MORE</span>
+        </button>
+        <div class="sandbox-extra-tools" id="sandbox-extra-tools">
         <button class="ribbon-btn btn-xp-shooter" onclick="closeMobileTools(); launchMathShooter()" title="Cari XP: Math Shooter" aria-label="Math Shooter">
           <span class="ribbon-icon">🎯</span> <span class="ribbon-label" data-i18n="mathShooter">CARI XP: MATH SHOOTER</span>
         </button>
@@ -2724,23 +2827,6 @@
         </button>
         <button class="ribbon-btn btn-blueprint" onclick="closeMobileTools(); openBlueprintModal()" title="Bina rumah starter Minecraft mengikut pelan rujukan Reddit" aria-label="Pelan Rumah">
           <span class="ribbon-icon">🏡</span> <span class="ribbon-label" data-i18n="blueprint">PELAN RUMAH</span>
-        </button>
-        <div class="level-control">
-          <button onclick="changeBuildLevel(-1)" aria-label="Turun aras">−</button>
-          <span id="build-level-label">Level 1</span>
-          <button onclick="changeBuildLevel(1)" aria-label="Naik aras">+</button>
-        </div>
-        <button class="ribbon-btn mobile-more-toggle" id="btn-mobile-more" type="button" onclick="toggleMobileTools()" aria-expanded="false" title="Lagi Alatan" aria-label="Lagi Alatan">
-          <span class="ribbon-icon">☰</span> <span class="ribbon-label" data-i18n="more">MORE</span>
-        </button>
-        <button class="ribbon-btn btn-eraser mobile-secondary" id="btn-eraser-mode" onclick="closeMobileTools(); toggleEraserTool()" title="Alat Padam" aria-label="Alat Padam">
-          <span class="ribbon-icon">🧹</span> <span class="ribbon-label" data-i18n="eraser">ALAT PADAM</span>
-        </button>
-        <button class="ribbon-btn btn-build-tool mobile-secondary" onclick="closeMobileTools(); undoBuild()" title="Undo Bina" aria-label="Undo Bina">
-          <span class="ribbon-icon mobile-only" aria-hidden="true">↶</span><span class="ribbon-label desktop-only" data-i18n="undo">↶ UNDO</span>
-        </button>
-        <button class="ribbon-btn btn-build-tool mobile-secondary" onclick="closeMobileTools(); redoBuild()" title="Redo Bina" aria-label="Redo Bina">
-          <span class="ribbon-icon mobile-only" aria-hidden="true">↷</span><span class="ribbon-label desktop-only" data-i18n="redo">↷ REDO</span>
         </button>
         <button class="ribbon-btn btn-snapshot mobile-secondary" onclick="closeMobileTools(); takeHousePhoto()" title="Tangkap Gambar Rumah" aria-label="Foto Rumah">
           <span class="ribbon-icon">📸</span> <span class="ribbon-label" data-i18n="photo">TANGKAP GAMBAR RUMAH</span>
@@ -2772,6 +2858,7 @@
         <button class="ribbon-btn mobile-secondary mobile-only-tool" onclick="closeMobileTools(); returnToLobby()" title="Tukar Murid / Keluar" aria-label="Keluar">
           <span class="ribbon-icon">🚪</span> <span class="ribbon-label">KELUAR</span>
         </button>
+        </div>
       </div>
 
       <!-- Sandbox Canvas Area -->
@@ -2782,6 +2869,8 @@
             <button class="cam-btn" type="button" onclick="setCameraView('front')" title="Pandangan Hadapan" aria-label="Pandangan Hadapan"><span class="cam-icon">👁️</span> <span class="cam-label" data-i18n="camFront">Depan</span></button>
             <button class="cam-btn" type="button" onclick="setCameraView('iso')" title="Pandangan Isometrik" aria-label="Pandangan Isometrik"><span class="cam-icon">📐</span> <span class="cam-label" data-i18n="camIso">Isometrik</span></button>
             <button class="cam-btn" type="button" onclick="setCameraView('top')" title="Pandangan Atas" aria-label="Pandangan Atas"><span class="cam-icon">🔝</span> <span class="cam-label" data-i18n="camTop">Atas</span></button>
+            <button class="cam-btn mobile-zoom" type="button" onclick="zoomBuildCamera(2)" aria-label="Zum keluar">−</button>
+            <button class="cam-btn mobile-zoom" type="button" onclick="zoomBuildCamera(-2)" aria-label="Zum masuk">+</button>
             <button class="cam-btn" id="btn-cam-autorotate" type="button" onclick="toggleAutoRotateCamera()" title="Putar 360° Automatik" aria-label="Putar 360° Automatik"><span class="cam-icon">🔄</span> <span class="cam-label" data-i18n="camRotate">360°</span></button>
           </div>
           <canvas id="voxel-world" aria-label="Tapak pembinaan rumah voxel 3D"></canvas>
@@ -3442,8 +3531,8 @@
     const LANGUAGE_STORAGE_KEY = 'mathbina_language_v2';
     const I18N = Object.freeze({
       ms: {
-        language:'Bahasa', chooseLanguage:'🌐 Pilih Bahasa', languageHint:'Pilihan bahasa akan disimpan pada peranti ini.', languageSaved:'Bahasa Malaysia dipilih.',
-        ageLabel:'1. PILIH UMUR / TAHUN (WAJIB):', chooseAge:'🎓 Tekan untuk pilih umur / tahun', ageRequired:'⚠️ Sila pilih umur supaya soalan mengikut aras anda.', schoolClassLabel:'2. SEKOLAH & KELAS:', schoolPlaceholder:'Nama sekolah', classPlaceholder:'Nama kelas', nameLabel:'3. ISI NAMA PENUH ANDA:', namePlaceholder:'Taip nama penuh anda', playerProfile:'Profil Pemain MathBina', avatarLabel:'4. PILIH AVATAR ANDA:', enterWorld:'🚀 MASUK KE PADANG RUMAH IMPIAN!',
+        language:'Bahasa', settings:'Tetapan', profileDone:'Selesai', camFront:'Depan', camIso:'Serong', camTop:'Atas', camRotate:'360°', chooseLanguage:'🌐 Pilih Bahasa', languageHint:'Pilihan bahasa akan disimpan pada peranti ini.', languageSaved:'Bahasa Malaysia dipilih.',
+        ageLabel:'1. PILIH UMUR / TAHUN (WAJIB):', chooseAge:'🎓 Tekan untuk pilih umur / tahun', ageRequired:'⚠️ Sila pilih umur supaya soalan mengikut aras anda.', schoolClassLabel:'2. SEKOLAH & KELAS:', schoolPlaceholder:'Nama sekolah', classPlaceholder:'Nama kelas', nameLabel:'3. ISI NAMA PENUH ANDA:', namePlaceholder:'Taip nama penuh anda', playerProfile:'Profil Pemain MathBina', avatarLabel:'4. PILIH AVATAR ANDA:', enterWorld:'Bina rumah',
         brandSubtitle:'Misi Bina Rumah Impian — Matematik Tahun 1 hingga Tahun 6', developerLabel:'👨‍💻 Pembangun Sistem:', communityGallery:'🏘️ Galeri Rumah Kawan-Kawan', communityAdd:'Tambah rumah kawan menggunakan ID MathBina', viewGallery:'Lihat Galeri →', copyId:'📋 Salin ID', deviceAccounts:'👥 Akaun Peranti', newAccount:'＋ Akaun Baharu', avatarBuilder:'Arkitek Cilik', avatarDesigner:'Pereka Rumah', avatarAgent:'Ejen Kripto', avatarRobot:'Mecha Builder', leaderboard:'📅 Papan Skor Kalendar', recordTemplate:'📄 Templat Semakan Rekod', teacherTools:'⚙️ Alat Guru', profile:'✏️ Profil', undo:'↶ UNDO', redo:'↷ REDO', rotate:'↻ PUTAR BLOK', buildHelp:'Ketuk petak untuk bina • Seret untuk putar kamera • Cubit/skrol untuk zum', coinsUnit:'Syiling', blocksUnit:'Blok', levelUnit:'Aras', stageUnit:'Tahap', houseProgress:'Kemajuan rumah', yourHouse:'Rumah', visitHint:'Ketuk pulau terapung untuk melawat rumah kawan',        nameRequired:'⚠️ Sila isi nama penuh anda terlebih dahulu!', fillName:'Isi nama untuk muat simpanan & ID pengguna.', progressFound:'💾 Kemajuan lama ditemui: {blocks} blok sedia.', idStable:'🪪 ID {id} kekal pada peranti ini.', idWillGenerate:'🪪 ID baharu dijana selepas masuk.', welcomeBack:'✅ Selamat kembali {name}! Menyemak simpanan awan…', checkingHouse:'☁️ Menyemak rumah {name} dalam simpanan awan…',
         mathShooter:'CARI XP: MATH SHOOTER', mathWheel:'CARI XP: RODA SIFIR', arcade:'ARKED XP', shop:'KEDAI BLOK & LEGO', eraser:'ALAT PADAM', photo:'TANGKAP GAMBAR RUMAH', tools:'Alatan:', buyMore:'+ BELI LAGI BLOK', more:'LAGI', close:'TUTUP',
         shopTitle:'KEDAI BLOK & HIASAN RUMAH', structure:'🧱 Struktur Asas', house:'🏠 Rumah & Pintu', nature:'🌳 Taman & Alam', vehicles:'🚗 Kenderaan & Khas', megaItems:'👑 Item Mega', owned:'Milik', sellValue:'Jual', buy:'Beli +1', sell:'Jual −1', confirmSell:'Sahkan jual', coins:'Syiling',
@@ -3453,8 +3542,8 @@
         hello:'Hai semua! 👋', nice_house:'Rumah kamu cantik! 🏡✨', great_build:'Binaan yang hebat! 🧱👏', lets_math:'Jom main Matematik! 🎯', good_luck:'Semoga berjaya! ⭐', thank_you:'Terima kasih! 😊', wow:'Wah, kreatifnya! 🌈', keep_going:'Teruskan membina! 💪'
       },
       en: {
-        language:'English', chooseLanguage:'🌐 Choose Language', languageHint:'Your language choice will be saved on this device.', languageSaved:'English selected.',
-        ageLabel:'1. CHOOSE AGE / YEAR (REQUIRED):', chooseAge:'🎓 Tap to choose your age / year', ageRequired:'⚠️ Choose your age so questions match your level.', schoolClassLabel:'2. SCHOOL & CLASS:', schoolPlaceholder:'School name', classPlaceholder:'Class name', nameLabel:'3. ENTER YOUR FULL NAME:', namePlaceholder:'Type your full name', playerProfile:'MathBina Player Profile', avatarLabel:'4. CHOOSE YOUR AVATAR:', enterWorld:'🚀 ENTER YOUR DREAM-HOME WORLD!',
+        language:'English', settings:'Settings', profileDone:'Done', camFront:'Front', camIso:'Angled', camTop:'Top', camRotate:'360°', chooseLanguage:'🌐 Choose Language', languageHint:'Your language choice will be saved on this device.', languageSaved:'English selected.',
+        ageLabel:'1. CHOOSE AGE / YEAR (REQUIRED):', chooseAge:'🎓 Tap to choose your age / year', ageRequired:'⚠️ Choose your age so questions match your level.', schoolClassLabel:'2. SCHOOL & CLASS:', schoolPlaceholder:'School name', classPlaceholder:'Class name', nameLabel:'3. ENTER YOUR FULL NAME:', namePlaceholder:'Type your full name', playerProfile:'MathBina Player Profile', avatarLabel:'4. CHOOSE YOUR AVATAR:', enterWorld:'Build a house',
         brandSubtitle:'Dream House Building Mission — Primary & Secondary Mathematics', developerLabel:'👨‍💻 System Developer:', communityGallery:"🏘️ Friends' House Gallery", communityAdd:"Add a friend's house using a MathBina ID", viewGallery:'View Gallery →', copyId:'📋 Copy ID', deviceAccounts:'👥 Device Accounts', newAccount:'＋ New Account', avatarBuilder:'Junior Architect', avatarDesigner:'Home Designer', avatarAgent:'Crypto Agent', avatarRobot:'Mecha Builder', leaderboard:'📅 Calendar Leaderboard', recordTemplate:'📄 Record Review Template', teacherTools:'⚙️ Teacher Tools', profile:'✏️ Profile', undo:'↶ UNDO', redo:'↷ REDO', rotate:'↻ ROTATE BLOCK', buildHelp:'Tap a tile to build • Drag to rotate • Pinch/scroll to zoom', coinsUnit:'Coins', blocksUnit:'Blocks', levelUnit:'Level', stageUnit:'Level', houseProgress:'House progress', yourHouse:'House of', visitHint:"Tap a floating island to visit a friend's house", nameRequired:'⚠️ Please enter your full name first!', fillName:'Enter your name to load saved build & ID.', progressFound:'💾 Previous progress found: {blocks} blocks ready.', idStable:'🪪 ID {id} linked to this device.', idWillGenerate:'🪪 New ID generated upon entry.', welcomeBack:'✅ Welcome back, {name}! Checking cloud save…', checkingHouse:'☁️ Checking {name}’s house in cloud save…',
         mathShooter:'EARN XP: MATH SHOOTER', mathWheel:'EARN XP: TIMES-TABLE WHEEL', arcade:'XP ARCADE', shop:'BLOCK & LEGO SHOP', eraser:'ERASER', photo:'TAKE A HOUSE PHOTO', tools:'Tools:', buyMore:'+ BUY MORE BLOCKS', more:'MORE', close:'CLOSE',
         shopTitle:'BLOCK & HOME DECOR SHOP', structure:'🧱 Basic Structure', house:'🏠 House & Doors', nature:'🌳 Garden & Nature', vehicles:'🚗 Vehicles & Special', megaItems:'👑 Mega Items', owned:'Owned', sellValue:'Sell', buy:'Buy +1', sell:'Sell −1', confirmSell:'Confirm sale', coins:'Coins',
@@ -3464,7 +3553,7 @@
         hello:'Hello everyone! 👋', nice_house:'Your house is beautiful! 🏡✨', great_build:'Great build! 🧱👏', lets_math:'Let’s play Maths! 🎯', good_luck:'Good luck! ⭐', thank_you:'Thank you! 😊', wow:'Wow, so creative! 🌈', keep_going:'Keep building! 💪'
       },
       zh: {
-        language:'中文', chooseLanguage:'🌐 选择语言', languageHint:'语言选择将保存在此设备上。', languageSaved:'已选择中文。',
+        language:'中文', settings:'设置', profileDone:'完成', camFront:'前视', camIso:'斜视', camTop:'俯视', camRotate:'360°', chooseLanguage:'🌐 选择语言', languageHint:'语言选择将保存在此设备上。', languageSaved:'已选择中文。',
         ageLabel:'1. 选择年龄 / 年级（必填）：', chooseAge:'🎓 点击选择年龄 / 年级', ageRequired:'⚠️ 请选择年龄，以获得适合程度的题目。', schoolClassLabel:'2. 学校和班级：', schoolPlaceholder:'学校名称', classPlaceholder:'班级名称', nameLabel:'3. 输入你的全名：', namePlaceholder:'输入你的全名', playerProfile:'MathBina 玩家资料', avatarLabel:'4. 选择你的头像：', enterWorld:'🚀 进入梦想家园！',
         brandSubtitle:'梦想房屋建造任务 — 小学一年级至六年级数学', developerLabel:'👨‍💻 系统开发者：', communityGallery:'🏘️ 好友房屋画廊', communityAdd:'使用 MathBina ID 添加好友房屋', viewGallery:'查看画廊 →', copyId:'📋 复制 ID', deviceAccounts:'👥 设备账户', newAccount:'＋ 新账户', avatarBuilder:'小小建筑师', avatarDesigner:'房屋设计师', avatarAgent:'密码特工', avatarRobot:'机甲建造者', leaderboard:'📅 日历排行榜', recordTemplate:'📄 记录检查模板', teacherTools:'⚙️ 教师工具', profile:'✏️ 资料', undo:'↶ 撤销', redo:'↷ 重做', rotate:'↻ 旋转积木', buildHelp:'点击格子建造 • 拖动旋转 • 捏合/滚动缩放', coinsUnit:'金币', blocksUnit:'积木', levelUnit:'层', stageUnit:'等级', houseProgress:'房屋进度', yourHouse:'房屋', visitHint:'点击浮岛参观好友房屋', nameRequired:'⚠️ 请先输入你的全名！', fillName:'输入姓名以读取已保存进度与 ID。', progressFound:'💾 找到之前的进度：{blocks} 积木就绪。', idStable:'🪪 ID {id} 已绑定此设备。', idWillGenerate:'🪪 进入后自动生成 ID。', welcomeBack:'✅ 欢迎回来，{name}！正在检查云端存档…', checkingHouse:'☁️ 正在检查 {name} 的云端房屋…',
         mathShooter:'赚取 XP：数学射击', mathWheel:'赚取 XP：乘法转盘', arcade:'XP 街机', shop:'积木与乐高商店', eraser:'橡皮工具', photo:'拍摄房屋照片', tools:'工具：', buyMore:'+ 购买更多积木', more:'更多', close:'关闭',
@@ -3475,7 +3564,7 @@
         hello:'大家好！👋', nice_house:'你的房子真漂亮！🏡✨', great_build:'建得真棒！🧱👏', lets_math:'一起玩数学吧！🎯', good_luck:'祝你好运！⭐', thank_you:'谢谢！😊', wow:'哇，真有创意！🌈', keep_going:'继续建造！💪'
       },
       ta: {
-        language:'தமிழ்', chooseLanguage:'🌐 மொழியைத் தேர்ந்தெடுக்கவும்', languageHint:'மொழித் தேர்வு இந்தச் சாதனத்தில் சேமிக்கப்படும்.', languageSaved:'தமிழ் தேர்ந்தெடுக்கப்பட்டது.',
+        language:'தமிழ்', settings:'அமைப்புகள்', profileDone:'முடிந்தது', camFront:'முன்', camIso:'சாய்வு', camTop:'மேல்', camRotate:'360°', chooseLanguage:'🌐 மொழியைத் தேர்ந்தெடுக்கவும்', languageHint:'மொழித் தேர்வு இந்தச் சாதனத்தில் சேமிக்கப்படும்.', languageSaved:'தமிழ் தேர்ந்தெடுக்கப்பட்டது.',
         ageLabel:'1. வயது / ஆண்டைத் தேர்வுசெய்க (கட்டாயம்):', chooseAge:'🎓 வயது / ஆண்டைத் தேர்வு செய்ய தட்டவும்', ageRequired:'⚠️ உங்கள் நிலைக்கு ஏற்ற கேள்விகளுக்காக வயதைத் தேர்வுசெய்க.', schoolClassLabel:'2. பள்ளி மற்றும் வகுப்பு:', schoolPlaceholder:'பள்ளியின் பெயர்', classPlaceholder:'வகுப்பின் பெயர்', nameLabel:'3. உங்கள் முழுப் பெயரை உள்ளிடவும்:', namePlaceholder:'உங்கள் முழுப் பெயரைத் தட்டச்சு செய்யவும்', playerProfile:'MathBina விளையாட்டு வீரர் சுயவிவரம்', avatarLabel:'4. உங்கள் அவதாரைத் தேர்வுசெய்யவும்:', enterWorld:'🚀 உங்கள் கனவு வீட்டுக்குள் செல்லுங்கள்!',
         brandSubtitle:'கனவு வீடு கட்டும் பணி — ஆண்டு 1 முதல் ஆண்டு 6 வரை கணிதம்', developerLabel:'👨‍💻 அமைப்பு உருவாக்குநர்:', communityGallery:'🏘️ நண்பர்களின் வீட்டு காட்சியகம்', communityAdd:'MathBina ID மூலம் நண்பரின் வீட்டைச் சேர்க்கவும்', viewGallery:'காட்சியகத்தைப் பார்க்க →', copyId:'📋 ID நகலெடு', deviceAccounts:'👥 சாதனக் கணக்குகள்', newAccount:'＋ புதிய கணக்கு', avatarBuilder:'இளம் கட்டிடக் கலைஞர்', avatarDesigner:'வீட்டு வடிவமைப்பாளர்', avatarAgent:'கிரிப்டோ முகவர்', avatarRobot:'மெக்கா கட்டுநர்', leaderboard:'📅 நாள்காட்டி தரவரிசை', recordTemplate:'📄 பதிவு ஆய்வு வார்ப்புரு', teacherTools:'⚙️ ஆசிரியர் கருவிகள்', profile:'✏️ சுயவிவரம்', undo:'↶ செயல்தவிர்', redo:'↷ மீண்டும் செய்', rotate:'↻ கட்டையைச் சுழற்று', buildHelp:'கட்ட தட்டைத் தட்டவும் • சுழற்ற இழுக்கவும் • பெரிதாக்க கிள்ளவும்', coinsUnit:'நாணயங்கள்', blocksUnit:'கட்டைகள்', levelUnit:'நிலை', stageUnit:'நிலை', houseProgress:'வீட்டு முன்னேற்றம்', yourHouse:'வீடு', visitHint:'நண்பரின் வீட்டைக் காண மிதக்கும் தீவைத் தட்டவும்', nameRequired:'⚠️ முதலில் உங்கள் முழுப் பெயரை உள்ளிடவும்!', fillName:'சேமிப்பை ஏற்ற பெயரை உள்ளிடவும்.', progressFound:'💾 முந்தைய முன்னேற்றம்: {blocks} கட்டைகள் தயார்.', idStable:'🪪 ID {id} சாதனத்தில் உள்ளது.', idWillGenerate:'🪪 நுழைந்ததும் ID உருவாகும்.', welcomeBack:'✅ மீண்டும் வரவேற்கிறோம், {name}! மேகச் சேமிப்பைச் சரிபார்க்கிறது…', checkingHouse:'☁️ {name} வீட்டின் மேகச் சேமிப்பைச் சரிபார்க்கிறது…',
         mathShooter:'XP பெற: கணித சுடுதல்', mathWheel:'XP பெற: பெருக்கல் சக்கரம்', arcade:'XP ஆர்கேட்', shop:'கட்டைகள் மற்றும் LEGO கடை', eraser:'அழிக்கும் கருவி', photo:'வீட்டைப் படம் எடுக்கவும்', tools:'கருவிகள்:', buyMore:'+ மேலும் கட்டைகள் வாங்கவும்', more:'மேலும்', close:'மூடு',
@@ -3786,15 +3875,14 @@
       if (!Object.hasOwn(buildChallenges, name)) return;
       if (!STATE.age || !window.MathBinaTopics.forYear(STATE.grade).length) {
         showToast(t('ageRequired'));
-        document.getElementById('age-picker-trigger').focus();
-        toggleAgePicker(true);
+        focusLobbyProfile('age-picker-trigger');
         return;
       }
       const nameInput = document.getElementById('input-student-name');
       const studentName = nameInput.value.trim();
       if (studentName.length < 3) {
         showToast(t('nameRequired'));
-        nameInput.focus();
+        focusLobbyProfile('input-student-name');
         return;
       }
       updateSchoolClassInput();
@@ -4241,6 +4329,37 @@
       if (STATE.age) requestAnimationFrame(() => scrollSelectedAgeIntoView(false));
     }
 
+    function setMobileProfileOpen(forceOpen) {
+      const panel = document.getElementById('lobby-profile');
+      const toggle = document.getElementById('mobile-profile-toggle');
+      const open = forceOpen ?? !panel.classList.contains('mobile-profile-open');
+      panel.classList.toggle('mobile-profile-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    function focusLobbyProfile(field = STATE.age ? 'input-student-name' : 'age-picker-trigger') {
+      setMobileProfileOpen(true);
+      document.getElementById(field)?.focus();
+      if (field === 'age-picker-trigger') requestAnimationFrame(() => toggleAgePicker(true));
+    }
+
+    function finishMobileProfile() {
+      const name = document.getElementById('input-student-name').value.trim();
+      if (!STATE.age) {
+        showToast(t('ageRequired'));
+        return focusLobbyProfile('age-picker-trigger');
+      }
+      if (name.length < 3) {
+        showToast(t('nameRequired'));
+        return focusLobbyProfile('input-student-name');
+      }
+      updateSchoolClassInput();
+      updateStudentNameInput(name);
+      ensurePlayerIdentity();
+      setMobileProfileOpen(false);
+      document.getElementById('mobile-profile-toggle').focus();
+    }
+
     function initLobbyUI() {
       restoreDeviceProfile();
       syncAgePickerUI();
@@ -4284,6 +4403,8 @@
     document.addEventListener('click', event => {
       const wrap = document.getElementById('age-picker-wrap');
       if (wrap?.classList.contains('open') && !wrap.contains(event.target)) toggleAgePicker(false);
+      const settings = document.getElementById('mobile-home-settings');
+      if (settings.open && !settings.contains(event.target)) settings.open = false;
     });
 
     function renderDeviceAccounts() {
@@ -4366,7 +4487,7 @@
       updateStudentSaveStatus();
       renderDeviceAccounts();
       closeDeviceAccounts();
-      document.getElementById('input-student-name')?.focus();
+      focusLobbyProfile('input-student-name');
       showToast(`🪪 Akaun baharu ${STATE.userId} sudah dicipta!`);
     }
 
@@ -4538,21 +4659,21 @@
       updateSchoolClassInput();
       if (!STATE.age || !window.MathBinaTopics.forYear(STATE.grade).length) {
         showToast(t('ageRequired'));
-        document.getElementById('age-picker-trigger')?.focus();
-        setTimeout(() => toggleAgePicker(true), 0);
+        focusLobbyProfile('age-picker-trigger');
         return;
       }
       const nameInput = document.getElementById('input-student-name');
       updateStudentNameInput(nameInput ? nameInput.value : STATE.studentName);
       if (STATE.studentName.length < 3) {
         showToast(t('nameRequired'));
-        if (nameInput) nameInput.focus();
+        focusLobbyProfile('input-student-name');
         return;
       }
 
       ensurePlayerIdentity();
       persistDeviceProfile();
       syncProfileLockState();
+      setMobileProfileOpen(false);
 
       const restored = loadStudentProfile(STATE.studentName, STATE.className);
 
@@ -4613,8 +4734,7 @@
 
     function editPlayerProfile() {
       returnToLobby();
-      const schoolInput = document.getElementById('input-school-name');
-      if (schoolInput) schoolInput.focus();
+      focusLobbyProfile('input-student-name');
       showToast(uiMessage('✏️ Sila kemas kini nama, sekolah & kelas anda di lobi.','✏️ Please update your name, school & class in the lobby.','✏️ 请在主界面更新姓名、学校和班级。','✏️ தயவுசெய்து உங்கள் பெயர், பள்ளி மற்றும் வகுப்பைப் புதுப்பிக்கவும்.'));
     }
 
@@ -4828,13 +4948,18 @@
         const qty = STATE.inventory[k];
         const isActive = (STATE.activeBlockId === k && !STATE.eraserActive);
 
-        const slot = document.createElement('div');
+        const slot = document.createElement('button');
+        slot.type = 'button';
         slot.className = `palette-item-slot ${isActive ? 'active' : ''}`;
+        slot.setAttribute('aria-pressed', String(isActive));
+        slot.setAttribute('aria-label', displayName + ', ' + qty);
         slot.onclick = () => {
           V3.selectedVoxel = null;
           STATE.activeBlockId = k;
           STATE.eraserActive = false;
-          document.getElementById('btn-eraser-mode').classList.remove('active');
+          const eraser = document.getElementById('btn-eraser-mode');
+          eraser.classList.remove('active');
+          eraser.setAttribute('aria-pressed', 'false');
           renderPaletteDock();
           audio.init(); audio.playPop();
           showToast(isAirborneType(k)
@@ -4969,10 +5094,7 @@
       if (!STATE.age || !topics.length) {
         showToast(practiceCopy('Pilih Tahun 1 hingga Tahun 6 dalam profil terlebih dahulu.',
           'Select Year 1 to Year 6 in your profile first.'));
-        if (fromLobby) {
-          document.getElementById('age-picker-trigger').focus();
-          toggleAgePicker(true);
-        }
+        if (fromLobby) focusLobbyProfile('age-picker-trigger');
         return;
       }
       const dialog = document.getElementById('math-topic-picker');
@@ -4991,11 +5113,12 @@
             const name = document.getElementById('input-student-name').value.trim();
             if (name.length < 3) {
               showToast(t('nameRequired'));
-              document.getElementById('input-student-name').focus();
+              focusLobbyProfile('input-student-name');
               return;
             }
             updateStudentNameInput(name);
             ensurePlayerIdentity();
+            setMobileProfileOpen(false);
             loadStudentProfile(STATE.studentName, STATE.className);
             window.lastGameReturnScreen = 'lobby';
             document.getElementById('view-lobby').style.display = 'none';
@@ -7645,7 +7768,7 @@
       world: null, preview: null, buildPlane: null, animationId: null,
       neighborhood: null, environment: null, friendIslandTargets: [], visitingEntry: null,
       yaw: Math.PI / 4, pitch: 0.68, distance: 18,
-      dragging: false, moved: false, pointerId: null, lastX: 0, lastY: 0,
+      moved: false, pointerId: null, lastX: 0, lastY: 0,
       pinchDistance: 0, pointers: new Map(), targetCell: null,
       materials: {}, resizeBound: false, inputBound: false, selectedVoxel: null
     };
@@ -8837,6 +8960,8 @@
       showToast('🏡 Kembali ke rumah anda. Alat binaan dibuka semula.');
     }
 
+    const widePhoneCamera = matchMedia('(orientation: landscape) and (max-width: 1100px) and (max-height: 540px)');
+
     function initSandboxCanvas() {
       if (!window.THREE) {
         document.getElementById('voxel-stage').innerHTML = '<div style="padding:30px;text-align:center;font-weight:900">Enjin 3D tidak dapat dimuat. Sila semak sambungan internet dan muat semula.</div>';
@@ -8849,6 +8974,11 @@
       V3.scene.background = new THREE.Color(0x65c9ff);
       V3.scene.fog = new THREE.FogExp2(0xbbe9ff,.018);
       V3.camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
+      if (widePhoneCamera.matches) {
+        V3.yaw = 0;
+        V3.pitch = 1.22;
+        V3.distance = 12;
+      }
       V3.renderer = new THREE.WebGLRenderer({ canvas, antialias:true, preserveDrawingBuffer:true, alpha:false });
       V3.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2));
       V3.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -8869,7 +8999,7 @@
       if (!V3.resizeBound) { window.addEventListener('resize',resizeVoxelRenderer); V3.resizeBound=true; }
       const loop = () => {
         V3.animationId = requestAnimationFrame(loop);
-        if (V3.autoRotate && !V3.dragging) {
+        if (V3.autoRotate && !V3.pointers.size) {
           V3.yaw += 0.005;
           updateCamera();
         }
@@ -8896,39 +9026,88 @@
       if (!V3.camera) return;
       const cp=Math.cos(V3.pitch), sp=Math.sin(V3.pitch);
       V3.camera.position.set(Math.sin(V3.yaw)*cp*V3.distance, sp*V3.distance, Math.cos(V3.yaw)*cp*V3.distance);
-      V3.camera.lookAt(0,2,0);
+      const centerHeight = widePhoneCamera.matches ? Math.min(2, .35 + STATE.buildLevel * .45) : 2;
+      V3.camera.lookAt(0, centerHeight, 0);
+    }
+
+    function zoomBuildCamera(amount) {
+      V3.distance = Math.max(widePhoneCamera.matches ? 7 : 9, Math.min(32, V3.distance + amount));
+      updateCamera();
     }
 
     function bindVoxelInput(canvas) {
       if (V3.inputBound) return;
-      V3.inputBound=true;
-      canvas.addEventListener('contextmenu',e=>e.preventDefault());
-      canvas.addEventListener('pointerdown',e=>{
-        canvas.setPointerCapture(e.pointerId); V3.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-        V3.dragging=true; V3.moved=false; V3.pointerId=e.pointerId; V3.lastX=e.clientX; V3.lastY=e.clientY;
-      });
-      canvas.addEventListener('pointermove',e=>{
-        if (V3.pointers.has(e.pointerId)) V3.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-        if (V3.pointers.size===2) {
-          const p=[...V3.pointers.values()], d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
-          if (V3.pinchDistance) V3.distance=Math.max(9,Math.min(30,V3.distance-(d-V3.pinchDistance)*.035));
-          V3.pinchDistance=d; V3.moved=true; updateCamera(); return;
+      V3.inputBound = true;
+      const pinchSpan = () => {
+        const [a, b] = V3.pointers.values();
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      };
+
+      canvas.addEventListener('contextmenu', e => e.preventDefault());
+      canvas.addEventListener('pointerdown', e => {
+        if (e.button !== 0) return;
+        canvas.setPointerCapture(e.pointerId);
+        V3.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+        if (V3.pointers.size > 1) {
+          V3.moved = true;
+          if (V3.pointers.size === 2) V3.pinchDistance = pinchSpan();
+          return;
         }
-        if (V3.dragging && e.pointerId===V3.pointerId) {
-          const dx=e.clientX-V3.lastX,dy=e.clientY-V3.lastY;
-          if (Math.abs(dx)+Math.abs(dy)>5) V3.moved=true;
-          if (V3.moved) { V3.yaw-=dx*.009; V3.pitch=Math.max(.3,Math.min(1.2,V3.pitch+dy*.006)); updateCamera(); }
-          V3.lastX=e.clientX; V3.lastY=e.clientY;
-        } else updateTargetFromPointer(e);
+        V3.moved = false;
+        V3.pointerId = e.pointerId;
+        V3.lastX = e.clientX;
+        V3.lastY = e.clientY;
       });
-      canvas.addEventListener('pointerup',e=>{
-        if (!V3.moved && V3.pointers.size<2) {
-          if(!openFriendIslandFromPointer(e)){updateTargetFromPointer(e);if(V3.targetCell)handleVoxelCellClicked(V3.targetCell);}
+      canvas.addEventListener('pointermove', e => {
+        if (!V3.pointers.has(e.pointerId)) {
+          if (e.pointerType === 'mouse' && !V3.pointers.size) updateTargetFromPointer(e);
+          return;
         }
-        V3.pointers.delete(e.pointerId); V3.pinchDistance=0; if(e.pointerId===V3.pointerId)V3.dragging=false;
+        V3.pointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+        if (V3.pointers.size === 2) {
+          const span = pinchSpan();
+          if (V3.pinchDistance) zoomBuildCamera(-(span - V3.pinchDistance) * .035);
+          V3.pinchDistance = span;
+          return;
+        }
+        if (V3.pointers.size !== 1 || V3.pointerId !== e.pointerId) return;
+        const dx = e.clientX - V3.lastX, dy = e.clientY - V3.lastY;
+        const threshold = e.pointerType === 'touch' ? 9 : 5;
+        if (!V3.moved && Math.hypot(dx, dy) < threshold) return;
+        V3.moved = true;
+        V3.yaw -= dx * .009;
+        V3.pitch = Math.max(.3, Math.min(1.25, V3.pitch + dy * .006));
+        V3.lastX = e.clientX;
+        V3.lastY = e.clientY;
+        updateCamera();
       });
-      canvas.addEventListener('pointercancel',e=>{V3.pointers.delete(e.pointerId);V3.dragging=false;V3.pinchDistance=0;});
-      canvas.addEventListener('wheel',e=>{e.preventDefault();V3.distance=Math.max(9,Math.min(30,V3.distance+Math.sign(e.deltaY)));updateCamera();},{passive:false});
+      const endPointer = e => {
+        if (!V3.pointers.has(e.pointerId)) return;
+        if (e.type === 'pointerup' && !V3.moved && V3.pointers.size === 1 && V3.pointerId === e.pointerId) {
+          if (!openFriendIslandFromPointer(e)) {
+            updateTargetFromPointer(e);
+            if (V3.targetCell) handleVoxelCellClicked(V3.targetCell);
+          }
+        }
+        V3.pointers.delete(e.pointerId);
+        V3.pinchDistance = V3.pointers.size === 2 ? pinchSpan() : 0;
+        if (V3.pointers.size === 1) {
+          const [id, point] = V3.pointers.entries().next().value;
+          V3.pointerId = id;
+          V3.lastX = point.x;
+          V3.lastY = point.y;
+          V3.moved = true;
+        } else if (!V3.pointers.size) {
+          V3.pointerId = null;
+        }
+      };
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+      canvas.addEventListener('lostpointercapture', endPointer);
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        zoomBuildCamera(Math.sign(e.deltaY));
+      }, {passive:false});
     }
 
     function updateTargetFromPointer(e) {
@@ -8945,6 +9124,7 @@
 
     function updateBuildPlane() {
       if (V3.buildPlane) V3.buildPlane.position.y=STATE.buildLevel+.02;
+      if (widePhoneCamera.matches) updateCamera();
       V3.targetCell=null; updatePreviewMesh();
     }
 
@@ -9097,7 +9277,6 @@
       button.classList.toggle('active',expanded);
       button.setAttribute('aria-expanded',String(expanded));
       button.innerHTML=expanded?`<span class="ribbon-icon">✕</span><span class="ribbon-label">${t('close')}</span>`:`<span class="ribbon-icon">☰</span><span class="ribbon-label">${t('more')}</span>`;
-      setTimeout(resizeVoxelRenderer,80);
     }
 
     function closeMobileTools() { toggleMobileTools(false); }
@@ -9106,7 +9285,11 @@
       STATE.eraserActive=!STATE.eraserActive;
       V3.selectedVoxel=null;
       rebuildVoxelWorld();
-      const btn=document.getElementById('btn-eraser-mode');if(btn)btn.classList.toggle('active',STATE.eraserActive);
+      const btn = document.getElementById('btn-eraser-mode');
+      if (btn) {
+        btn.classList.toggle('active', STATE.eraserActive);
+        btn.setAttribute('aria-pressed', String(STATE.eraserActive));
+      }
       renderPaletteDock();updatePreviewMesh();audio.init();audio.playPop();
       showToast(STATE.eraserActive
         ? uiMessage('🧹 Alat padam aktif. Ketuk blok pada aras dipilih.','🧹 Eraser active. Tap a block on the selected level.','🧹 橡皮工具已启用。点击所选层的积木。','🧹 அழிப்பான் செயலில் உள்ளது. தேர்ந்த நிலையில் உள்ள கட்டையைத் தட்டவும்.')
@@ -9563,7 +9746,10 @@
       });
     }
 
-    window.addEventListener('DOMContentLoaded', initMathBinaLobby);
+    window.addEventListener('DOMContentLoaded', () => {
+      try { initMathBinaLobby(); }
+      finally { if (!villageTaskRoute) window.finishMathBinaStartup(); }
+    });
     window.addEventListener('pagehide', saveCurrentStudentState);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') saveCurrentStudentState();
@@ -10084,14 +10270,14 @@
       if (btn) btn.classList.remove('active');
 
       if (mode === 'front') {
-        V3.yaw = 0; V3.pitch = 0.35; V3.distance = 18;
+        V3.yaw = 0; V3.pitch = 0.35;
       } else if (mode === 'iso') {
-        V3.yaw = Math.PI / 4; V3.pitch = 0.68; V3.distance = 18;
+        V3.yaw = Math.PI / 4; V3.pitch = 0.68;
       } else if (mode === 'top') {
-        V3.yaw = 0; V3.pitch = 1.25; V3.distance = 18;
+        V3.yaw = 0; V3.pitch = 1.25;
       }
+      V3.distance = widePhoneCamera.matches ? 12 : 18;
       updateCamera();
-      showToast(`Sudut kamera: ${mode.toUpperCase()}`);
     }
 
     function toggleAutoRotateCamera(forceVal) {
@@ -10196,16 +10382,11 @@
     }
 
     window.MathBinaVillageGame = {
+      focusProfile: focusLobbyProfile,
       profile(activate = false) {
-        if (!STATE.age || !window.MathBinaTopics.forYear(STATE.grade).length) {
-          if (activate) document.getElementById('age-picker-trigger').focus();
-          return null;
-        }
+        if (!STATE.age || !window.MathBinaTopics.forYear(STATE.grade).length) return null;
         const name = document.getElementById('input-student-name').value.trim();
-        if (name.length < 3) {
-          if (activate) document.getElementById('input-student-name').focus();
-          return null;
-        }
+        if (name.length < 3) return null;
         if (activate) {
           updateSchoolClassInput();
           updateStudentNameInput(name);
@@ -10260,6 +10441,7 @@
           <label>Kod kampung<input id="village-code" name="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
           <label>Nama pada lot<input id="village-alias" name="alias" maxlength="32" minlength="2" autocomplete="off"></label>
           <button type="submit">Masuk</button>
+          <button type="button" id="village-profile-button" hidden>Isi profil murid</button>
           <p id="village-recent" hidden><button type="button" id="village-resume">Buka kampung terakhir</button></p>
         </form>
         <section class="village-card">
@@ -10313,6 +10495,6 @@
       </section>
     </div>
   </dialog>
-  <script type="module" src="kampung.mjs?v=kampung38b"></script>
+  <script type="module" src="kampung.mjs?v=telefon39b"></script>
 </body>
 </html>

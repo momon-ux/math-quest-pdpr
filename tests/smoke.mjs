@@ -106,7 +106,7 @@ assert.match(html, /id="age-picker-trigger"/, 'semua umur mesti disembunyikan da
 assert.match(html, /\.age-picker-trigger[\s\S]*background:rgba\(255,255,255,\.24\)/, 'butang umur mesti menggunakan latar lutsinar');
 assert.match(html, /\.age-picker-wrap\.open \.toggle-grade-box/, 'senarai umur mesti dibuka hanya selepas butang ditekan');
 assert.match(html, /function scrollSelectedAgeIntoView/, 'umur aktif mesti dibawa masuk ke kawasan yang kelihatan');
-assert.match(html, /if \(!STATE\.age\)[\s\S]*toggleAgePicker\(true\)/, 'umur mesti diwajibkan sebelum memasuki permainan');
+assert.match(html, /if \(!STATE\.age\)[\s\S]*focusLobbyProfile\('age-picker-trigger'\)/, 'umur mesti diwajibkan sebelum memasuki permainan');
 assert.match(html, /STATE\.grade = STATE\.age \? Math\.max\(1, Math\.min\(11, STATE\.age - 6\)\)/, 'aras soalan mesti dipetakan terus daripada umur');
 assert.match(html, /generateWheelQuestionForTopic\(activePractice\.topic, activePractice\.year\)/, 'Roda Matematik mesti menggunakan topik dan tahun pilihan');
 assert.match(html, /const FRIEND_HOUSES_KEY/, 'senarai ID rumah kawan mesti disimpan pada peranti');

@@ -210,7 +210,11 @@ async function selectTask(id) {
 async function join(code, alias, allowEnrollment) {
   if (!code) showError('Semak kod 12 aksara yang cikgu kongsi.');
   const profile = game.profile(allowEnrollment);
-  if (!profile) showError('Isi nama dan pilih Tahun 1 hingga 6 dalam profil MathBina dahulu.');
+  if (!profile) {
+    byId('village-profile-button').hidden = false;
+    showError('Isi nama dan pilih Tahun 1 hingga 6 dalam profil MathBina dahulu.');
+  }
+  byId('village-profile-button').hidden = true;
   say('Menyambung ke kampung…');
   const current = await session('mathbina-village-' + profile.id, allowEnrollment);
   if (!current.user) showError('Masuk kampung menggunakan kod cikgu dahulu.');
@@ -255,6 +259,11 @@ async function showTeacher(current) {
   await refreshTeacher(current);
   say('');
 }
+
+byId('village-profile-button').addEventListener('click', () => {
+  dialog.close();
+  game.focusProfile();
+});
 
 const joinForm = byId('village-join');
 joinForm.addEventListener('submit', event => {
@@ -414,6 +423,8 @@ window.addEventListener('DOMContentLoaded', async () => {
       say(describeError(error));
       byId('village-build').hidden = true;
       return;
+    } finally {
+      window.finishMathBinaStartup();
     }
   }
   openDialog();

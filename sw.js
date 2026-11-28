@@ -1,9 +1,10 @@
-const CACHE_NAME = 'mathbina-v38-kampung-4';
+const CACHE_NAME = 'mathbina-v39-telefon-3';
 const APP_SHELL = [
   './',
   './index.html',
-  './mathbina-layout.css?v=kampung38b',
-  './kampung.mjs?v=kampung38b',
+  './mathbina-layout.css?v=telefon39b',
+  './mathbina-kampung-mula.jpg',
+  './kampung.mjs?v=telefon39b',
   './kampung-model.mjs',
   './firebase-config.js',
   './math-topics.js',
@@ -48,7 +49,7 @@ self.addEventListener('fetch', event => {
     const requestPath = new URL(event.request.url).pathname;
     if (requestPath !== appUrl.pathname && requestPath !== new URL('index.html', appUrl).pathname) return;
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, {cache:'no-cache'})
         .then(response => {
           if (response.ok) {
             const copy = response.clone();

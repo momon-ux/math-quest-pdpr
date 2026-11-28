@@ -5,6 +5,7 @@ const output = new URL('firebase-public/', root);
 const publicAssets = [
   'index.html',
   'mathbina-layout.css',
+  'mathbina-kampung-mula.jpg',
   'kampung.mjs',
   'kampung-model.mjs',
   'math-topics.js',
